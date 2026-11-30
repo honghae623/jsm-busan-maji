@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="BUSAN MAJI hotel brochure (print proof).">
+<meta name="robots" content="noindex">
+<title>BUSAN MAJI Hotel Brochure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700;900&family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Sans+JP:wght@400;700;900&family=Noto+Sans+TC:wght@400;700;900&family=Noto+Sans+SC:wght@400;700;900&display=swap">
+<style>
+/* Layout: A4 landscape tri-fold (3 x 99 mm panels), outside + inside, drawn in mm (--u = 1 mm in print).
+   Same brand world as the landing page and standees: ink, white, one nude tone. Single fixed look (print artwork). */
+:root{
+  --ink:#141312; --paper:#ffffff; --nude:#e7d6c8; --nude-deep:#b98f76; --mist:#f5f2ef; --mute:#bdb6b0; --muted:#6f6964; --line:#d9d3cd;
+  --proof:#d9d3cd;
+  --sans:"Noto Sans","Noto Sans KR","Noto Sans JP","Noto Sans TC","Noto Sans SC",-apple-system,"Segoe UI","Malgun Gothic",sans-serif;
+  color-scheme:light;
+  --u:min(calc((100vw - 64px) / 297), 3.4px);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--proof);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+.proof{padding-block:24px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;align-items:center;gap:14px}
+.proof-head{width:calc(297 * var(--u));max-width:100%;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;font-size:13px;color:#4a4642}
+.proof-head b{font-size:15px;color:var(--ink)}
+.cap{font-size:12px;color:#4a4642;letter-spacing:.06em;margin-top:-6px}
+@media (max-width:700px){:root{--u:calc((100vw - 32px) / 297)}}
+
+/* sheet = one side of the A4 */
+.sheet{width:calc(297 * var(--u));height:calc(210 * var(--u));display:grid;grid-template-columns:repeat(3,1fr);box-shadow:0 10px 30px rgba(20,19,18,.25);overflow:hidden;font-size:calc(3.1 * var(--u));line-height:1.45}
+.sheet *{margin:0}
+.panel{position:relative;padding:calc(11 * var(--u)) calc(10 * var(--u));display:flex;flex-direction:column;min-width:0;overflow:hidden}
+.panel+.panel{box-shadow:inset calc(.25 * var(--u)) 0 0 rgba(20,19,18,.08)}
+.dark{background:var(--ink);color:var(--paper)}
+.nude{background:var(--nude)}
+.white{background:var(--paper)}
+.mist{background:var(--mist)}
+.logo{height:calc(4.6 * var(--u));width:auto;display:block}
+.eb{white-space:nowrap;overflow:hidden;text-overflow:clip;font-size:calc(2.4 * var(--u));letter-spacing:.2em;font-weight:700;color:var(--nude-deep);text-transform:uppercase}
+.dark .eb{color:var(--nude)}
+h2{font-size:calc(7.4 * var(--u));font-weight:900;line-height:1.08;letter-spacing:-.03em;margin-top:calc(2 * var(--u))}
+h2 em{font-style:normal;color:var(--nude-deep)}
+.dark h2 em{color:var(--nude)}
+.ml{display:grid;gap:calc(.6 * var(--u));margin-top:calc(2.4 * var(--u));font-size:calc(2.7 * var(--u));color:#4a4642}
+.dark .ml{color:#d6cfc8}
+.rule{height:calc(.3 * var(--u));background:currentColor;opacity:.18;margin-block:calc(4.5 * var(--u))}
+
+/* front cover */
+.cover .top{display:flex;justify-content:space-between;align-items:center;gap:calc(2 * var(--u))}
+.cover .top span{font-size:calc(2.3 * var(--u));letter-spacing:.2em;color:var(--mute);font-weight:700}
+.cover .logo{height:calc(6.4 * var(--u))}
+.hero-prod{position:relative;margin-top:calc(7 * var(--u));aspect-ratio:1;max-width:100%;overflow:hidden;background:var(--nude)}
+.hero-prod img{display:block;width:130%;height:130%;max-width:none;object-fit:cover;margin:-9% 0 0 -3%}
+.hero-prod figcaption{position:absolute;left:0;bottom:0;background:var(--ink);color:var(--paper);padding:calc(1.6 * var(--u)) calc(3 * var(--u));font-size:calc(2.3 * var(--u));line-height:1.3}
+.hero-prod figcaption b{display:block;font-size:calc(2.6 * var(--u));letter-spacing:.24em}
+.hero-prod .maji-s{position:absolute;right:calc(2.4 * var(--u));top:calc(1.6 * var(--u));writing-mode:vertical-rl;font-weight:900;font-size:calc(15 * var(--u));line-height:.9;color:var(--ink);letter-spacing:-.04em}
+.cover .maji{font-weight:900;font-size:calc(46 * var(--u));line-height:.86;letter-spacing:-.04em;color:var(--nude);margin-top:calc(9 * var(--u))}
+.cover .tagline{font-size:calc(2.2 * var(--u));letter-spacing:.2em;color:var(--mute);margin-top:calc(3 * var(--u))}
+.cover .tagline b{color:var(--nude)}
+.cover .tagline .mj{font-size:calc(4 * var(--u));letter-spacing:0;margin-right:calc(1.4 * var(--u));vertical-align:-.1em}
+.cover h1{font-size:calc(8.4 * var(--u));font-weight:900;line-height:1.04;letter-spacing:-.035em;margin-top:calc(5 * var(--u))}
+.cover h1 em{font-style:normal;color:var(--nude)}
+.cover .where{margin-top:auto;display:flex;gap:calc(3 * var(--u));align-items:center;border-top:calc(.3 * var(--u)) solid #3a3734;padding-top:calc(4 * var(--u))}
+.cover .where strong{font-size:calc(10 * var(--u));font-weight:900;line-height:1;color:var(--nude)}
+.cover .where span{font-size:calc(2.6 * var(--u));line-height:1.4;color:#d6cfc8}
+
+/* how it works */
+.steps{list-style:none;padding:0;display:grid;gap:calc(4 * var(--u));margin-top:calc(5 * var(--u))}
+.steps li{display:grid;grid-template-columns:calc(9 * var(--u)) 1fr;gap:calc(2.5 * var(--u))}
+.steps .n{font-size:calc(8 * var(--u));font-weight:900;line-height:1;color:var(--nude-deep)}
+.steps b{display:block;font-size:calc(3.6 * var(--u));line-height:1.25}
+.steps p{font-size:calc(2.7 * var(--u));color:#4a4642;margin-top:calc(.6 * var(--u))}
+.steps small{display:block;font-size:calc(2.3 * var(--u));color:var(--muted);margin-top:calc(.6 * var(--u))}
+.tagrow{display:flex;flex-wrap:wrap;gap:calc(1.4 * var(--u));margin-top:calc(1.6 * var(--u))}
+.tagrow span{font-size:calc(2.3 * var(--u));font-weight:700;padding:calc(.6 * var(--u)) calc(1.6 * var(--u));border:calc(.25 * var(--u)) solid var(--ink)}
+.tagrow span.ht{background:var(--nude);border-color:var(--nude-deep)}
+
+.faq{margin-top:auto;border-top:calc(.3 * var(--u)) solid var(--line);padding-top:calc(3.4 * var(--u));display:grid;grid-template-columns:auto 1fr;gap:calc(1.4 * var(--u)) calc(3 * var(--u));font-size:calc(2.5 * var(--u))}
+.faq dt{font-weight:700}
+.faq dd{margin:0;color:#4a4642}
+/* looks board + express */
+.board{background:var(--ink);color:var(--paper);margin-top:calc(5 * var(--u))}
+.board div{display:grid;grid-template-columns:calc(10 * var(--u)) 1fr auto;gap:calc(2 * var(--u));align-items:baseline;padding:calc(4.6 * var(--u)) calc(3.4 * var(--u));border-bottom:calc(.25 * var(--u)) solid #2c2a28}
+.board div:last-child{border-bottom:0}
+.board code{font-family:inherit;font-size:calc(2.3 * var(--u));color:var(--nude)}
+.board b{display:block;font-size:calc(3.6 * var(--u));font-weight:800}
+.board span{display:block;font-size:calc(2.4 * var(--u));color:#cfc8c1;line-height:1.35;margin-top:calc(.4 * var(--u))}
+.board i{font-style:normal;font-size:calc(2.3 * var(--u));color:var(--mute);white-space:nowrap}
+.express{margin-top:auto;border:calc(.3 * var(--u)) solid var(--ink);padding:calc(3.6 * var(--u))}
+.express .pill{display:inline-block;background:var(--ink);color:var(--paper);font-size:calc(2.2 * var(--u));font-weight:700;letter-spacing:.12em;padding:calc(.6 * var(--u)) calc(1.8 * var(--u))}
+.express b{display:block;font-size:calc(3.8 * var(--u));margin-top:calc(2 * var(--u))}
+.express p{font-size:calc(2.6 * var(--u));color:#4a4642;margin-top:calc(1 * var(--u))}
+.express small{display:block;font-size:calc(2.3 * var(--u));color:var(--muted);margin-top:calc(1.2 * var(--u))}
+
+/* coupon + products */
+.pass{display:grid;grid-template-columns:1fr calc(22 * var(--u));background:var(--ink);color:var(--paper);margin-top:calc(5 * var(--u))}
+.pass .m{padding:calc(3.4 * var(--u))}
+.pass .m small{display:block;font-size:calc(2 * var(--u));letter-spacing:.16em;color:var(--mute)}
+.pass .m strong{display:block;font-size:calc(6 * var(--u));font-weight:900;letter-spacing:-.03em;line-height:1.1;margin-top:calc(1.4 * var(--u))}
+.pass .m span{display:block;font-size:calc(2.4 * var(--u));color:#d6cfc8;margin-top:calc(1.2 * var(--u))}
+.pass .s{background:var(--nude);color:var(--ink);border-left:calc(.5 * var(--u)) dashed var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.pass .s strong{font-size:calc(9 * var(--u));font-weight:900;line-height:1;letter-spacing:-.04em}
+.pass .s small{font-size:calc(2 * var(--u));font-weight:700;letter-spacing:.14em}
+.prods{display:grid;grid-template-columns:1fr;gap:calc(3 * var(--u));margin-top:calc(6 * var(--u))}
+.prods figure{display:grid;grid-template-columns:calc(16 * var(--u)) 1fr;gap:calc(2 * var(--u));align-items:center;min-width:0}
+.prods img{width:calc(16 * var(--u));height:calc(16 * var(--u));object-fit:cover;display:block;background:var(--mist)}
+.prods figcaption{font-size:calc(2.9 * var(--u));line-height:1.3;font-weight:700;min-width:0}
+.prods figcaption span{display:block;font-weight:400;color:var(--muted);font-size:calc(2.2 * var(--u))}
+.gift{margin-top:auto;display:grid;grid-template-columns:auto 1fr;gap:calc(3 * var(--u));align-items:center;border-top:calc(.3 * var(--u)) solid var(--line);padding-top:calc(4 * var(--u))}
+.gift .ic{width:calc(13 * var(--u));height:calc(13 * var(--u))}
+.gift b{display:block;font-size:calc(3.4 * var(--u));line-height:1.25}
+.gift p{font-size:calc(2.5 * var(--u));color:#4a4642;margin-top:calc(.6 * var(--u))}
+
+/* flap: before your flight */
+.timeline{list-style:none;padding:0;margin-top:calc(5 * var(--u));display:grid;gap:0;border-left:calc(.4 * var(--u)) solid var(--ink);margin-left:calc(2 * var(--u))}
+.timeline li{position:relative;padding:0 0 calc(4.4 * var(--u)) calc(5 * var(--u))}
+.timeline li::before{content:"";position:absolute;left:calc(-2.2 * var(--u));top:calc(.6 * var(--u));width:calc(4 * var(--u));height:calc(4 * var(--u));border-radius:50%;background:var(--nude);border:calc(.4 * var(--u)) solid var(--ink)}
+.timeline b{display:block;font-size:calc(3.4 * var(--u))}
+.timeline p{font-size:calc(2.6 * var(--u));color:#4a4642;margin-top:calc(.5 * var(--u))}
+.tip{margin-top:auto;background:var(--paper);padding:calc(3.4 * var(--u));font-size:calc(2.6 * var(--u));color:#4a4642}
+.tip b{display:block;color:var(--ink);font-size:calc(3 * var(--u));margin-bottom:calc(.8 * var(--u))}
+
+/* back panel: visit */
+.map{margin-top:calc(4 * var(--u));background:var(--paper)}
+.map svg{display:block;width:100%;height:auto}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:calc(1.4 * var(--u)) calc(3 * var(--u));margin-top:calc(4 * var(--u));font-size:calc(2.6 * var(--u))}
+.facts dt{color:var(--muted);font-weight:700;letter-spacing:.06em}
+.facts dd{margin:0;font-weight:700}
+.scan{margin-top:auto;display:grid;grid-template-columns:calc(26 * var(--u)) 1fr;gap:calc(3.4 * var(--u));align-items:center;padding-top:calc(4 * var(--u))}
+.qr{background:var(--paper);padding:calc(1.8 * var(--u));border:calc(.25 * var(--u)) solid var(--line)}
+.qr svg{display:block;width:100%;height:auto}
+.scan b{display:block;font-size:calc(3.4 * var(--u));line-height:1.25}
+.scan p{font-size:calc(2.4 * var(--u));color:#4a4642;margin-top:calc(1 * var(--u))}
+.handles{margin-top:calc(3.4 * var(--u));display:flex;justify-content:space-between;flex-wrap:wrap;gap:calc(1 * var(--u));font-size:calc(2.4 * var(--u));font-weight:700}
+
+/* print */
+@page{size:297mm 210mm;margin:0}
+html.print{--u:1mm}
+html.print body{background:var(--paper)}
+html.print .proof{padding:0;gap:0}
+html.print .proof-head,html.print .cap{display:none}
+html.print .sheet{box-shadow:none;break-after:page}
+</style>
+
+<div class="proof">
+  <div class="proof-head"><b>BUSAN MAJI · 호텔 비치용 3단 리플렛</b><span>A4 가로 297 × 210 mm · 3단 접지(각 99 mm) · 양면</span></div>
+
+  <!-- OUTSIDE: flap | back | front cover -->
+  <section class="sheet" aria-label="Outside">
+    <div class="panel mist">
+      <p class="eb">Flying home from PUS?</p>
+      <h2>Before your flight,<br>stop at <em>Arrivals 1F.</em></h2>
+      <div class="ml">
+        <p lang="ja">帰国前に、到着ロビー1Fへ。</p>
+        <p lang="zh-TW">回國前,先到入境大廳1F。</p>
+        <p lang="zh-CN">回国前,先到到达大厅1F。</p>
+        <p lang="ko">출국 전, 도착층 1F에 들러주세요.</p>
+      </div>
+      <ol class="timeline">
+        <li><b>Arrive 30 min earlier</b><p>空港へ30分早めに · 提早30分鐘到機場 · 30분 일찍 공항으로</p></li>
+        <li><b>Arrivals hall 1F, next to Gate 3</b><p>Free artist makeup, about 20 min · 約20分 · 약 20분</p></li>
+        <li><b>Up to Departures 2F</b><p>Check in with a fresh face · 新しいメイクでチェックイン</p></li>
+      </ol>
+      <div class="tip"><b>Short on time? 3-min Express</b>A quick shade match and two samples to go: a prep and a foundation in your shade.</div>
+    </div>
+
+    <div class="panel white">
+      <p class="eb">Visit · アクセス · 位置 · 위치</p>
+      <h2>Gimhae Int'l Airport,<br><em>Arrivals 1F</em></h2>
+      <div class="map">
+        <svg viewBox="0 0 400 268" role="img" aria-label="Arrivals hall 1F with the BUSAN MAJI booth next to Gate 3">
+          <path d="M14 18 H386 V196 H14 Z" fill="#ffffff" stroke="#141312" stroke-width="1.5"/>
+          <rect x="22" y="26" width="356" height="54" fill="#f5f2ef" stroke="#d9d3cd"/>
+          <text x="200" y="52" text-anchor="middle" font-size="11" fill="#6f6964" font-family="Noto Sans, sans-serif">BAGGAGE CLAIM · CUSTOMS</text>
+          <rect x="232" y="76" width="44" height="8" fill="#ffffff"/>
+          <path d="M254 82 V100" stroke="#141312" stroke-width="1.5"/>
+          <text x="246" y="98" text-anchor="end" font-size="10" font-weight="700" fill="#141312" font-family="Noto Sans, sans-serif">ARRIVALS EXIT</text>
+          <rect x="26" y="96" width="78" height="30" fill="#f5f2ef" stroke="#d9d3cd"/>
+          <text x="65" y="115" text-anchor="middle" font-size="9" fill="#6f6964" font-family="Noto Sans, sans-serif">CAFÉ · CVS</text>
+          <rect x="300" y="96" width="78" height="30" fill="#f5f2ef" stroke="#d9d3cd"/>
+          <text x="339" y="115" text-anchor="middle" font-size="9" fill="#6f6964" font-family="Noto Sans, sans-serif">EXCHANGE</text>
+          <path d="M250 108 C 248 116, 244 122, 238 128" fill="none" stroke="#b98f76" stroke-width="2" stroke-dasharray="3 3"/>
+          <rect x="150" y="128" width="84" height="46" fill="#e7d6c8" stroke="#141312" stroke-width="1.5"/>
+          <text x="192" y="150" text-anchor="middle" font-size="12" font-weight="900" fill="#141312" font-family="Noto Sans, sans-serif">BUSAN MAJI</text>
+          <text x="192" y="164" text-anchor="middle" font-size="8" fill="#141312" font-family="Noto Sans, sans-serif">JUNGSAEMMOOL</text>
+          <g font-size="9" font-weight="700" fill="#141312" text-anchor="middle" font-family="Noto Sans, sans-serif">
+            <text x="51" y="212">GATE 5</text><text x="123" y="212">GATE 4</text><text x="199" y="212">GATE 3</text><text x="273" y="212">GATE 2</text><text x="347" y="212">GATE 1</text>
+          </g>
+          <rect x="14" y="222" width="372" height="40" fill="#f5f2ef"/>
+          <text x="150" y="246" text-anchor="middle" font-size="10" fill="#6f6964" font-family="Noto Sans, sans-serif">BUS STOPS · TAXI</text>
+          <text x="347" y="246" text-anchor="middle" font-size="10" font-weight="700" fill="#141312" font-family="Noto Sans, sans-serif">LIGHT RAIL →</text>
+        </svg>
+      </div>
+      <dl class="facts">
+        <dt>DATES</dt><dd>2026.12.18 – 2027.01.31</dd>
+        <dt>HOURS</dt><dd>09:00 – 21:00 daily</dd>
+        <dt>BRING</dt><dd>Passport · パスポート · 護照 · 여권</dd>
+        <dt>STAFF</dt><dd>English · 日本語 · 中文 · 한국어</dd>
+      </dl>
+      <div class="scan">
+        <div class="qr" id="qr" role="img" aria-label="QR code to the BUSAN MAJI page"></div>
+        <div><b>Looks, products,<br>map and FAQ</b><p>EN · 日本語 · 繁中 · 简中 · 한국어</p></div>
+      </div>
+      <div class="handles"><span>@jsmbeauty_</span><span>X @jsmbeauty_jp</span><span>#BUSANMAJI</span></div>
+    </div>
+
+    <div class="panel dark cover">
+      <div class="top"><img class="logo" src="img/logo_wh.png" alt="JUNGSAEMMOOL" width="516" height="72"><span>BUSAN MAJI · PUS</span></div>
+      <figure class="hero-prod"><img src="img/nuder-cushion.jpg" alt="JUNGSAEMMOOL Essential Skin Nuder Cushion" width="640" height="640"><figcaption><b>JUNGSAEMMOOL</b>Essential Skin Nuder Cushion</figcaption></figure>
+      <p class="tagline"><b class="mj" lang="ko">맞이</b> BUSAN MAJI · <b>Ma</b>keup <b>J</b>ust <b>I</b>n time</p>
+      <h1>Your Busan look<br>is <em>on us.</em></h1>
+      <div class="ml">
+        <p lang="ja">ジョンセンムルのアーティストメイクが無料。</p>
+        <p lang="zh-TW">鄭泉水彩妝師免費為你化妝。</p>
+        <p lang="zh-CN">郑泉水化妆师免费为你化妆。</p>
+        <p lang="ko">정샘물 아티스트 메이크업, 무료.</p>
+      </div>
+      <div class="where"><strong>FREE</strong><span>Gimhae International Airport<br>International Arrivals Hall 1F<br>2026.12.18 – 2027.01.31</span></div>
+    </div>
+  </section>
+  <p class="cap">바깥면 · 왼쪽부터 접는 날개 / 뒷면(위치) / 표지</p>
+
+  <!-- INSIDE: how it works | looks + express | coupon + products + gift -->
+  <section class="sheet" aria-label="Inside">
+    <div class="panel white">
+      <p class="eb">How it works · 参加方法 · 參加方式 · 참여 방법</p>
+      <h2>Four steps,<br><em>about 20 minutes.</em></h2>
+      <ol class="steps">
+        <li><span class="n">1</span><div><b>Artist makeup · FREE</b><p>Show your passport. An artist checks your skin and does your look.</p><small>無料メイク · 免費化妝 · 무료 메이크업</small></div></li>
+        <li><span class="n">2</span><div><b>Your product list · FREE</b><p>A QR card lists every product and shade used, in your language.</p><small>使用アイテムをQRで · 產品清單 · 사용 제품 리스트</small></div></li>
+        <li><span class="n">3</span><div><b>20% off at the counter</b><p>Buy at the BUSAN MAJI counter after your makeup with your Beauty Pass coupon.</p><small>クーポン割引 · 優惠折扣 · 쿠폰 할인</small></div></li>
+        <li><span class="n">4</span><div><b>Follow, post, get a luggage tag</b><p>Follow JUNGSAEMMOOL and post your look with both hashtags.</p><div class="tagrow"><span>@jsmbeauty_</span><span class="ht">#BUSANMAJI</span><span class="ht">#JUNGSAEMMOOL</span></div></div></li>
+      </ol>
+      <dl class="faq">
+        <dt>Is it really free?</dt><dd>Yes. You only pay if you decide to buy products.</dd>
+        <dt>Do I need to book?</dt><dd>No. Walk in, first come first served.</dd>
+        <dt>Sensitive skin?</dt><dd>Tell your artist first. A patch test is available.</dd>
+      </dl>
+    </div>
+
+    <div class="panel mist">
+      <p class="eb">Choose your look · メイクを選ぶ</p>
+      <h2>Three looks<br>for <em>your trip.</em></h2>
+      <div class="board">
+        <div><code>JS 01</code><p><b>Nuder Glow</b><span>Flight-tired skin, made sheer and clear like bare skin.</span></p><i>15 MIN</i></div>
+        <div><code>JS 02</code><p><b>Busan Sunset</b><span>Warm coral cheeks and lips inspired by Gwangalli at sunset.</span></p><i>20 MIN</i></div>
+        <div><code>JS 03</code><p><b>Artist Signature</b><span>Defined eyes and a polished base. JUNGSAEMMOOL's signature makeup.</span></p><i>25 MIN</i></div>
+      </div>
+      <div class="express">
+        <span class="pill">EXPRESS · 3 MIN</span>
+        <b>No time? 3-min Express.</b>
+        <p>An artist matches your foundation shade in about a minute.<br>Take home two samples: a prep and a foundation in your shade.</p>
+        <small>3分エクスプレス · 3分鐘快速體驗 · 3分钟快速体验 · 3분 익스프레스 · Passport, one per person, limited daily</small>
+      </div>
+    </div>
+
+    <div class="panel white">
+      <p class="eb">Beauty Pass · 美妝通行證 · 뷰티 패스</p>
+      <h2>Take the look<br><em>home.</em></h2>
+      <div class="pass">
+        <div class="m"><small>JUNGSAEMMOOL · BUSAN MAJI</small><strong>YOU ✈ PUS</strong><span>Coupon issued after your makeup. One per person, during the event.</span></div>
+        <div class="s"><strong>20%</strong><small>OFF</small></div>
+      </div>
+      <div class="prods">
+        <figure><img src="img/nuder-cushion.jpg" alt="" width="640" height="640"><figcaption>Essential Skin Nuder Cushion<span>₩48,000</span></figcaption></figure>
+        <figure><img src="img/hydro-base-prep.jpg" alt="" width="640" height="640"><figcaption>Essential Water Hydro Base Prep<span>₩37,000</span></figcaption></figure>
+        <figure><img src="img/glow-toneup-sun.jpg" alt="" width="640" height="640"><figcaption>Masterclass Glow Tone-up Sun<span>₩38,000</span></figcaption></figure>
+        <figure><img src="img/glowy-tint.jpg" alt="" width="640" height="640"><figcaption>Lip-pression Glowy Tint<span>₩25,000</span></figcaption></figure>
+      </div>
+      <div class="gift">
+        <svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><rect x="6" y="14" width="40" height="30" rx="4" fill="#141312"/><circle cx="14" cy="29" r="3" fill="#e7d6c8"/><path d="M14 26 C 10 14, 20 6, 26 10" fill="none" stroke="#141312" stroke-width="2.5"/><rect x="22" y="22" width="18" height="14" fill="#ffffff"/></svg>
+        <div><b>JUNGSAEMMOOL luggage tag</b><p>Show your follow and post at the counter.<br>ラゲッジタグ · 行李吊牌 · 러기지택</p></div>
+      </div>
+    </div>
+  </section>
+  <p class="cap">안쪽면 · 참여 방법 / 메이크업 고르기 + 익스프레스 / 쿠폰 · 제품 · 러기지택</p>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+const URL_QR="https://honghae623.github.io/jsm-busan-maji/?utm_source=hotel&utm_medium=offline&utm_campaign=busanmaji_onsite&utm_content=brochure";
+try{const q=qrcode(0,"M");q.addData(URL_QR);q.make();const box=document.getElementById("qr");box.innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true});const p=box.querySelector("path");if(p)p.setAttribute("fill","#141312");}catch(e){}
+/* #print renders both sides at real size (1 mm = 1 unit), one per page */
+function mode(){document.documentElement.classList.toggle("print",location.hash==="#print");}
+mode();window.addEventListener("hashchange",mode);
+</script>
+</html>
