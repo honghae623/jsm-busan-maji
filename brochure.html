@@ -279,7 +279,7 @@ html.print .sheet{box-shadow:none;break-after:page}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>
-const URL_QR="https://honghae623.github.io/jsm-busan-maji/?utm_source=hotel&utm_medium=offline&utm_campaign=busanmaji_onsite&utm_content=brochure";
+const URL_QR="https://jsm-busan-maji.vercel.app/?utm_source=hotel&utm_medium=offline&utm_campaign=busanmaji_onsite&utm_content=brochure";
 try{const q=qrcode(0,"M");q.addData(URL_QR);q.make();const box=document.getElementById("qr");box.innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true});const p=box.querySelector("path");if(p)p.setAttribute("fill","#141312");}catch(e){}
 /* #print renders both sides at real size (1 mm = 1 unit), one per page */
 function mode(){document.documentElement.classList.toggle("print",location.hash==="#print");}
