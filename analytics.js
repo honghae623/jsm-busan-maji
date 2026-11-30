@@ -1,7 +1,7 @@
 /* BUSAN MAJI · Amplitude tracking (GitHub Pages build only).
    Event names follow the guidebook 3-6 tracking plan. */
 (function(){
-  var KEY = "fd18da198be87ac5188567a4a44ade2a";
+  var KEY = "56d5abdc1c317c572f03ff63ff66f4e4";
   var PAGE = document.documentElement.getAttribute("data-page") || "landing";
   function amp(){ return window.amplitude; }
   try{
