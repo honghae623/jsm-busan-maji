@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="My MAJI Kit: the JUNGSAEMMOOL products your artist used at the BUSAN MAJI booth.">
+<title>My MAJI Kit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700;900&family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
+<style>
+/* Layout: a phone-first "kit receipt" — black boarding-pass header, a stack of product rows, the coupon as a tear-off stub. Brand look is fixed (black / white / nude), one theme on purpose. */
+:root{
+  --ink:#141312; --paper:#ffffff; --nude:#e7d6c8; --nude-deep:#b98f76; --line:#e4ded8; --muted:#6f6964; --soft:#f6f2ee;
+  --cjk:"Noto Sans JP","Noto Sans KR","Noto Sans TC","Noto Sans SC";
+  --body:"Noto Sans",var(--cjk),-apple-system,"Segoe UI","Hiragino Sans","PingFang TC","Malgun Gothic",sans-serif;
+  color-scheme:light;
+}
+html[lang="ko"]{--cjk:"Noto Sans KR","Noto Sans JP","Noto Sans TC","Noto Sans SC"}
+html[lang="zh-TW"]{--cjk:"Noto Sans TC","Noto Sans JP","Noto Sans KR","Noto Sans SC"}
+html[lang="zh-CN"]{--cjk:"Noto Sans SC","Noto Sans TC","Noto Sans JP","Noto Sans KR"}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--ink)}
+.wrap{max-width:560px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--nude-deep);outline-offset:2px}
+
+/* header */
+.top{background:var(--ink);color:var(--paper);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:16px}
+.brand{height:15px;width:auto;display:block;flex:none}
+.langs{display:flex;flex-wrap:wrap;gap:2px;border:1px solid #3a3734;border-radius:999px;padding:2px}
+.langs button{border:0;background:transparent;color:#bdb6b0;font-size:11px;font-weight:700;padding:5px 8px;border-radius:999px}
+.langs button[aria-pressed="true"]{background:var(--paper);color:var(--ink)}
+.pass{padding-block:20px 30px}
+.pass small{display:block;font-size:10px;letter-spacing:.16em;color:#9e978f;text-transform:uppercase}
+.route{display:grid;grid-template-columns:auto auto 1fr;align-items:center;column-gap:18px;margin-top:14px}
+.route strong{font-size:40px;font-weight:900;line-height:1;letter-spacing:-.03em}
+.route .to strong{color:var(--nude)}
+.route i{font-style:normal;color:var(--nude);font-size:18px}
+.hello{font-size:22px;font-weight:900;line-height:1.3;margin:22px 0 6px;letter-spacing:-.01em}
+.hello + p{margin:0;color:#d6cfc8;font-size:14px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:18px;padding-top:14px;border-top:1px dashed #4a4643;font-size:12px;color:#d6cfc8}
+.meta b{color:var(--paper);font-weight:700;margin-left:6px}
+
+.sample{background:var(--nude);color:var(--ink);font-size:13px;padding-block:10px}
+
+/* products */
+main{padding-block:26px 40px}
+h2{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0 0 12px;font-weight:700}
+.list{display:flex;flex-direction:column;border-top:1px solid var(--ink)}
+.item{display:grid;grid-template-columns:96px minmax(0,1fr);column-gap:16px;padding-block:16px;border-bottom:1px solid var(--line);align-items:start}
+.item img{width:96px;height:96px;object-fit:cover;background:var(--soft);display:block}
+.item .cat{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--nude-deep);font-weight:700}
+.item h3{font-size:16px;line-height:1.3;margin:2px 0 4px;font-weight:700}
+.item p{margin:0;font-size:13px;color:var(--muted)}
+.item .row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:8px}
+.price{font-weight:700;font-variant-numeric:tabular-nums}
+.price s{color:var(--muted);font-weight:400;margin-right:6px}
+.shade{font-size:12px;font-weight:700;border:1px solid var(--ink);padding:1px 8px;display:inline-block;vertical-align:2px;margin-left:4px;white-space:nowrap;line-height:1.5}
+
+/* coupon */
+.coupon{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) auto;background:var(--ink);color:var(--paper)}
+.coupon .l{padding:18px 18px 18px 20px;min-width:0}
+.coupon .l b{display:block;font-size:15px;line-height:1.35}
+.coupon .l span{display:block;font-size:12px;color:#bdb6b0;margin-top:6px}
+.coupon .r{background:var(--nude);color:var(--ink);border-left:2px dashed var(--ink);padding:16px 18px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.coupon .r strong{font-size:36px;font-weight:900;line-height:1;letter-spacing:-.03em}
+.coupon .r small{font-size:10px;font-weight:700;letter-spacing:.14em}
+
+.more{display:flex;justify-content:center;margin-top:22px}
+.more a{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:700;font-size:14px;padding:12px 22px}
+.more a:hover{background:var(--ink);color:var(--paper)}
+
+/* review → tag */
+.review{margin-top:30px;background:var(--soft);padding:20px}
+.review b{display:block;font-size:15px}
+.review p{margin:6px 0 12px;font-size:13px;color:var(--muted)}
+.review #rbody span{display:inline-block}
+.review #rbody.one{white-space:nowrap}
+.review #rbody.two span{white-space:nowrap}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags button{border:1px solid var(--ink);background:var(--paper);color:var(--ink);font-size:13px;font-weight:700;padding:6px 12px}
+.tags button.ok{background:var(--ink);color:var(--paper)}
+.tags #tagall{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.tags #tagall.ok{background:var(--nude-deep,#8a6a55);border-color:var(--nude-deep,#8a6a55)}
+.copied{font-size:12px;color:var(--nude-deep);min-height:1.4em;margin-top:6px}
+footer{border-top:1px solid var(--line);padding-block:18px 28px;font-size:11px;color:var(--muted);letter-spacing:.06em}
+@media (max-width:380px){.route strong{font-size:32px}.item{grid-template-columns:76px minmax(0,1fr)}.item img{width:76px;height:76px}}
+@media (prefers-reduced-motion:no-preference){.item{animation:in .5s both}.item:nth-child(2){animation-delay:.06s}.item:nth-child(3){animation-delay:.12s}.item:nth-child(4){animation-delay:.18s}.item:nth-child(5){animation-delay:.24s}.item:nth-child(6){animation-delay:.3s}}
+@keyframes in{from{transform:translateY(8px)}to{transform:none}}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <div class="bar">
+      <img class="brand" src="img/logo_wh.png" alt="JUNGSAEMMOOL" width="516" height="72">
+      <div class="langs" role="group" aria-label="Language">
+        <button type="button" id="l-ja" data-lang="ja">日本語</button>
+        <button type="button" id="l-zh-TW" data-lang="zh-TW">繁中</button>
+        <button type="button" id="l-zh-CN" data-lang="zh-CN">简中</button>
+        <button type="button" id="l-en" data-lang="en">EN</button>
+        <button type="button" id="l-ko" data-lang="ko">한국어</button>
+      </div>
+    </div>
+    <div class="pass">
+      <small>BUSAN MAJI · MAKEUP KIT</small>
+      <div class="route">
+        <div><small data-t="from"></small><strong>YOU</strong></div>
+        <i aria-hidden="true">✈</i>
+        <div class="to"><small data-t="to"></small><strong>PUS</strong></div>
+      </div>
+      <p class="hello" data-t="hello"></p>
+      <p data-t="sub"></p>
+      <div class="meta"><span><span data-t="items"></span><b id="count">0</b></span><span><span data-t="valid"></span><b id="period"></b></span></div>
+    </div>
+  </div>
+</header>
+<div class="sample" id="sample" hidden><div class="wrap" data-t="sample"></div></div>
+
+<main class="wrap">
+  <h2 data-t="used"></h2>
+  <div class="list" id="list"></div>
+
+  <div class="coupon">
+    <div class="l"><b data-t="c_title"></b><span data-t="c_how"></span></div>
+    <div class="r"><strong id="pct">20%</strong><small>OFF</small></div>
+  </div>
+
+  <div class="more"><a href="https://jsmbeauty.com/shop/shopbrand.html?xcode=017&type=Y" target="_blank" rel="noopener"><span data-t="more"></span> →</a></div>
+
+  <section class="review">
+    <b data-t="r_title"></b>
+    <p id="rbody"></p>
+    <div class="tags">
+      <button type="button" id="tag1" data-copy="#BUSANMAJI">#BUSANMAJI</button>
+      <button type="button" id="tag2" data-copy="#JUNGSAEMMOOL">#JUNGSAEMMOOL</button>
+      <button type="button" id="tagall" data-copy="#BUSANMAJI #JUNGSAEMMOOL" data-t="copyall"></button>
+    </div>
+    <div class="copied" id="copied" aria-live="polite"></div>
+  </section>
+</main>
+<footer><div class="wrap">JUNGSAEMMOOL · BUSAN MAJI · GIMHAE INTERNATIONAL AIRPORT 1F</div></footer>
+
+<script src="products.js"></script>
+<script>
+const CONFIG={discount:"20",period:"2026.12.18 – 2027.01.31"};
+const P0=[
+ {id:1,img:"img/nuder-cushion.jpg",name:"Essential Skin Nuder Cushion",price:48000,cat:"base",d:{en:"Natural coverage with a clear, dewy glow. SPF50+ PA+++.",ja:"自然なカバー力と透明感のあるツヤ肌。SPF50+ PA+++。","zh-TW":"自然遮瑕,打造清透水光肌。SPF50+ PA+++。","zh-CN":"自然遮瑕,打造清透水光肌。SPF50+ PA+++。",ko:"자연스러운 커버와 맑은 광. SPF50+ PA+++."}},
+ {id:2,img:"img/nuder-concealer.jpg",name:"Essential Skin Nuder Concealer",price:30000,cat:"conc",d:{en:"Covers spots and dark circles without looking heavy.",ja:"シミやクマを厚塗り感なくカバー。","zh-TW":"輕鬆遮蓋斑點與黑眼圈,不厚重。","zh-CN":"轻松遮盖斑点和黑眼圈,不厚重。",ko:"잡티와 다크서클을 두껍지 않게 커버."}},
+ {id:3,img:"img/glow-toneup-sun.jpg",name:"Masterclass Glow Tone-up Sun",price:38000,cat:"sun",d:{en:"Rosy tone-up sunscreen that brightens the base.",ja:"ロージーにトーンアップする日焼け止め。","zh-TW":"玫瑰色調的提亮防曬。","zh-CN":"玫瑰色调的提亮防晒。",ko:"로지하게 톤업해주는 선크림."}},
+ {id:4,img:"img/hydro-base-prep.jpg",name:"Essential Water Hydro Base Prep",price:37000,cat:"prep",d:{en:"Hydrating primer that preps dry, post-flight skin.",ja:"フライト後の乾いた肌を整える保湿下地。","zh-TW":"為飛行後乾燥肌膚補水的妝前乳。","zh-CN":"为飞行后干燥肌肤补水的妆前乳。",ko:"비행 후 건조한 피부를 정돈하는 수분 프라이머."}},
+ {id:5,img:"img/eye-palette-core.jpg",name:"Artist Eyeshadow Palette Core",price:39000,cat:"eye",d:{en:"Everyday shades for soft or defined eyes.",ja:"ナチュラルにもくっきりにも使えるデイリーカラー。","zh-TW":"自然或立體眼妝都適用的日常色盤。","zh-CN":"自然或立体眼妆都适用的日常眼影盘。",ko:"자연스럽게도, 또렷하게도 쓰는 데일리 팔레트."}},
+ {id:6,img:"img/glowy-tint.jpg",name:"Lip-pression Glowy Tint",price:25000,cat:"lip",d:{en:"Glossy tint with a juicy, lasting color.",ja:"みずみずしいツヤが続くグロウティント。","zh-TW":"水潤光澤、持久顯色的唇釉。","zh-CN":"水润光泽、持久显色的唇釉。",ko:"촉촉한 광이 오래가는 글로우 틴트."}}
+];
+const P=(window.MAJI_P||P0).map(p=>{const o=P0.find(x=>x.id===p.id);return Object.assign({},p,o?{d:o.d,img:o.img,name:o.name}:{d:null});});
+const byId=id=>P.find(x=>x.id===id);
+const CAT0={
+ en:{base:"Base · Cushion",conc:"Base · Concealer",sun:"Sun · Tone-up",prep:"Prep · Primer",eye:"Eye · Palette",lip:"Lip · Tint"},
+ ja:{base:"ベース · クッション",conc:"ベース · コンシーラー",sun:"日焼け止め · トーンアップ",prep:"下地 · プライマー",eye:"アイ · パレット",lip:"リップ · ティント"},
+ "zh-TW":{base:"底妝 · 氣墊",conc:"底妝 · 遮瑕",sun:"防曬 · 提亮",prep:"妝前 · 飾底乳",eye:"眼妝 · 眼影盤",lip:"唇妝 · 唇釉"},
+ "zh-CN":{base:"底妆 · 气垫",conc:"底妆 · 遮瑕",sun:"防晒 · 提亮",prep:"妆前 · 妆前乳",eye:"眼妆 · 眼影盘",lip:"唇妆 · 唇釉"},
+ ko:{base:"베이스 · 쿠션",conc:"베이스 · 컨실러",sun:"선케어 · 톤업",prep:"프렙 · 프라이머",eye:"아이 · 팔레트",lip:"립 · 틴트"}
+};
+const CAT=window.MAJI_CAT||CAT0;
+const T={
+ en:{from:"From",to:"To",hello:"Your look, in your pocket.",sub:"These are the products your artist used today at the BUSAN MAJI booth.",items:"Products",valid:"Valid",sample:"This is a sample. Scan the QR sticker from your luggage tag to see your own products.",used:"Used in your makeup",shade:"Shade",c_title:"Your coupon for the products above",c_how:"Show this screen at the BUSAN MAJI counter. One use per person.",more:"View all products",r_title:"Post a review, get a luggage tag",r_body:"Share your look on Instagram, X, Weibo or Xiaohongshu with both hashtags,|then show the post at the booth.",copyall:"Copy both",copied:"Copied. Paste it into your post."},
+ ja:{from:"出発",to:"到着",hello:"今日のメイク、ポケットに。",sub:"BUSAN MAJIブースでアーティストが使用したアイテムです。",items:"アイテム",valid:"有効期間",sample:"これはサンプル画面です。ラゲッジタグのQRステッカーを読み取ると、あなたのアイテムが表示されます。",used:"メイクに使用したアイテム",shade:"カラー",c_title:"上記アイテムに使えるクーポン",c_how:"BUSAN MAJIカウンターでこの画面をご提示ください。おひとり様1回限り。",more:"製品をもっと見る",r_title:"レビュー投稿でラゲッジタグをプレゼント",r_body:"Instagram・X・Weibo・小红书に2つのハッシュタグを付けて投稿し、|ブースで投稿画面をご提示ください。",copyall:"まとめてコピー",copied:"コピーしました。投稿に貼り付けてください。"},
+ "zh-TW":{from:"出發",to:"抵達",hello:"今天的妝容,帶著走。",sub:"這些是彩妝師今天在 BUSAN MAJI 攤位為你使用的產品。",items:"產品",valid:"有效期間",sample:"這是範例畫面。掃描行李吊牌上的 QR 貼紙,即可看到你的產品。",used:"妝容中使用的產品",shade:"色號",c_title:"上列產品專屬優惠券",c_how:"請在 BUSAN MAJI 櫃台出示此畫面。每人限用一次。",more:"查看更多產品",r_title:"發布評論,送行李吊牌",r_body:"在 Instagram、X、微博或小紅書加上兩個標籤分享妝容,|並在攤位出示貼文。",copyall:"一起複製",copied:"已複製,請貼到貼文中。"},
+ "zh-CN":{from:"出发",to:"到达",hello:"今天的妆容,带着走。",sub:"这些是化妆师今天在 BUSAN MAJI 展位为你使用的产品。",items:"产品",valid:"有效期",sample:"这是示例页面。扫描行李牌上的二维码贴纸,即可看到你的产品。",used:"妆容中使用的产品",shade:"色号",c_title:"上列产品专属优惠券",c_how:"请在 BUSAN MAJI 柜台出示此页面。每人限用一次。",more:"查看更多产品",r_title:"发布评论,送行李牌",r_body:"在 Instagram、X、微博或小红书带上两个话题标签分享妆容,|并在展位出示帖子。",copyall:"一起复制",copied:"已复制,请粘贴到帖子中。"},
+ ko:{from:"출발",to:"도착",hello:"오늘의 메이크업, 주머니 속에.",sub:"BUSAN MAJI 부스에서 아티스트가 사용한 제품이에요.",items:"제품",valid:"사용 기간",sample:"샘플 화면이에요. 러기지택의 QR 스티커를 스캔하면 고객님의 제품이 보여요.",used:"메이크업에 사용된 제품",shade:"컬러",c_title:"위 제품에 쓰는 할인 쿠폰",c_how:"BUSAN MAJI 카운터에서 이 화면을 보여주세요. 1인 1회.",more:"제품 더보기",r_title:"리뷰 올리고 러기지택 받기",r_body:"인스타그램, X, 웨이보, 샤오홍슈에 두 해시태그를 달아 올리고|부스에서 게시물을 보여주세요.",copyall:"한 번에 복사",copied:"복사했어요. 게시물에 붙여 넣으세요."}
+};
+const LANGS=["ja","zh-TW","zh-CN","en","ko"];
+// hash: #ja-1x21-3-6  (language, then product ids; "x" + shade code is optional)
+function parse(){
+  const parts=(location.hash||"").replace(/^#/,"").split("-").filter(Boolean);
+  let lang=null; const items=[];
+  let i=0;
+  if(parts[0]==="zh"&&/^(tw|cn)$/i.test(parts[1]||"")){lang="zh-"+parts[1].toUpperCase();i=2;}
+  else if(["ja","en","ko"].includes(parts[0])){lang=parts[0];i=1;}
+  for(;i<parts.length;i++){const m=/^(\d+)(?:x([A-Za-z0-9]{1,8}))?$/.exec(parts[i]);if(!m)continue;const p=P.find(x=>x.id===+m[1]);if(p&&!items.some(x=>x.p===p))items.push({p,shade:m[2]||""});}
+  return {lang,items};
+}
+let state={lang:"ja",items:[],sample:false};
+function won(n){return "₩"+n.toLocaleString("en-US");}
+function fitBody(){const rb=document.getElementById("rbody");if(!rb)return;rb.style.fontSize="";rb.classList.remove("two");rb.classList.add("one");const w=rb.clientWidth,sw=rb.scrollWidth;if(sw>w){const fs=13*w/sw-.1;if(fs>=11)rb.style.fontSize=fs+"px";else{rb.classList.remove("one");rb.classList.add("two");const m=Math.max(...[...rb.children].map(x=>x.scrollWidth));if(m>w){const f2=13*w/m-.1;if(f2>=11)rb.style.fontSize=f2+"px";else rb.classList.remove("two");}}}}
+window.addEventListener("resize",fitBody);
+function render(){
+  const L=state.lang,t=T[L];
+  document.documentElement.lang=L;
+  document.querySelectorAll("[data-t]").forEach(el=>{el.textContent=t[el.dataset.t]||""});
+  document.querySelectorAll(".langs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===L?"true":"false"));
+  const rb=document.getElementById("rbody");rb.replaceChildren();(t.r_body||"").split("|").forEach((x,i)=>{if(i)rb.append(" ");const sp=document.createElement("span");sp.textContent=x;rb.append(sp);});fitBody();
+  document.getElementById("sample").hidden=!state.sample;
+  document.getElementById("count").textContent=state.items.length;
+  document.getElementById("period").textContent=CONFIG.period;
+  document.getElementById("pct").textContent=CONFIG.discount+"%";
+  const off=1-(+CONFIG.discount)/100;
+  document.getElementById("list").innerHTML=state.items.map(({p,shade})=>`
+   <article class="item"><img src="${p.img}" alt="${p.name}" width="96" height="96">
+    <div><div class="cat">${CAT[L][p.cat]}</div><h3>${p.name}${shade?` <span class="shade">${t.shade} ${shade}</span>`:""}</h3>${p.d?`<p>${p.d[L]}</p>`:""}
+     <div class="row"><span class="price"><s>${won(p.price)}</s>${won(Math.round(p.price*off/100)*100)}</span></div></div></article>`).join("");
+}
+function load(){
+  const r=parse();
+  state.sample=r.items.length===0;
+  state.items=state.sample?[{p:byId(1),shade:"21"},{p:byId(3),shade:""},{p:byId(6),shade:"03"}]:r.items;
+  let saved=null; try{saved=localStorage.getItem("maji-lang")}catch(e){}
+  state.lang=r.lang||(LANGS.includes(saved)?saved:null)||guess();
+  render();
+}
+function guess(){const n=(navigator.language||"ja").toLowerCase();if(n.startsWith("zh"))return /tw|hk|hant/.test(n)?"zh-TW":"zh-CN";if(n.startsWith("ko"))return "ko";if(n.startsWith("en"))return "en";return "ja";}
+document.querySelectorAll(".langs button").forEach(b=>b.addEventListener("click",()=>{state.lang=b.dataset.lang;try{localStorage.setItem("maji-lang",state.lang)}catch(e){}render();}));
+document.querySelectorAll(".tags button").forEach(b=>b.addEventListener("click",()=>{
+  const txt=b.dataset.copy,msg=document.getElementById("copied");
+  const done=()=>{document.querySelectorAll(".tags button").forEach(x=>x.classList.remove("ok"));b.classList.add("ok");msg.textContent=T[state.lang].copied;};
+  try{navigator.clipboard.writeText(txt).then(done,()=>{msg.textContent=txt;})}catch(e){msg.textContent=txt;}
+}));
+window.addEventListener("hashchange",load);
+load();
+</script>
+</html>

@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="BUSAN MAJI staff QR desk.">
+<meta name="robots" content="noindex">
+<title>MAJI QR Desk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+/* Layout: booth tablet tool — pick on the left (language, products, shades), the sticker QR on the right; stacks on a phone. Fixed brand look (black / white / nude). */
+:root{
+  --ink:#141312; --paper:#ffffff; --nude:#e7d6c8; --nude-deep:#b98f76; --line:#e4ded8; --muted:#6f6964; --soft:#f6f2ee;
+  --body:"Noto Sans","Noto Sans KR",-apple-system,"Segoe UI","Malgun Gothic",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--soft);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--ink)}
+button,input{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--nude-deep);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{background:var(--ink);color:var(--paper);position:sticky;top:env(safe-area-inset-top,0px);z-index:20}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px}
+.brand{display:flex;align-items:center;gap:14px;min-width:0}
+.brand img{height:16px;width:auto;display:block;flex:none}
+.brand span{letter-spacing:.12em;color:#bdb6b0;font-weight:500;font-size:12px}
+.staff{font-size:11px;font-weight:700;background:var(--nude);color:var(--ink);padding:3px 10px;letter-spacing:.08em}
+
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;padding-block:24px 48px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--paper);padding:22px}
+.step{display:flex;align-items:baseline;gap:10px;margin:0 0 12px}
+.step b{font-size:12px;font-weight:900;background:var(--ink);color:var(--paper);width:22px;height:22px;display:inline-grid;place-items:center;flex:none}
+.step h2{font-size:16px;margin:0;font-weight:700}
+.step small{color:var(--muted);font-size:12px}
+section + section{margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+
+.langs{display:flex;flex-wrap:wrap;gap:8px}
+.langs button{border:1px solid var(--ink);background:var(--paper);color:var(--ink);padding:9px 16px;font-weight:700;font-size:14px;min-width:84px}
+.langs button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+
+.find{display:flex;gap:8px;margin-bottom:10px}
+.find input{flex:1;min-width:0;border:1px solid var(--ink);padding:9px 12px;font-size:14px}
+.cats{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px;scrollbar-width:thin}
+.cats button{flex:none;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:5px 11px;font-size:12px;font-weight:700;white-space:nowrap}
+.cats button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.cats button span{font-weight:500;opacity:.6;margin-left:3px}
+.prods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-height:640px;overflow-y:auto;padding:2px}
+@media (max-width:1000px){.prods{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){.prods{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.prod{position:relative;border:1px solid var(--line);background:var(--paper)}
+.prod > button{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:6px;padding:8px 8px 10px;width:100%;box-sizing:border-box}
+.prod > button:focus-visible{outline:2px solid var(--nude-deep);outline-offset:-2px}
+.prod img{width:100%;aspect-ratio:1;object-fit:cover;background:var(--soft);display:block;max-width:100%}
+.prod .cat{font-size:10px;letter-spacing:.08em;color:var(--nude-deep);font-weight:700}
+.prod .nm{font-size:12.5px;font-weight:700;line-height:1.3}
+.prod .en{font-size:11px;color:var(--muted);line-height:1.3}
+.prod .tick{position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);background:var(--paper);display:grid;place-items:center;font-size:13px;font-weight:900;color:transparent;pointer-events:none}
+.prod.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.prod.on .tick{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.noresult{grid-column:1/-1;color:var(--muted);font-size:13px;padding:20px 0;text-align:center}
+.picked li{margin:6px 0}
+.picked .row{display:flex;align-items:center;gap:6px}
+.picked .row span{flex:1;min-width:0}
+.picked input{width:72px;border:1px solid var(--line);padding:4px 6px;font-size:12px;text-transform:uppercase}
+.picked button{border:0;background:none;color:var(--muted);font-size:16px;line-height:1;padding:2px 4px}
+
+/* sticker */
+aside{position:sticky;top:calc(env(safe-area-inset-top,0px) + 70px)}
+@media (max-width:860px){aside{position:static}}
+.sticker{background:var(--ink);color:var(--paper);padding:20px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.sticker .lbl{font-size:10px;letter-spacing:.22em;color:#bdb6b0}
+.qrbox{background:var(--paper);padding:10px;width:100%;max-width:260px}
+.qrbox img{display:block;width:100%;height:auto;image-rendering:pixelated}
+.empty{aspect-ratio:1;display:grid;place-items:center;text-align:center;color:var(--muted);font-size:13px;padding:16px;border:1px dashed var(--line)}
+.sticker .cap{font-size:12px;letter-spacing:.06em;text-align:center}
+.sticker .cap b{color:var(--nude)}
+.summary{background:var(--paper);padding:16px 18px;font-size:13px}
+.summary ol{margin:6px 0 0;padding-left:18px}
+.summary .k{color:var(--muted);font-size:12px}
+.link{display:flex;gap:6px;margin-top:10px}
+.link input{flex:1;min-width:0;border:1px solid var(--line);padding:7px 8px;font-size:12px;color:var(--muted);background:var(--soft)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.btn{border:1px solid var(--ink);background:var(--paper);color:var(--ink);padding:10px 12px;font-weight:700;font-size:13px;text-align:center;text-decoration:none}
+.btn.primary{background:var(--ink);color:var(--paper)}
+.btn[aria-disabled="true"]{opacity:.4;pointer-events:none}
+.msg{font-size:12px;color:var(--nude-deep);min-height:1.5em;margin-top:6px}
+.tip{font-size:12px;color:var(--muted);margin-top:10px}
+
+.log{margin-top:24px}
+.log table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+.log th{text-align:left;font-size:11px;letter-spacing:.1em;color:var(--muted);font-weight:700;border-bottom:1px solid var(--ink);padding:6px 8px}
+.log td{border-bottom:1px solid var(--line);padding:8px}
+.log td button{border:0;background:none;text-decoration:underline;color:var(--ink);padding:0;font-size:12px}
+.log .none{color:var(--muted);font-size:13px;padding:10px 0}
+.scroll{overflow-x:auto}
+</style>
+
+<header>
+  <div class="wrap">
+    <div class="brand"><img src="img/logo_wh.png" alt="JUNGSAEMMOOL" width="516" height="72"><span>BUSAN MAJI · QR 발급</span></div>
+    <span class="staff">직원용</span>
+  </div>
+</header>
+
+<div class="wrap grid">
+  <div class="panel">
+    <section>
+      <div class="step"><b>1</b><h2>손님 언어</h2><small>손님 화면이 이 언어로 열려요</small></div>
+      <div class="langs" id="langs" role="group" aria-label="손님 언어">
+        <button type="button" id="lg-ja" data-lang="ja">日本語</button>
+        <button type="button" id="lg-zh-TW" data-lang="zh-TW">繁中 대만</button>
+        <button type="button" id="lg-zh-CN" data-lang="zh-CN">简中 중국</button>
+        <button type="button" id="lg-en" data-lang="en">English</button>
+        <button type="button" id="lg-ko" data-lang="ko">한국어</button>
+      </div>
+    </section>
+    <section>
+      <div class="step"><b>2</b><h2>사용한 제품</h2><small>정샘물 전 제품 <span id="total"></span>개 · 사진을 눌러 고르고, 컬러 번호는 오른쪽에 적어주세요</small></div>
+      <div class="find"><input id="q" type="search" placeholder="제품명 검색 (예: 누더, 쿠션, tint)" autocomplete="off" aria-label="제품명 검색"></div>
+      <div class="cats" id="cats" role="group" aria-label="카테고리"></div>
+      <div class="prods" id="prods"></div>
+    </section>
+    <section class="log">
+      <div class="step"><b>3</b><h2>오늘 발급한 QR</h2><small>이 기기에만 저장돼요</small></div>
+      <div class="scroll"><table><thead><tr><th>시간</th><th>언어</th><th>제품</th><th></th></tr></thead><tbody id="log"></tbody></table></div>
+      <p class="none" id="lognone">아직 발급한 QR이 없어요. 오른쪽에서 <b>발급 완료</b>를 누르면 여기에 쌓여요.</p>
+    </section>
+  </div>
+
+  <aside>
+    <div class="sticker">
+      <span class="lbl">QR STICKER · 35 × 35 mm</span>
+      <div class="qrbox" id="qrbox"><div class="empty">제품을 1개 이상 고르면 QR이 만들어져요</div></div>
+      <div class="cap">Your look, in your pocket.<br><b>20% OFF · BUSAN MAJI</b></div>
+    </div>
+    <div class="summary">
+      <div class="k" id="sumhead">선택한 제품</div>
+      <ol id="sumlist" class="picked"></ol>
+      <div class="link"><input id="url" readonly aria-label="손님 화면 링크"><button type="button" class="btn" id="copy">복사</button></div>
+      <div class="actions">
+        <a class="btn" id="open" href="#" target="_blank" rel="noopener">손님 화면 보기</a>
+        <button type="button" class="btn primary" id="issue">발급 완료 · 다음 손님</button>
+      </div>
+      <div class="msg" id="msg" aria-live="polite"></div>
+      <p class="tip">QR 이미지는 길게 누르거나(태블릿) 오른쪽 클릭(PC)해서 저장한 뒤 라벨 프린터로 35 × 35 mm로 출력하세요.</p>
+    </div>
+  </aside>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="products.js"></script>
+<script>
+const CUSTOMER_URL="https://honghae623.github.io/jsm-busan-maji/kit.html";
+const P=window.MAJI_P||[];
+const CATK=window.MAJI_CAT?window.MAJI_CAT.ko:{};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const LNAME={ja:"日本語","zh-TW":"繁中","zh-CN":"简中",en:"EN",ko:"한국어"};
+const LKEY={ja:"ja","zh-TW":"zh-tw","zh-CN":"zh-cn",en:"en",ko:"ko"};
+// opens in a working state: an example pick the artist can change
+const state={lang:"ja",sel:[1,3,6],shade:{1:"21"}};
+
+const prods=document.getElementById("prods");
+document.getElementById("total").textContent=P.length;
+prods.innerHTML=P.map(p=>`
+ <div class="prod" id="p${p.id}">
+  <button type="button" id="pick${p.id}" aria-pressed="false"><img src="${p.img}" alt="" width="200" height="200" loading="lazy"><span class="cat">${esc(CATK[p.cat]||"")}</span><span class="nm">${esc(p.ko.replace(/^정샘물 /,""))}</span><span class="en">${esc(p.name)}</span></button>
+  <span class="tick" aria-hidden="true">✓</span>
+ </div>`).join("")+'<p class="noresult" id="noresult" hidden>검색 결과가 없어요.</p>';
+P.forEach(p=>{
+  document.getElementById("pick"+p.id).addEventListener("click",()=>{
+    const i=state.sel.indexOf(p.id);
+    if(i>=0){state.sel.splice(i,1)}else{state.sel.push(p.id)}
+    render();
+    if(state.sel.includes(p.id)){const s=document.getElementById("sh"+p.id);if(s)s.focus({preventScroll:true});}
+  });
+});
+// category chips + search
+const cats=[["all","전체"]].concat(Object.keys(CATK).filter(k=>P.some(p=>p.cat===k)).map(k=>[k,CATK[k]]));
+const filt={cat:"all",q:""};
+document.getElementById("cats").innerHTML=cats.map(([k,n])=>`<button type="button" data-cat="${k}" aria-pressed="${k==="all"}">${esc(n)}<span>${k==="all"?P.length:P.filter(p=>p.cat===k).length}</span></button>`).join("");
+document.querySelectorAll("#cats button").forEach(b=>b.addEventListener("click",()=>{filt.cat=b.dataset.cat;applyFilter()}));
+document.getElementById("q").addEventListener("input",e=>{filt.q=e.target.value.trim().toLowerCase();applyFilter()});
+function applyFilter(){
+  document.querySelectorAll("#cats button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.cat===filt.cat?"true":"false"));
+  const words=filt.q.split(/\s+/).filter(Boolean);let n=0;
+  P.forEach(p=>{
+    const hay=(p.ko+" "+p.name).toLowerCase();
+    const ok=(filt.cat==="all"||p.cat===filt.cat)&&words.every(w=>hay.includes(w));
+    document.getElementById("p"+p.id).hidden=!ok;if(ok)n++;
+  });
+  document.getElementById("noresult").hidden=n>0;
+}
+document.querySelectorAll("#langs button").forEach(b=>b.addEventListener("click",()=>{state.lang=b.dataset.lang;render()}));
+
+function link(){
+  const parts=[LKEY[state.lang]].concat(state.sel.map(id=>id+(state.shade[id]?"x"+state.shade[id]:"")));
+  return CUSTOMER_URL+"#"+parts.join("-");
+}
+function render(keepInputs){
+  document.querySelectorAll("#langs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===state.lang?"true":"false"));
+  P.forEach(p=>{
+    const on=state.sel.includes(p.id);
+    document.getElementById("p"+p.id).classList.toggle("on",on);
+    document.getElementById("pick"+p.id).setAttribute("aria-pressed",on?"true":"false");
+  });
+  const box=document.getElementById("qrbox"),url=document.getElementById("url"),open=document.getElementById("open"),issue=document.getElementById("issue");
+  const has=state.sel.length>0;
+  document.getElementById("sumhead").textContent=has?`선택한 제품 ${state.sel.length}개 · 손님 언어 ${LNAME[state.lang]}`:"선택한 제품 없음";
+  if(!keepInputs){
+    const ul=document.getElementById("sumlist");
+    ul.innerHTML=state.sel.map(id=>{const p=P.find(x=>x.id===id);if(!p)return"";return `<li><div class="row"><span>${esc(p.ko.replace(/^정샘물 /,""))}</span><input id="sh${id}" maxlength="8" placeholder="컬러" autocomplete="off" aria-label="컬러 번호" value="${esc(state.shade[id]||"")}"><button type="button" data-rm="${id}" aria-label="빼기">×</button></div></li>`}).join("");
+    ul.querySelectorAll("input").forEach(inp=>inp.addEventListener("input",e=>{
+      const id=+e.target.id.slice(2);const v=e.target.value.replace(/[^A-Za-z0-9]/g,"").slice(0,8);
+      if(v!==e.target.value)e.target.value=v;state.shade[id]=v.toUpperCase();render(true);
+    }));
+    ul.querySelectorAll("button[data-rm]").forEach(b=>b.addEventListener("click",()=>{const id=+b.dataset.rm;state.sel=state.sel.filter(x=>x!==id);delete state.shade[id];render();}));
+  }
+  if(!has){box.innerHTML='<div class="empty">제품을 1개 이상 고르면 QR이 만들어져요</div>';url.value="";open.setAttribute("aria-disabled","true");issue.disabled=true;return;}
+  const u=link();
+  url.value=u;open.href=u;open.removeAttribute("aria-disabled");issue.disabled=false;
+  try{
+    const qr=qrcode(0,"M");qr.addData(u);qr.make();
+    box.innerHTML=`<img alt="손님 화면 QR 코드" src="${qr.createDataURL(10,2)}">`;
+  }catch(e){box.innerHTML='<div class="empty">QR을 만들지 못했어요. 페이지를 새로고침해 주세요.</div>';}
+}
+
+// issue log (per device)
+function getLog(){try{return JSON.parse(localStorage.getItem("maji-qr-log")||"[]")}catch(e){return []}}
+function setLog(l){try{localStorage.setItem("maji-qr-log",JSON.stringify(l))}catch(e){}}
+function drawLog(){
+  const today=new Date().toDateString();
+  const l=getLog().filter(x=>new Date(x.t).toDateString()===today);
+  document.getElementById("lognone").hidden=l.length>0;
+  document.querySelector(".log .scroll").hidden=l.length===0;
+  document.getElementById("log").innerHTML=l.slice().reverse().map((x,i)=>{
+    const d=new Date(x.t);const hm=String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");
+    return `<tr><td>${hm}</td><td>${LNAME[x.lang]}</td><td>${x.sel.map(id=>{const p=P.find(q=>q.id===id);return esc(p?p.ko.replace(/^정샘물 /,""):"#"+id)+(x.shade[id]?" ("+esc(x.shade[id])+")":"")}).join(", ")}</td><td><button type="button" data-i="${l.length-1-i}">다시 열기</button></td></tr>`;
+  }).join("");
+  document.querySelectorAll("#log button").forEach(b=>b.addEventListener("click",()=>{
+    const x=l[+b.dataset.i];state.lang=x.lang;state.sel=x.sel.slice();state.shade=Object.assign({},x.shade);render();
+    say("이전 QR을 다시 열었어요.");
+  }));
+}
+function say(t){document.getElementById("msg").textContent=t}
+document.getElementById("issue").addEventListener("click",()=>{
+  if(!state.sel.length)return;
+  const l=getLog();l.push({t:Date.now(),lang:state.lang,sel:state.sel.slice(),shade:Object.assign({},state.shade)});setLog(l.slice(-200));
+  state.sel=[];state.shade={};render();drawLog();
+  say("발급을 기록했어요. 다음 손님의 제품을 골라주세요.");
+});
+document.getElementById("copy").addEventListener("click",()=>{
+  const u=document.getElementById("url");if(!u.value)return;
+  try{navigator.clipboard.writeText(u.value).then(()=>say("링크를 복사했어요."),()=>{u.select();say("링크를 선택했어요. Ctrl+C로 복사하세요.")})}
+  catch(e){u.select();say("링크를 선택했어요. Ctrl+C로 복사하세요.")}
+});
+render();drawLog();
+</script>
+</html>
