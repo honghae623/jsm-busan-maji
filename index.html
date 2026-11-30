@@ -873,7 +873,7 @@ document.querySelectorAll(".langs button").forEach(b=>b.addEventListener("click"
 
   // split headings into words (Latin) or characters (CJK) for a word-by-word build
   window.__split = function(){
-    document.querySelectorAll('.rv.pre[data-fx="split"]').forEach(el=>{
+    document.querySelectorAll('.rv[data-fx="split"]').forEach(el=>{
       const text = el.textContent;
       const parts = / /.test(text.trim()) ? text.split(/(\s+)/) : Array.from(text);
       el.textContent = "";
@@ -889,14 +889,20 @@ document.querySelectorAll(".langs button").forEach(b=>b.addEventListener("click"
     });
   };
 
+  // replays in both directions: an element hides again once it is fully off screen,
+  // so it builds in again whether you scroll down to it or back up to it
   const io = new IntersectionObserver(entries=>{
-    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.remove("pre"); io.unobserve(e.target); } });
-  }, { threshold: .15, rootMargin: "0px 0px -8% 0px" });
+    entries.forEach(e=>{
+      const el = e.target;
+      if(!e.isIntersecting){ el.classList.add("pre"); return; }
+      if(e.intersectionRatio >= .15 || e.intersectionRect.height > window.innerHeight * .3) el.classList.remove("pre");
+    });
+  }, { threshold: [0, .15] });
 
   const vh = window.innerHeight;
   document.querySelectorAll(".rv").forEach(el=>{
-    if(el.getBoundingClientRect().top < vh * .9) return;   // already on screen: leave visible
-    el.classList.add("pre"); io.observe(el);
+    if(el.getBoundingClientRect().top >= vh * .9) el.classList.add("pre");   // already on screen: leave visible
+    io.observe(el);
   });
   window.__split();
 
@@ -905,8 +911,9 @@ document.querySelectorAll(".langs button").forEach(b=>b.addEventListener("click"
   const co = new IntersectionObserver(entries=>{
     entries.forEach(e=>{
       if(!e.isIntersecting) return;
-      co.unobserve(e.target);
-      const el = e.target, end = parseInt(el.textContent,10);
+      const el = e.target;
+      if(!el.dataset.end) el.dataset.end = el.textContent;
+      const end = parseInt(el.dataset.end,10);
       if(isNaN(end)) return;
       const t0 = performance.now(), dur = 1200;
       (function tick(t){
