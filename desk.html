@@ -129,7 +129,7 @@ aside{position:sticky;top:calc(env(safe-area-inset-top,0px) + 70px)}
       </div>
       <div class="course" id="course" role="group" aria-label="코스">
         <button type="button" id="co-makeup" data-course="makeup"><b>메이크업</b><span>약 20분 · 아티스트 메이크업</span></button>
-        <button type="button" id="co-express" data-course="express"><b>익스프레스</b><span>약 3분 · 컬러 매칭 + 샘플 파우치</span></button>
+        <button type="button" id="co-express" data-course="express"><b>익스프레스</b><span>약 3분 · 호수 매칭 + 샘플 2종 (프렙 · 파운데이션)</span></button>
       </div>
     </section>
     <section>
@@ -210,7 +210,13 @@ function applyFilter(){
   document.getElementById("noresult").hidden=n>0;
 }
 document.querySelectorAll("#langs button").forEach(b=>b.addEventListener("click",()=>{state.lang=b.dataset.lang;render()}));
-document.querySelectorAll("#course button").forEach(b=>b.addEventListener("click",()=>{state.course=b.dataset.course;render()}));
+// express = 2 samples: a prep + a foundation in the customer's shade (preset, staff can change)
+const EXPRESS_SET=[4,62];
+document.querySelectorAll("#course button").forEach(b=>b.addEventListener("click",()=>{
+  const c=b.dataset.course;if(c===state.course)return;state.course=c;
+  if(c==="express"){state.sel=EXPRESS_SET.slice();state.shade={};render();const s=document.getElementById("sh62");if(s){s.placeholder="호수";s.focus({preventScroll:true});}say("익스프레스: 프렙과 파운데이션 샘플을 골라뒀어요. 파운데이션 호수를 적어주세요.");}
+  else render();
+}));
 
 function link(){
   const parts=[LKEY[state.lang]].concat(state.course==="express"?["e"]:[],state.sel.map(id=>id+(state.shade[id]?"x"+state.shade[id]:"")));
