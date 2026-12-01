@@ -58,7 +58,7 @@
     function sendList(){
       var parts = (location.hash || "").replace(/^#/, "").split("-").filter(Boolean);
       var items = parts.filter(function(p){ return /^\d+(x[A-Za-z0-9]{1,8})?$/.test(p); });
-      track("view_item_list", { item_count: items.length, items: items.join(","), is_sample: items.length === 0, course: parts.indexOf("e") > -1 ? "express" : "makeup", source: /utm_source=luggage_tag/.test(location.search) ? "luggage_tag" : "qr" });
+      track("view_item_list", { item_count: items.length, items: items.join(","), is_sample: items.length === 0, course: parts.indexOf("e") > -1 ? "express" : "makeup", discount: (function(){ for(var i=0;i<parts.length;i++){ var m=/^d(\d+)$/.exec(parts[i]); if(m) return +m[1]; } return null; })(), source: /utm_source=luggage_tag/.test(location.search) ? "luggage_tag" : "qr" });
     }
     sendList();
     window.addEventListener("hashchange", sendList);
@@ -74,7 +74,7 @@
       var parts = u.split("#")[1] ? u.split("#")[1].split("-") : [];
       var lang = parts[0] === "zh" ? "zh-" + parts[1] : parts[0];
       var items = parts.filter(function(p){ return /^\d+(x[A-Za-z0-9]{1,8})?$/.test(p); });
-      track("generate_qr", { customer_language: lang || "", course: parts.indexOf("e") > -1 ? "express" : "makeup", item_count: items.length, items: items.join(",") });
+      track("generate_qr", { customer_language: lang || "", course: parts.indexOf("e") > -1 ? "express" : "makeup", item_count: items.length, items: items.join(","), discount: (function(){ for(var i=0;i<parts.length;i++){ var m=/^d(\d+)$/.exec(parts[i]); if(m) return +m[1]; } return null; })() });
     });
   }
 })();

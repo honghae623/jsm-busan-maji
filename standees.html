@@ -38,6 +38,8 @@ figcaption{font-size:12px;color:#4a4642;letter-spacing:.06em;text-align:center}
 .pad{padding-left:calc(44 * var(--u));padding-right:calc(44 * var(--u))}
 .top{display:flex;justify-content:space-between;align-items:center;padding-top:calc(48 * var(--u))}
 .top img{height:calc(22 * var(--u));width:auto;display:block}
+.lockup{display:flex;flex-direction:column;align-items:center;gap:calc(5 * var(--u))}
+.top img.lk-sub{height:calc(8 * var(--u));opacity:.72}
 .top span{font-size:calc(11 * var(--u));letter-spacing:.2em;font-weight:700}
 .arr .top span{color:var(--mute)}
 .eyebrow{margin-top:calc(56 * var(--u));font-size:calc(14 * var(--u));letter-spacing:.24em;font-weight:700;color:var(--nude)}
@@ -61,6 +63,7 @@ figcaption{font-size:12px;color:#4a4642;letter-spacing:.06em;text-align:center}
 .stats div+div{padding-left:calc(16 * var(--u));border-left:calc(1.2 * var(--u)) solid var(--line)}
 .dep .stats div+div{border-color:rgba(20,19,18,.25)}
 .stats strong{display:block;font-size:calc(58 * var(--u));font-weight:900;line-height:1;letter-spacing:-.04em}
+.stats strong small{display:block;font-size:calc(11 * var(--u));font-weight:700;letter-spacing:.16em;margin-bottom:calc(4 * var(--u))}
 .arr .stats div:first-child strong{color:var(--nude)}
 .stats span{display:block;margin-top:calc(10 * var(--u));font-size:calc(12.5 * var(--u));line-height:1.4;font-weight:500}
 .arr .stats span{color:var(--mute)}
@@ -129,7 +132,7 @@ html.solo .row{gap:0}
     <!-- ARRIVALS 1F -->
     <figure id="f-arr">
       <section class="std arr" aria-label="Arrivals standee">
-        <div class="pad top"><img src="img/logo_wh.png" alt="JUNGSAEMMOOL" width="516" height="72"><span>BUSAN MAJI · PUS</span></div>
+        <div class="pad top"><span class="lockup"><img src="img/logo_wh.png" alt="JUNGSAEMMOOL" width="516" height="72"><img class="lk-sub" src="img/busan-maji_wh.png" alt="BUSAN MAJI" width="553" height="46"></span><span>PUS</span></div>
         <div class="maji" lang="ko" aria-hidden="true">맞이</div>
         <p class="maji-tag"><b>Ma</b>keup <b>J</b>ust <b>I</b>n time</p>
         <div class="pad">
@@ -150,7 +153,7 @@ html.solo .row{gap:0}
           <div class="stats">
             <div><strong>FREE</strong><span>Artist makeup<br>無料 · 免費 · 무료</span></div>
             <div><strong>20′</strong><span>About 20 min · 약 20분<br><b class="ex">No time? 3-min Express + 2 samples</b></span></div>
-            <div><strong class="pct">20%</strong><span>Off the products used<br>使用アイテム割引 · 產品折扣</span></div>
+            <div><strong class="pct"><small>UP TO</small>20%</strong><span>Roulette coupon<br>ルーレット · 轉盤優惠 · 룰렛 쿠폰</span></div>
           </div>
           <ol class="steps">
             <li><span class="n">1</span><div><b>Passport only, no booking</b><small>パスポートだけでOK · 只需護照,免預約 · 여권만, 예약 없이</small></div></li>
@@ -175,7 +178,7 @@ html.solo .row{gap:0}
     <!-- DEPARTURES 2F -->
     <figure id="f-dep">
       <section class="std dep" aria-label="Departures standee">
-        <div class="pad top"><img src="img/logo_bk.png" alt="JUNGSAEMMOOL" width="516" height="72"><span>BUSAN MAJI · PUS</span></div>
+        <div class="pad top"><span class="lockup"><img src="img/logo_bk.png" alt="JUNGSAEMMOOL" width="516" height="72"><img class="lk-sub" src="img/busan-maji_bk.png" alt="BUSAN MAJI" width="553" height="46"></span><span>PUS</span></div>
         <div class="maji" lang="ko" aria-hidden="true">맞이</div>
         <p class="maji-tag"><b>Ma</b>keup <b>J</b>ust <b>I</b>n time</p>
         <div class="pad">
@@ -196,7 +199,7 @@ html.solo .row{gap:0}
           <div class="stats">
             <div><strong>FREE</strong><span>Artist makeup<br>無料 · 免費 · 무료</span></div>
             <div><strong>1F</strong><span>Arrivals hall<br>到着ロビー · 入境大廳 · 도착층</span></div>
-            <div><strong class="pct">20%</strong><span>Off the products used<br>使用アイテム割引 · 產品折扣</span></div>
+            <div><strong class="pct"><small>UP TO</small>20%</strong><span>Roulette coupon<br>ルーレット · 轉盤優惠 · 룰렛 쿠폰</span></div>
           </div>
           <ol class="steps">
             <li><span class="n">1</span><div><b>Already got your MAJI look?</b><small>MAJIメイクを投稿 · 分享你的MAJI妝容 · 分享你的MAJI妆容 · MAJI 메이크업을 올려주세요</small></div></li>
@@ -221,7 +224,7 @@ html.solo .row{gap:0}
     <!-- TAX REFUND KIOSK -->
     <figure id="f-ref">
       <section class="std dep ref" aria-label="Tax refund kiosk standee">
-        <div class="pad top"><img src="img/logo_bk.png" alt="JUNGSAEMMOOL" width="516" height="72"><span>BUSAN MAJI · PUS</span></div>
+        <div class="pad top"><span class="lockup"><img src="img/logo_bk.png" alt="JUNGSAEMMOOL" width="516" height="72"><img class="lk-sub" src="img/busan-maji_bk.png" alt="BUSAN MAJI" width="553" height="46"></span><span>PUS</span></div>
         <div class="maji" lang="ko" aria-hidden="true">맞이</div>
         <p class="maji-tag"><b>Ma</b>keup <b>J</b>ust <b>I</b>n time</p>
         <div class="pad">
@@ -242,7 +245,7 @@ html.solo .row{gap:0}
           <div class="stats">
             <div><strong>FREE</strong><span>Artist makeup<br>無料 · 免費 · 무료</span></div>
             <div><strong>1F</strong><span>Arrivals hall<br>到着ロビー · 入境大廳 · 도착층</span></div>
-            <div><strong class="pct">20%</strong><span>Off the products used<br>使用アイテム割引 · 產品折扣</span></div>
+            <div><strong class="pct"><small>UP TO</small>20%</strong><span>Roulette coupon<br>ルーレット · 轉盤優惠 · 룰렛 쿠폰</span></div>
           </div>
           <ol class="steps">
             <li><span class="n">1</span><div><b>Save the page for your next trip</b><small>QRを保存 · 收藏頁面 · 收藏页面 · 페이지 저장하기</small></div></li>

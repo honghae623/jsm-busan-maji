@@ -159,6 +159,7 @@ section.block{padding-block:88px;border-bottom:1px solid var(--line)}
 .stub{border-left:2px dashed #4a4643;padding:28px 18px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;background:var(--nude);color:var(--ink)}
 .stub .off{font-size:60px;font-weight:900;letter-spacing:-.04em;line-height:.9}
 .stub .off small{font-size:22px}
+.stub .off small.upto{display:block;font-size:11px;font-weight:700;letter-spacing:.16em;margin-bottom:4px}
 .stub p{font-size:12px;line-height:1.45}
 .stub .bars{height:44px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 8px,var(--ink) 8px 11px,transparent 11px 13px)}
 .pass-note{margin-top:10px;font-size:12px;color:var(--muted)}
@@ -175,6 +176,7 @@ section.block{padding-block:88px;border-bottom:1px solid var(--line)}
 .pass.mini .stub{padding:16px 12px;gap:8px}
 .pass.mini .stub .off{font-size:40px}
 .pass.mini .stub .off small{font-size:16px}
+.pass.mini .stub .off small.upto{font-size:9px}
 .pass.mini .stub p{font-size:10px}
 .pass.mini .stub .bars{height:28px}
 @media (max-width:900px){.how{grid-template-columns:1fr}}
@@ -351,7 +353,7 @@ html[lang="ja"] .final h2,html[lang^="zh"] .final h2,html[lang="ko"] .final h2{l
         <div class="stat hot"><strong>FREE</strong><span data-i18n="s1_t"></span></div>
         <div class="stat hot"><strong>FREE</strong><span data-i18n="s2_t"></span></div>
         <div class="stat"><strong><span class="count">20</span>′</strong><span data-i18n="chip_time"></span></div>
-        <div class="stat"><strong><span data-cfg="discount"></span>%</strong><span data-i18n="pass_off"></span></div>
+        <div class="stat"><strong><span data-cfg="discountMin"></span>–<span data-cfg="discount"></span>%</strong><span data-i18n="st_cpn"></span></div>
       </div>
       <div class="ctas">
         <a class="btn solid" href="#how" data-i18n="cta_how"></a>
@@ -393,7 +395,7 @@ html[lang="ja"] .final h2,html[lang^="zh"] .final h2,html[lang="ko"] .final h2{l
               </div>
             </div>
             <div class="stub">
-              <div class="off"><span data-cfg="discount"></span><small>%</small></div>
+              <div class="off"><small class="upto">UP TO</small><span data-cfg="discount"></span><small>%</small></div>
               <p data-i18n="pass_off"></p>
               <div class="bars" aria-hidden="true"></div>
             </div>
@@ -552,7 +554,8 @@ try{ if('scrollRestoration' in history) history.scrollRestoration='manual'; }cat
 })();
 /* ===== Edit event details here ===== */
 const CONFIG = {
-  discount: "20",                          // coupon % (placeholder)
+  discount: "20",                          // roulette coupon: highest %
+  discountMin: "5",                        // roulette coupon: lowest % (prizes 5 / 10 / 15 / 20)
   period:   "2026.12.18 – 2027.01.31",     // event dates (placeholder)
   hours:    "09:00 – 21:00"                // booth hours (placeholder)
 };
@@ -567,17 +570,17 @@ en:{
  cta_how:"How it works",cta_find:"Find the booth",
  maji_def:"Korean for welcoming someone who has just arrived.",
  how_eyebrow:"From the gate to your new look",how_title:"Four steps from the gate",
- how_sub:"The makeup and the product guide cost nothing. Love the result? Your products are discounted, and following us with a review gets you a luggage tag.",
+ how_sub:"The makeup and the product guide cost nothing. Love the result? Spin the roulette for up to 20% off your products, and following us with a review gets you a luggage tag.",
  more_note:"Opens the official JUNGSAEMMOOL online store",
  more_btn:"View all products",
  s4_d:"Follow JUNGSAEMMOOL's official account.<br>Share your look on Instagram, X, Weibo or Xiaohongshu and tag #BUSANMAJI and #JUNGSAEMMOOL.<br>Show the follow and your post at the counter and take home a JUNGSAEMMOOL luggage tag.",
  s4_t:"Follow, post, get a luggage tag",
  s1_t:"Artist makeup",s1_d:"Show your passport. An artist checks your skin and creates your look in about 20 minutes.",
  s2_t:"Your product card",s2_d:"You get a card listing every product and shade used on your face, so you can recreate the look at home.",
- s3_t:"Discount on your products",s3_d:"After your makeup, shop at the BUSAN MAJI counter and use your Beauty Pass coupon.",
+ s3_t:"Spin for 5–20% off",s3_d:"After your makeup, spin the roulette at the booth for a 5, 10, 15 or 20% coupon, then use it at the BUSAN MAJI counter.",
  pass_from:"From",pass_from_v:"Anywhere",pass_to:"To",pass_gate:"Gate",pass_gate_v:"Arrivals 1F",pass_seat:"Seat",pass_seat_v:"Artist chair",pass_class:"Class",
  pass_off:"",
- pass_note:"Coupon is issued after your makeup. One per person, valid during the event period.",
+ pass_note:"Spin the roulette after your makeup. One spin and one coupon per person, valid during the event period.", st_cpn:"Roulette coupon",
  looks_eyebrow:"Today's arrivals board",looks_title:"Choose your look",looks_sub:"Pick one, or let the artist choose what suits your skin and your trip.",
  col_look:"Look",col_time:"Time",col_status:"Status",status:"Boarding",
  look1:"Flight-tired skin, made sheer and clear like bare skin.",
@@ -622,17 +625,17 @@ ja:{
  cta_how:"参加方法を見る",cta_find:"ブースの場所",
  maji_def:"「到着した人を迎える」という意味の韓国語。",
  how_eyebrow:"ゲートから新しいメイクまで",how_title:"ゲートから4ステップ",
- how_sub:"メイクとアイテム案内は無料。気に入ったら使用アイテムが割引に。ジョンセンムルをフォローしてレビューを投稿するとラゲッジタグをプレゼント。",
+ how_sub:"メイクとアイテム案内は無料。気に入ったらルーレットで使用アイテムが最大20%オフに。ジョンセンムルをフォローしてレビューを投稿するとラゲッジタグをプレゼント。",
  more_note:"ジョンセンムル公式オンラインストアに移動します",
  more_btn:"製品をもっと見る",
  s4_d:"ジョンセンムル公式アカウントをフォロー。<br>Instagram・X・Weibo・小紅書などに#BUSANMAJIと#JUNGSAEMMOOLを付けてメイクを投稿。<br>カウンターでフォロー画面と投稿を見せると、ジョンセンムルのラゲッジタグをプレゼント。",
  s4_t:"フォロー＆レビューでラゲッジタグ",
  s1_t:"アーティストメイク",s1_d:"パスポートをご提示ください。アーティストが肌を診断し、約20分でメイクを仕上げます。",
  s2_t:"アイテムカード",s2_d:"使用したアイテムと色番号をすべて記載したカードをお渡し。帰国後も同じメイクを再現できます。",
- s3_t:"使用アイテムが割引に",s3_d:"メイク後にBUSAN MAJIカウンターで購入すると、ビューティーパスのクーポンが使えます。",
+ s3_t:"ルーレットで最大20%オフ",s3_d:"メイク後にブースでルーレットを回すと、5・10・15・20%のいずれかのクーポンが当たります。BUSAN MAJIカウンターでご利用ください。",
  pass_from:"出発",pass_from_v:"あなたの街",pass_to:"到着",pass_gate:"ゲート",pass_gate_v:"到着ロビー1F",pass_seat:"座席",pass_seat_v:"アーティストチェア",pass_class:"クラス",
  pass_off:"",
- pass_note:"クーポンはメイク後に発行。お一人様1枚、イベント期間中有効。",
+ pass_note:"メイク後にルーレットを1回。クーポンはお一人様1枚、イベント期間中有効。", st_cpn:"ルーレットクーポン",
  looks_eyebrow:"本日の到着案内板",looks_title:"メイクを選ぶ",looks_sub:"お好きなメイクを選ぶか、肌と旅に合わせてアーティストにお任せください。",
  col_look:"メイク",col_time:"所要時間",col_status:"状況",status:"案内中",
  look1:"長いフライトで疲れた肌を、素肌のように薄く澄んだ肌に。",
@@ -677,17 +680,17 @@ ja:{
  cta_how:"參加方式",cta_find:"找到攤位",
  maji_def:"韓文,意思是「迎接剛抵達的人」。",
  how_eyebrow:"從登機門到全新妝容",how_title:"從登機門出發的四個步驟",
- how_sub:"化妝與產品介紹完全免費。喜歡的話,使用的產品可享折扣;追蹤鄭泉水並發布評論還能獲得行李吊牌。",
+ how_sub:"化妝與產品介紹完全免費。喜歡的話,轉盤可抽使用產品最高20%折扣;追蹤鄭泉水並發布評論還能獲得行李吊牌。",
  more_note:"前往鄭泉水官方網站",
  more_btn:"查看更多產品",
  s4_d:"追蹤鄭泉水官方帳號。<br>在Instagram、X、微博、小紅書等平台標記#BUSANMAJI和#JUNGSAEMMOOL分享妝容。<br>在櫃檯出示追蹤畫面與貼文,即可獲得鄭泉水行李吊牌。",
  s4_t:"追蹤並發布評論,領取行李吊牌",
  s1_t:"彩妝師化妝",s1_d:"出示護照。彩妝師會先了解你的膚況,約20分鐘完成妝容。",
  s2_t:"專屬產品卡",s2_d:"卡片列出臉上使用的每一款產品與色號,回家也能自己畫出同樣的妝。",
- s3_t:"使用產品享折扣",s3_d:"化妝後在BUSAN MAJI櫃檯購買產品,即可使用美妝通行證優惠券。",
+ s3_t:"轉盤抽最高20%折扣",s3_d:"化妝後在攤位轉動輪盤,可抽中5、10、15或20%的優惠券,於BUSAN MAJI櫃檯使用。",
  pass_from:"出發",pass_from_v:"你的城市",pass_to:"抵達",pass_gate:"登機門",pass_gate_v:"入境大廳1F",pass_seat:"座位",pass_seat_v:"彩妝師座椅",pass_class:"艙等",
  pass_off:"",
- pass_note:"化妝完成後發放優惠券。每人限一張,活動期間有效。",
+ pass_note:"化妝後轉一次輪盤。每人限一張優惠券,活動期間有效。", st_cpn:"轉盤優惠券",
  looks_eyebrow:"今日入境看板",looks_title:"選擇你的妝容",looks_sub:"自己挑選,或交給彩妝師依膚況與行程決定。",
  col_look:"妝容",col_time:"時間",col_status:"狀態",status:"服務中",
  look1:"長途飛行後疲憊的肌膚,如素肌般輕薄透亮。",
@@ -732,17 +735,17 @@ ja:{
  cta_how:"参与方式",cta_find:"找到展位",
  maji_def:"韩语,意为“迎接刚到达的人”。",
  how_eyebrow:"从登机口到全新妆容",how_title:"从登机口出发的四个步骤",
- how_sub:"化妆和产品讲解全部免费。喜欢的话,使用的产品可享折扣;关注郑泉水并发布评价还能获得行李牌。",
+ how_sub:"化妆和产品讲解全部免费。喜欢的话,转盘可抽使用产品最高20%折扣;关注郑泉水并发布评价还能获得行李牌。",
  more_note:"前往郑泉水官方网站",
  more_btn:"查看更多产品",
  s4_d:"关注郑泉水官方账号。<br>在Instagram、X、微博、小红书等平台标记#BUSANMAJI和#JUNGSAEMMOOL分享妆容。<br>在柜台出示关注页面和帖子,即可获得郑泉水行李牌。",
  s4_t:"关注并发布评价,领取行李牌",
  s1_t:"化妆师上妆",s1_d:"出示护照。化妆师先了解你的肤质,约20分钟完成妆容。",
  s2_t:"专属产品卡",s2_d:"卡片列出脸上使用的每一款产品和色号,回家也能自己画出同样的妆。",
- s3_t:"使用产品享折扣",s3_d:"化妆后在BUSAN MAJI柜台购买产品,即可使用美妆通行证优惠券。",
+ s3_t:"转盘抽最高20%折扣",s3_d:"化妆后在展位转动转盘,可抽中5、10、15或20%的优惠券,在BUSAN MAJI柜台使用。",
  pass_from:"出发",pass_from_v:"你的城市",pass_to:"到达",pass_gate:"登机口",pass_gate_v:"到达大厅1F",pass_seat:"座位",pass_seat_v:"化妆师座椅",pass_class:"舱位",
  pass_off:"",
- pass_note:"化妆完成后发放优惠券。每人限一张,活动期间有效。",
+ pass_note:"化妆后转一次转盘。每人限一张优惠券,活动期间有效。", st_cpn:"转盘优惠券",
  looks_eyebrow:"今日到达看板",looks_title:"选择你的妆容",looks_sub:"自己挑选,或交给化妆师根据肤质和行程决定。",
  col_look:"妆容",col_time:"时间",col_status:"状态",status:"服务中",
  look1:"长途飞行后疲惫的肌肤,如素肌般轻薄透亮。",
@@ -787,17 +790,17 @@ ko:{
  cta_how:"참여 방법",cta_find:"부스 위치",
  maji_def:"도착한 사람을 반갑게 맞이한다는 뜻의 한국어.",
  how_eyebrow:"게이트에서 새 메이크업까지",how_title:"게이트에서 시작하는 4단계",
- how_sub:"메이크업과 제품 안내는 무료예요. 마음에 들면 사용한 제품을 할인받고, 정샘물 계정을 팔로우하고 리뷰를 남기면 러기지택을 드려요.",
+ how_sub:"메이크업과 제품 안내는 무료예요. 마음에 들면 룰렛을 돌려 사용한 제품을 최대 20% 할인받고, 정샘물 계정을 팔로우하고 리뷰를 남기면 러기지택을 드려요.",
  more_note:"정샘물 공식 홈페이지 전체 제품으로 이동해요",
  more_btn:"제품 더보기",
  s4_d:"정샘물 공식 계정을 팔로우해 주세요.<br>인스타그램, X, 웨이보, 샤오홍슈 등에 #BUSANMAJI #JUNGSAEMMOOL을 태그해 메이크업을 올려주세요.<br>카운터에서 팔로우 화면과 게시물을 보여주면 정샘물 러기지택을 드려요.",
  s4_t:"팔로우하고 리뷰 쓰면 러기지택",
  s1_t:"아티스트 메이크업",s1_d:"여권을 보여주세요. 아티스트가 피부를 확인하고 약 20분 동안 메이크업해요.",
  s2_t:"제품 카드",s2_d:"얼굴에 사용한 모든 제품과 컬러 번호를 적은 카드를 드려요. 집에서도 같은 메이크업을 할 수 있어요.",
- s3_t:"사용 제품 할인",s3_d:"메이크업 후 BUSAN MAJI 카운터에서 구매하면 뷰티 패스 쿠폰을 쓸 수 있어요.",
+ s3_t:"룰렛 돌리고 최대 20% 할인",s3_d:"메이크업 후 부스에서 룰렛을 돌리면 5·10·15·20% 중 하나의 쿠폰을 받아요. BUSAN MAJI 카운터에서 쓰세요.",
  pass_from:"출발",pass_from_v:"당신의 도시",pass_to:"도착",pass_gate:"게이트",pass_gate_v:"도착층 1F",pass_seat:"좌석",pass_seat_v:"아티스트 체어",pass_class:"클래스",
  pass_off:"",
- pass_note:"쿠폰은 메이크업 후 발급돼요. 1인 1매, 이벤트 기간 내 사용 가능.",
+ pass_note:"메이크업 후 룰렛 1회. 쿠폰은 1인 1매, 이벤트 기간 내 사용 가능.", st_cpn:"룰렛 쿠폰",
  looks_eyebrow:"오늘의 도착 안내판",looks_title:"메이크업 고르기",looks_sub:"직접 고르거나, 피부와 여행에 맞게 아티스트에게 맡겨주세요.",
  col_look:"메이크업",col_time:"소요 시간",col_status:"상태",status:"진행 중",
  look1:"긴 비행으로 지친 피부를 맨살처럼 얇고 맑게.",
@@ -845,7 +848,7 @@ function setLang(lang){
 }
 document.querySelectorAll("[data-cfg]").forEach(el=>{
   const k=el.dataset.cfg;
-  el.textContent = k==="discountTag" ? CONFIG.discount+"% OFF" : CONFIG[k];
+  el.textContent = k==="discountTag" ? CONFIG.discountMin+"–"+CONFIG.discount+"% OFF" : CONFIG[k];
 });
 document.querySelectorAll(".langs button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));
 

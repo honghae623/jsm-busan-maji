@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en" data-page="roulette">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="BUSAN MAJI coupon roulette for the booth tablet: 5, 10, 15 or 20% off.">
+<meta name="robots" content="noindex">
+<title>MAJI Roulette</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700;900&family=Noto+Sans+KR:wght@400;700;900&family=Noto+Sans+JP:wght@400;700;900&family=Noto+Sans+TC:wght@400;700;900&family=Noto+Sans+SC:wght@400;700;900&display=swap">
+<style>
+/* Layout: one-screen booth tablet page, turned toward the customer. Black stage, nude/white wheel as the single focal object,
+   pointer at 12 o'clock like a departures-board flap. Fixed brand look (black / white / nude), one theme on purpose. */
+:root{
+  --ink:#141312; --paper:#ffffff; --nude:#e7d6c8; --nude-deep:#b98f76; --line:#3a3734; --mute:#bdb6b0;
+  --body:"Noto Sans","Noto Sans JP","Noto Sans KR","Noto Sans TC","Noto Sans SC",-apple-system,"Segoe UI","Hiragino Sans","PingFang TC","Malgun Gothic",sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.stage{min-height:100%;display:flex;flex-direction:column;align-items:center;gap:clamp(14px,2.4vh,26px);
+  padding-block:clamp(16px,3vh,32px);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.lockup{display:flex;flex-direction:column;align-items:center;gap:6px}
+.lockup img{display:block;height:22px;width:auto}
+.lockup img.sub{height:8px;opacity:.72}
+.head{text-align:center;display:grid;gap:6px}
+.head h1{margin:0;font-size:clamp(26px,4.4vw,44px);font-weight:900;letter-spacing:-.02em;line-height:1.1}
+.head h1 em{font-style:normal;color:var(--nude)}
+.head p{margin:0;font-size:clamp(12px,1.5vw,15px);color:var(--mute);line-height:1.6}
+.head p span{white-space:nowrap}
+
+.wheel-wrap{position:relative;width:min(78vw,58vh,520px);aspect-ratio:1;max-width:100%}
+.wheel{width:100%;height:100%;display:block;transform:rotate(0deg);will-change:transform}
+.wheel.spinning{transition:transform 5.2s cubic-bezier(.12,.62,.08,1)}
+.pointer{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:34px;height:44px;z-index:2;filter:drop-shadow(0 3px 6px rgba(0,0,0,.5))}
+.hub{position:absolute;inset:0;margin:auto;width:24%;aspect-ratio:1;border-radius:50%;background:var(--ink);border:3px solid var(--nude);
+  display:grid;place-items:center;text-align:center;z-index:1}
+.hub b{font-size:clamp(12px,2vw,18px);letter-spacing:.24em;padding-left:.24em;color:var(--nude)}
+.hub small{display:block;font-size:clamp(8px,1vw,10px);letter-spacing:.2em;color:var(--mute);margin-top:2px}
+
+.spin{border:0;background:var(--nude);color:var(--ink);font:inherit;font-weight:900;font-size:clamp(18px,2.6vw,24px);letter-spacing:.12em;
+  padding:16px 56px;cursor:pointer;display:grid;gap:2px;justify-items:center;min-width:min(100%,320px)}
+.spin small{font-size:12px;font-weight:700;letter-spacing:.04em;opacity:.75}
+.spin:hover{background:var(--paper)}
+.spin:disabled{opacity:.45;cursor:default;background:var(--nude)}
+.spin:focus-visible,.reset:focus-visible{outline:3px solid var(--paper);outline-offset:3px}
+.odds{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;font-size:12px;color:var(--mute)}
+.odds span{border:1px solid var(--line);padding:3px 10px;font-variant-numeric:tabular-nums}
+
+/* result card, laid over the wheel */
+.result{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:rgba(20,19,18,.86);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.result[hidden]{display:none}
+.card{background:var(--nude);color:var(--ink);width:min(560px,100%);display:grid;grid-template-columns:minmax(0,1fr) auto;animation:pop .5s cubic-bezier(.2,.9,.25,1.2) both}
+.card .l{padding:26px 24px;display:grid;gap:10px;min-width:0}
+.card .l small{font-size:11px;letter-spacing:.18em;font-weight:700}
+.card .l h2{margin:0;font-size:22px;font-weight:900;line-height:1.25}
+.card .l p{margin:0;font-size:13px;line-height:1.6}
+.card .r{background:var(--ink);color:var(--nude);border-left:3px dashed var(--nude);padding:22px 24px;display:grid;place-items:center;text-align:center}
+.card .r strong{font-size:clamp(56px,12vw,92px);font-weight:900;line-height:.9;letter-spacing:-.04em}
+.card .r strong sup{font-size:.42em;vertical-align:.9em;margin-left:2px}
+.card .r span{font-size:12px;font-weight:700;letter-spacing:.24em;color:var(--paper);margin-top:6px}
+.staff{grid-column:1 / -1;background:var(--paper);display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 16px;font-size:13px}
+.staff b{font-weight:900}
+.reset{border:1px solid var(--ink);background:var(--ink);color:var(--paper);font:inherit;font-weight:700;font-size:13px;padding:9px 16px;cursor:pointer}
+@media (max-width:480px){.card{grid-template-columns:1fr}.card .r{border-left:0;border-top:3px dashed var(--nude)}}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+@media (prefers-reduced-motion:reduce){.wheel.spinning{transition-duration:.01s}.card{animation:none}}
+</style>
+
+<main class="stage">
+  <div class="lockup" aria-label="JUNGSAEMMOOL BUSAN MAJI">
+    <img src="img/logo_wh.png" alt="JUNGSAEMMOOL" width="516" height="72">
+    <img class="sub" src="img/busan-maji_wh.png" alt="BUSAN MAJI" width="553" height="46">
+  </div>
+  <div class="head">
+    <h1>Spin for your <em>beauty coupon</em></h1>
+    <p><span>ルーレットを回してクーポンをゲット</span> · <span>轉動輪盤領取優惠券</span> · <span>转动转盘领取优惠券</span> · <span>룰렛을 돌려 쿠폰을 받으세요</span></p>
+  </div>
+
+  <div class="wheel-wrap">
+    <svg class="pointer" viewBox="0 0 34 44" aria-hidden="true"><path d="M17 44 L2 8 Q17 -4 32 8 Z" fill="#ffffff" stroke="#141312" stroke-width="2"/></svg>
+    <svg class="wheel" id="wheel" viewBox="-110 -110 220 220" role="img" aria-label="Coupon roulette: 5, 10, 15 or 20 percent off"></svg>
+    <div class="hub" aria-hidden="true"><div><b>MAJI</b><small>COUPON</small></div></div>
+  </div>
+
+  <button type="button" class="spin" id="spin">SPIN<small>回す · 轉 · 转 · 돌리기</small></button>
+  <div class="odds" aria-label="Prizes"><span>5% OFF</span><span>10% OFF</span><span>15% OFF</span><span>20% OFF</span></div>
+</main>
+
+<div class="result" id="result" hidden>
+  <div class="card" role="dialog" aria-modal="true" aria-labelledby="rtitle">
+    <div class="l">
+      <small>BUSAN MAJI · BEAUTY PASS</small>
+      <h2 id="rtitle">Congratulations!</h2>
+      <p>おめでとうございます · 恭喜你 · 恭喜你 · 축하해요<br>Your coupon is added to your MAJI Kit QR.<br>クーポンはMAJI KitのQRに入ります · 優惠券會放進 MAJI Kit QR · 优惠券会放进 MAJI Kit 二维码 · 쿠폰은 MAJI Kit QR에 담겨요</p>
+    </div>
+    <div class="r"><div><strong id="rpct">15<sup>%</sup></strong><span>OFF</span></div></div>
+    <div class="staff"><span id="staffmsg">직원: QR 데스크에서 <b>15%</b>를 선택해 QR을 발급하세요.</span><button type="button" class="reset" id="reset">다음 손님</button></div>
+  </div>
+</div>
+
+<script>
+/* ===== Prizes: the coupon % and how likely each is. Equal weights = equal chance. ===== */
+const PRIZES=[{pct:5,w:1},{pct:10,w:1},{pct:15,w:1},{pct:20,w:1}];
+const SEGMENTS=[5,10,15,20,5,10,15,20];            // order around the wheel, clockwise from 12 o'clock
+const STYLE={5:["#ffffff","#141312"],10:["#e7d6c8","#141312"],15:["#b98f76","#ffffff"],20:["#141312","#e7d6c8"]};
+const embedded=window.parent!==window;
+
+// draw the wheel
+const svg=document.getElementById("wheel"),N=SEGMENTS.length,seg=360/N,R=104;
+const pt=(a,r)=>{const t=(a-90)*Math.PI/180;return [r*Math.cos(t),r*Math.sin(t)]};
+let html=`<circle r="108" fill="#e7d6c8"/>`;
+SEGMENTS.forEach((v,i)=>{
+  const a0=i*seg,a1=a0+seg,[x0,y0]=pt(a0,R),[x1,y1]=pt(a1,R),[bg,fg]=STYLE[v],mid=a0+seg/2,[tx,ty]=pt(mid,R*.68);
+  html+=`<path d="M0 0 L${x0.toFixed(2)} ${y0.toFixed(2)} A${R} ${R} 0 0 1 ${x1.toFixed(2)} ${y1.toFixed(2)} Z" fill="${bg}" stroke="#141312" stroke-width="1"/>`;
+  html+=`<g transform="translate(${tx.toFixed(2)} ${ty.toFixed(2)}) rotate(${mid})"><text text-anchor="middle" y="4" font-family="Noto Sans, sans-serif" font-weight="900" font-size="22" fill="${fg}">${v}<tspan font-size="11" dy="-8">%</tspan></text><text text-anchor="middle" y="18" font-family="Noto Sans, sans-serif" font-weight="700" font-size="7" letter-spacing="2" fill="${fg}">OFF</text></g>`;
+});
+for(let i=0;i<N;i++){const [x,y]=pt(i*seg,106);html+=`<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="2.2" fill="#141312"/>`;}
+svg.innerHTML=html;
+
+function pick(){
+  const total=PRIZES.reduce((s,p)=>s+p.w,0);let r=Math.random()*total;
+  for(const p of PRIZES){if((r-=p.w)<0)return p.pct;}return PRIZES[PRIZES.length-1].pct;
+}
+let turn=0,busy=false;
+const spinBtn=document.getElementById("spin"),result=document.getElementById("result");
+function show(pct){
+  document.getElementById("rpct").innerHTML=pct+"<sup>%</sup>";
+  document.getElementById("staffmsg").innerHTML=embedded?`<b>${pct}%</b> 쿠폰이 QR 데스크에 자동으로 들어갔어요.`:`직원: QR 데스크에서 <b>${pct}%</b>를 선택해 QR을 발급하세요.`;
+  result.hidden=false;document.getElementById("reset").focus({preventScroll:true});
+}
+spinBtn.addEventListener("click",()=>{
+  if(busy)return;busy=true;spinBtn.disabled=true;
+  const pct=pick();
+  const idx=SEGMENTS.map((v,i)=>v===pct?i:-1).filter(i=>i>=0);
+  const i=idx[Math.floor(Math.random()*idx.length)];
+  const jitter=(Math.random()-.5)*(seg-10);
+  const target=360-(i*seg+seg/2)+jitter;              // brings that segment's centre under the pointer
+  turn+=360*6+((target-(turn%360))+360)%360;
+  svg.classList.add("spinning");svg.style.transform=`rotate(${turn}deg)`;
+  const done=()=>{
+    busy=false;
+    try{localStorage.setItem("maji-roulette",JSON.stringify({pct,t:Date.now()}))}catch(e){}
+    if(embedded){try{window.parent.postMessage({type:"maji-roulette",pct},"*")}catch(e){}}
+    try{window.majiTrack&&window.majiTrack("spin_roulette",{discount:pct})}catch(e){}
+    show(pct);
+  };
+  const ms=matchMedia("(prefers-reduced-motion: reduce)").matches?50:5300;
+  setTimeout(done,ms);
+});
+document.getElementById("reset").addEventListener("click",()=>{
+  result.hidden=true;spinBtn.disabled=false;
+  if(embedded){try{window.parent.postMessage({type:"maji-roulette-close"},"*")}catch(e){}}
+  spinBtn.focus({preventScroll:true});
+});
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@amplitude/analytics-browser@2.11.1/lib/scripts/amplitude-min.js"></script>
+<script src="analytics.js"></script>
+</html>
