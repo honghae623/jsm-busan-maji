@@ -43,8 +43,9 @@ p{margin:0}
 /* Header */
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
-.logo{display:flex;align-items:baseline;gap:12px;text-decoration:none;white-space:nowrap}
-.logo-img{height:18px;width:auto;display:block;align-self:center}
+.logo{display:flex;flex-direction:column;align-items:center;gap:5px;text-decoration:none;white-space:nowrap}
+.logo-img{height:22px;width:auto;display:block}
+.logo-sub{height:8px;width:auto;display:block;opacity:.72}
 .foot-logo{height:16px;width:auto;display:block}
 .hero-logo img{height:clamp(22px,2.6vw,34px);width:auto;display:block;align-self:flex-start}
 .logo b{font-family:var(--body);font-weight:700;font-size:15px;letter-spacing:.32em}
@@ -56,11 +57,17 @@ nav.links a:hover{color:var(--ink)}
 .langs button{font:inherit;font-size:12px;font-weight:600;border:0;background:transparent;color:var(--ink);padding:5px 10px;border-radius:999px;cursor:pointer;white-space:nowrap}
 .langs button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
 @media (max-width:900px){nav.links{display:none}}
-@media (max-width:560px){.logo span{display:none}.logo-img{height:15px}.logo b{font-size:13px;letter-spacing:.22em}.langs button{padding:5px 7px;font-size:11px}}
+@media (max-width:560px){.logo span{display:none}.logo-img{height:18px}.logo-sub{height:7px}.logo b{font-size:13px;letter-spacing:.22em}.langs button{padding:5px 7px;font-size:11px}}
 @media (max-width:420px){.bar{flex-direction:column;align-items:flex-start;gap:6px;padding-block:10px}.langs{align-self:stretch;justify-content:space-between}}
 
 /* Hero */
-.hero{background:var(--ink);color:var(--paper);overflow:hidden}
+.hero{background:var(--ink);color:var(--paper);overflow:hidden;position:relative;isolation:isolate}
+/* cushion photo: right side of the hero, fading into black so the copy stays readable */
+.hero-bg{position:absolute;top:0;bottom:0;right:0;width:min(62%,820px);z-index:-1;pointer-events:none;animation:bgIn 1.6s .1s ease both}
+.hero-bg img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 35%}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--ink) 0,rgba(20,19,18,.82) 30%,rgba(20,19,18,.45) 62%,rgba(20,19,18,.62) 100%),linear-gradient(0deg,var(--ink) 0,rgba(20,19,18,0) 34%)}
+@keyframes bgIn{from{opacity:0;transform:scale(1.06)}}
+@media (max-width:760px){.hero-bg{width:100%}.hero-bg::after{background:linear-gradient(180deg,rgba(20,19,18,.45) 0,rgba(20,19,18,.72) 40%,var(--ink) 78%)}}
 .hero .wrap{padding-block:56px 52px}
 .hero .eyebrow{color:var(--nude)}
 .hero-meta{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:10px;font-size:13px;color:#bdb6b0;letter-spacing:.03em}
@@ -70,8 +77,11 @@ nav.links a:hover{color:var(--ink)}
 .hero h1 em{font-style:normal;color:var(--nude)}
 .hero-logo{display:flex;flex-direction:column;gap:8px;margin:0 0 10px;font-family:var(--body);font-weight:700;font-size:clamp(20px,2.4vw,30px);letter-spacing:.42em;color:var(--paper);line-height:1}
 .hero-logo{animation:rise .8s .08s cubic-bezier(.2,.8,.2,1) both}
+/* lockup like the brand's sub-line logos (e.g. INSPIRATION): small, widely tracked BUSAN MAJI to the right of the logo, on its baseline, built from the logo's own letterforms (img/busan-maji_wh.png) */
+.hero-logo{width:max-content;max-width:100%;flex-direction:row;align-items:flex-end;gap:clamp(12px,1.4vw,18px)}
+.hero-logo img.sub{align-self:flex-end;height:clamp(8.5px,.86vw,11.5px);width:auto;opacity:.72}
 @media (max-width:560px){.hero-logo{letter-spacing:.28em}}
-.maji-word{font-weight:900;font-size:clamp(120px,19vw,280px);line-height:.86;color:var(--nude);writing-mode:vertical-rl;letter-spacing:-.04em}
+.maji-word{font-weight:900;font-size:clamp(96px,14vw,210px);line-height:.86;color:var(--nude);writing-mode:vertical-rl;letter-spacing:-.04em}
 .maji-box{display:flex;align-items:flex-end;gap:14px}
 .maji-tag{writing-mode:vertical-rl;font-size:14px;letter-spacing:.14em;color:#bdb6b0;white-space:nowrap;margin:0;animation:rise .8s 1.1s cubic-bezier(.2,.8,.2,1) both}
 .maji-tag b{color:var(--nude);font-weight:900}
@@ -96,7 +106,7 @@ nav.links a:hover{color:var(--ink)}
 .ticker .track span{padding-inline:20px}
 .ticker .track i{font-style:normal;font-weight:400}
 @keyframes tick{to{transform:translateX(-50%)}}
-@media (max-width:760px){.hero-grid{grid-template-columns:1fr}.maji-box{order:-1;flex-wrap:wrap;gap:6px 14px}.maji-word{writing-mode:horizontal-tb;font-size:clamp(96px,32vw,170px)}.maji-tag{writing-mode:horizontal-tb;padding-bottom:14px}.stats{grid-template-columns:1fr 1fr}.stat:nth-child(3){padding-left:0;border-left:0}.stat:nth-child(n+3){border-top:1px solid #3a3734}}
+@media (max-width:760px){.hero-grid{grid-template-columns:1fr}.maji-box{order:-1;flex-wrap:wrap;gap:6px 14px}.maji-word{writing-mode:horizontal-tb;font-size:clamp(76px,24vw,128px)}.maji-tag{writing-mode:horizontal-tb;padding-bottom:14px}.stats{grid-template-columns:1fr 1fr}.stat:nth-child(3){padding-left:0;border-left:0}.stat:nth-child(n+3){border-top:1px solid #3a3734}}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .btn{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:15px 26px;border:1px solid var(--ink)}
 .btn.solid{background:var(--ink);color:var(--paper)}
@@ -305,7 +315,7 @@ html[lang="ja"] .final h2,html[lang^="zh"] .final h2,html[lang="ko"] .final h2{l
 
 <header>
   <div class="wrap bar">
-    <a class="logo" href="#top"><img class="logo-img" src="img/logo_bk.png" alt="JUNGSAEMMOOL" width="516" height="72"><span>BUSAN MAJI · PUS</span></a>
+    <a class="logo" href="#top"><img class="logo-img" src="img/logo_bk.png" alt="JUNGSAEMMOOL" width="516" height="72"><img class="logo-sub" src="img/busan-maji_bk.png" alt="BUSAN MAJI" width="553" height="46"></a>
     <nav class="links" aria-label="Sections">
       <a href="#how" data-i18n="nav_how"></a>
       <a href="#looks" data-i18n="nav_looks"></a>
@@ -325,19 +335,16 @@ html[lang="ja"] .final h2,html[lang^="zh"] .final h2,html[lang="ko"] .final h2{l
 
 <main id="top">
   <section class="hero">
+    <div class="hero-bg" aria-hidden="true"><img src="img/hero-cushion.jpg" alt="" width="505" height="640"></div>
     <div class="wrap">
       <p class="eyebrow" data-i18n="hero_eyebrow"></p>
       <div class="hero-meta"><span data-i18n="chip_where"></span><span data-cfg="period"></span></div>
       <div class="hero-grid">
         <div>
-          <p class="hero-logo"><img src="img/logo_wh.png" alt="JUNGSAEMMOOL" width="516" height="72"></p>
+          <p class="hero-logo"><img src="img/logo_wh.png" alt="JUNGSAEMMOOL" width="516" height="72"><img class="sub" src="img/busan-maji_wh.png" alt="BUSAN MAJI" width="553" height="46"></p>
           <h1 data-i18n-html="hero_title"></h1>
           <p class="lead" data-i18n="hero_sub"></p>
           <p class="maji-def"><b lang="ko">맞이 [ma-ji]</b><span data-i18n="maji_def"></span></p>
-        </div>
-        <div class="maji-box">
-          <div class="maji-word" lang="ko" aria-hidden="true">맞이</div>
-          <p class="maji-tag"><b>Ma</b>keup <b>J</b>ust <b>I</b>n time</p>
         </div>
       </div>
       <div class="stats">
@@ -774,7 +781,7 @@ ja:{
 ko:{
  nav_how:"참여 방법",nav_looks:"메이크업",nav_products:"사용 제품",nav_visit:"위치",
  hero_eyebrow:"도착 · 김해국제공항 · PUS",
- hero_title:"부산에 오신 걸 환영해요.<br><em>첫 메이크업은 저희가 할게요.</em>",
+ hero_title:"부산에 오신 여러분을 맞이합니다.<br><em>첫 메이크업은 저희가 할게요.</em>",
  hero_sub:"정샘물 메이크업 아티스트가 무료로 메이크업하고, 사용한 제품을 하나하나 알려드려요.",
  chip_free:"메이크업 · 무료",chip_time:"약 20분",chip_where:"국제선 도착층 1F",
  cta_how:"참여 방법",cta_find:"부스 위치",
