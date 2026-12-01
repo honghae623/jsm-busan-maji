@@ -251,49 +251,6 @@ section.block{padding-block:88px;border-bottom:1px solid var(--line)}
 @media (max-width:860px){.visit{grid-template-columns:1fr}}
 @media (max-width:480px){.facts{grid-template-columns:1fr}}
 
-/* Post check-in: customer pastes the link to their post, gets a code to show at the counter */
-.post-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:32px;align-items:start}
-.post-grid>*{min-width:0}
-.pform{display:grid;gap:22px;border:1px solid var(--ink);padding:28px}
-.pform[hidden]{display:none}
-.pform fieldset{border:0;margin:0;padding:0;display:grid;gap:10px;min-width:0}
-.pform legend,.pform label.lb{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:0;margin-bottom:2px;display:block}
-.pf-plat{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.pf-plat label{position:relative}
-.pf-plat input{position:absolute;opacity:0;inset:0}
-.pf-plat span{display:block;text-align:center;border:1px solid var(--ink);padding:11px 4px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
-.pf-plat input:checked+span{background:var(--ink);color:var(--paper)}
-.pf-plat input:focus-visible+span{outline:2px solid var(--ink);outline-offset:3px}
-.pf-follow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--mist);padding:14px 16px}
-.pf-follow label{display:flex;gap:10px;align-items:center;font-size:15px;font-weight:600;cursor:pointer;flex:1 1 220px;min-width:0}
-.pf-follow input{width:20px;height:20px;accent-color:#141312;flex:none}
-.pf-follow a{font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap}
-.pform input[type=url],.pform input[type=text]{width:100%;font:inherit;font-size:16px;border:0;border-bottom:2px solid var(--ink);padding:10px 0;background:transparent;color:var(--ink);border-radius:0}
-.pform input[type=url]:focus,.pform input[type=text]:focus{outline:none;border-bottom-color:var(--nude-deep)}
-.pf-err{color:#a1361f;font-size:13px;min-height:1.2em;margin:0}
-.pf-submit{justify-self:start;font:inherit;font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--ink);background:var(--ink);color:var(--paper);padding:15px 26px;cursor:pointer}
-.pf-submit:hover{background:#000}
-.pf-note{font-size:12px;color:var(--muted)}
-.pf-tags{display:flex;flex-wrap:wrap;gap:6px}
-.pf-tags span{font-size:12px;font-weight:700;padding:4px 10px;background:var(--nude);border:1px solid var(--nude-deep)}
-.pticket{background:var(--ink);color:var(--paper);display:grid;grid-template-columns:minmax(0,1fr) 168px}
-.pticket[hidden]{display:none}
-.pticket .m{padding:26px;display:grid;gap:12px;min-width:0}
-.pticket small{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:#bdb6b0}
-.pticket h3{font-size:22px;font-weight:800;margin:0}
-.pticket p{color:#d6cfc8;font-size:14px;margin:0}
-.pticket .lk{font-size:12px;color:#bdb6b0;overflow-wrap:anywhere}
-.pticket .s{background:var(--nude);color:var(--ink);border-left:2px dashed var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:18px 10px;text-align:center}
-.pticket .s b{font-size:12px;letter-spacing:.14em}
-.pticket .s strong{font-size:22px;font-weight:900;letter-spacing:.04em;font-variant-numeric:tabular-nums;white-space:nowrap}
-.pticket button{justify-self:start;font:inherit;font-size:13px;font-weight:700;border:1px solid #6f6964;background:transparent;color:var(--paper);padding:9px 14px;cursor:pointer}
-.pside ol{list-style:none;margin:0;padding:0;display:grid;border-top:1px solid var(--line)}
-.pside li{display:grid;grid-template-columns:36px 1fr;gap:10px;padding-block:14px;border-bottom:1px solid var(--line);font-size:14px;color:#4a4642}
-.pside li b{font-size:22px;font-weight:900;color:var(--nude-deep);line-height:1}
-.sns a.fw.ck{background:var(--nude);color:var(--ink);border-color:var(--nude-deep)}
-@media (max-width:860px){.post-grid{grid-template-columns:1fr}}
-@media (max-width:480px){.pform{padding:20px}.pf-plat{grid-template-columns:1fr 1fr}.pticket{grid-template-columns:1fr}.pticket .s{border-left:0;border-top:2px dashed var(--ink);flex-direction:row;justify-content:space-between;padding:14px 20px}}
-
 /* FAQ */
 .faq{max-width:820px}
 .faq details{border-top:1px solid var(--line)}
@@ -446,7 +403,7 @@ html[lang="ja"] .final h2,html[lang^="zh"] .final h2,html[lang="ko"] .final h2{l
           <p class="pass-note" data-i18n="pass_note"></p>
             </div></div></li>
           <li><span class="n">4</span><div><h3><span data-i18n="s4_t"></span><span class="tag fill">GIFT</span></h3><p data-i18n-html="s4_d"></p>
-            <div class="sns"><a class="fw" href="https://www.instagram.com/jsmbeauty_" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 4.6a5.2 5.2 0 1 0 0 10.4 5.2 5.2 0 0 0 0-10.4zm0 8.6a3.4 3.4 0 1 1 0-6.8 3.4 3.4 0 0 1 0 6.8zm5.4-9.9a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/></svg>Instagram @jsmbeauty_</a><a class="fw" href="https://x.com/jsmbeauty_jp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>X @jsmbeauty_jp</a><a class="fw" href="https://s.weibo.com/weibo?q=JUNGSAEMMOOL" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.098 20.323c-3.977.391-7.414-1.406-7.672-4.02-.259-2.609 2.759-5.047 6.74-5.441 3.979-.394 7.413 1.404 7.671 4.018.259 2.6-2.759 5.049-6.737 5.439l-.002.004zM9.05 17.219c-.384.616-1.208.884-1.829.602-.612-.279-.793-.991-.406-1.593.379-.595 1.176-.861 1.793-.601.622.263.82.972.442 1.592zm1.27-1.627c-.141.237-.449.353-.689.253-.236-.09-.313-.361-.177-.586.138-.227.436-.346.672-.24.239.09.315.36.18.601l.014-.028zm.176-2.719c-1.893-.493-4.033.45-4.857 2.118-.836 1.704-.026 3.591 1.886 4.21 1.983.64 4.318-.341 5.132-2.179.8-1.793-.201-3.642-2.161-4.149zm7.563-1.224c-.346-.105-.57-.18-.405-.615.375-.977.42-1.804 0-2.404-.781-1.112-2.915-1.053-5.364-.03 0 0-.766.331-.571-.271.376-1.217.315-2.224-.27-2.809-1.338-1.337-4.869.045-7.888 3.08C1.309 10.87 0 13.273 0 15.348c0 3.981 5.099 6.395 10.086 6.395 6.536 0 10.888-3.801 10.888-6.82 0-1.822-1.547-2.854-2.915-3.284v.01zm1.908-5.092c-.766-.856-1.908-1.187-2.96-.962-.436.09-.706.511-.616.932.09.42.511.691.932.602.511-.105 1.067.044 1.442.465.376.421.466.977.316 1.473-.136.406.089.856.51.992.405.119.857-.105.992-.512.33-1.021.12-2.178-.646-3.035l.03.045zm2.418-2.195c-1.576-1.757-3.905-2.419-6.054-1.968-.496.104-.812.587-.706 1.081.104.496.586.813 1.082.707 1.532-.331 3.185.15 4.296 1.383 1.112 1.246 1.429 2.943.947 4.416-.165.48.106 1.007.586 1.157.479.165.991-.104 1.157-.586.675-2.088.241-4.478-1.338-6.235l.03.045z"/></svg>Weibo 微博</a><a class="fw" href="https://www.xiaohongshu.com/search_result?keyword=JUNGSAEMMOOL" target="_blank" rel="noopener"><b class="xhs" aria-hidden="true">小红书</b></a><span class="ht">#BUSANMAJI</span><span class="ht">#JUNGSAEMMOOL</span><a class="fw ck" href="#post" data-i18n="pf_cta"></a></div>
+            <div class="sns"><a class="fw" href="https://www.instagram.com/jsmbeauty_" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 4.6a5.2 5.2 0 1 0 0 10.4 5.2 5.2 0 0 0 0-10.4zm0 8.6a3.4 3.4 0 1 1 0-6.8 3.4 3.4 0 0 1 0 6.8zm5.4-9.9a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/></svg>Instagram @jsmbeauty_</a><a class="fw" href="https://x.com/jsmbeauty_jp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>X @jsmbeauty_jp</a><a class="fw" href="https://s.weibo.com/weibo?q=JUNGSAEMMOOL" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.098 20.323c-3.977.391-7.414-1.406-7.672-4.02-.259-2.609 2.759-5.047 6.74-5.441 3.979-.394 7.413 1.404 7.671 4.018.259 2.6-2.759 5.049-6.737 5.439l-.002.004zM9.05 17.219c-.384.616-1.208.884-1.829.602-.612-.279-.793-.991-.406-1.593.379-.595 1.176-.861 1.793-.601.622.263.82.972.442 1.592zm1.27-1.627c-.141.237-.449.353-.689.253-.236-.09-.313-.361-.177-.586.138-.227.436-.346.672-.24.239.09.315.36.18.601l.014-.028zm.176-2.719c-1.893-.493-4.033.45-4.857 2.118-.836 1.704-.026 3.591 1.886 4.21 1.983.64 4.318-.341 5.132-2.179.8-1.793-.201-3.642-2.161-4.149zm7.563-1.224c-.346-.105-.57-.18-.405-.615.375-.977.42-1.804 0-2.404-.781-1.112-2.915-1.053-5.364-.03 0 0-.766.331-.571-.271.376-1.217.315-2.224-.27-2.809-1.338-1.337-4.869.045-7.888 3.08C1.309 10.87 0 13.273 0 15.348c0 3.981 5.099 6.395 10.086 6.395 6.536 0 10.888-3.801 10.888-6.82 0-1.822-1.547-2.854-2.915-3.284v.01zm1.908-5.092c-.766-.856-1.908-1.187-2.96-.962-.436.09-.706.511-.616.932.09.42.511.691.932.602.511-.105 1.067.044 1.442.465.376.421.466.977.316 1.473-.136.406.089.856.51.992.405.119.857-.105.992-.512.33-1.021.12-2.178-.646-3.035l.03.045zm2.418-2.195c-1.576-1.757-3.905-2.419-6.054-1.968-.496.104-.812.587-.706 1.081.104.496.586.813 1.082.707 1.532-.331 3.185.15 4.296 1.383 1.112 1.246 1.429 2.943.947 4.416-.165.48.106 1.007.586 1.157.479.165.991-.104 1.157-.586.675-2.088.241-4.478-1.338-6.235l.03.045z"/></svg>Weibo 微博</a><a class="fw" href="https://www.xiaohongshu.com/search_result?keyword=JUNGSAEMMOOL" target="_blank" rel="noopener"><b class="xhs" aria-hidden="true">小红书</b></a><span class="ht">#BUSANMAJI</span><span class="ht">#JUNGSAEMMOOL</span></div>
             <div class="kit mini">
               <figure><div class="ph"><img src="img/kit-tag-front.jpg" alt="JUNGSAEMMOOL BUSAN MAJI luggage tag" width="1000" height="494" loading="lazy"></div><figcaption><span class="n">1</span><h3 data-i18n="k1_t"></h3></figcaption></figure>
               <figure><div class="ph"><img src="img/kit-tag-back.jpg" alt="Name and contact card in the tag window" width="1000" height="602" loading="lazy"></div><figcaption><span class="n">2</span><h3 data-i18n="k2_t"></h3></figcaption></figure>
@@ -454,63 +411,6 @@ html[lang="ja"] .final h2,html[lang^="zh"] .final h2,html[lang="ko"] .final h2{l
             </div>          </div></li>
         </ol>
         <div class="express"><span class="tag fill">EXPRESS · 3 MIN</span><div><h3 data-i18n="ex_t"></h3><p data-i18n-html="ex_d"></p></div></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="block" id="post">
-    <div class="wrap">
-      <div class="head">
-        <div><p class="eyebrow" data-i18n="post_eyebrow"></p><h2 data-i18n="post_title"></h2></div>
-        <p data-i18n="post_sub"></p>
-      </div>
-      <div class="post-grid">
-        <div>
-          <form class="pform" id="pform" novalidate>
-            <fieldset>
-              <legend data-i18n="pf_platform"></legend>
-              <div class="pf-plat" role="radiogroup">
-                <label><input type="radio" name="plat" id="pf-ig" value="instagram" checked><span>Instagram</span></label>
-                <label><input type="radio" name="plat" id="pf-x" value="x"><span>X</span></label>
-                <label><input type="radio" name="plat" id="pf-wb" value="weibo"><span>Weibo 微博</span></label>
-                <label><input type="radio" name="plat" id="pf-xhs" value="xiaohongshu"><span>小红书</span></label>
-              </div>
-            </fieldset>
-            <div class="pf-follow">
-              <label for="pf-followed"><input type="checkbox" id="pf-followed"><span id="pf-follow-txt"></span></label>
-              <a id="pf-acct" href="https://www.instagram.com/jsmbeauty_" target="_blank" rel="noopener"></a>
-            </div>
-            <div>
-              <label class="lb" for="pf-link" data-i18n="pf_link"></label>
-              <input type="url" id="pf-link" inputmode="url" autocomplete="off" data-i18n-ph="pf_link_ph">
-            </div>
-            <div>
-              <label class="lb" for="pf-handle" data-i18n="pf_handle"></label>
-              <input type="text" id="pf-handle" autocomplete="off" maxlength="40" data-i18n-ph="pf_handle_ph">
-            </div>
-            <div class="pf-tags" aria-label="Hashtags"><span>#BUSANMAJI</span><span>#JUNGSAEMMOOL</span></div>
-            <p class="pf-err" id="pf-err" role="alert"></p>
-            <button type="submit" class="pf-submit" data-i18n="pf_submit"></button>
-            <p class="pf-note" data-i18n="pf_note"></p>
-          </form>
-          <div class="pticket" id="pticket" hidden aria-live="polite">
-            <div class="m">
-              <small>BUSAN MAJI · POST CHECK-IN</small>
-              <h3 data-i18n="pf_done_t"></h3>
-              <p data-i18n="pf_done_d"></p>
-              <p class="lk" id="pt-link"></p>
-              <button type="button" id="pf-again" data-i18n="pf_again"></button>
-            </div>
-            <div class="s"><b data-i18n="pf_code"></b><strong id="pt-code">MAJI-0000</strong></div>
-          </div>
-        </div>
-        <aside class="pside">
-          <ol>
-            <li><b>1</b><span data-i18n="pp1"></span></li>
-            <li><b>2</b><span data-i18n="pp2"></span></li>
-            <li><b>3</b><span data-i18n="pp3"></span></li>
-          </ol>
-        </aside>
       </div>
     </div>
   </section>
@@ -662,28 +562,6 @@ const CONFIG = {
 
 const T = {
 en:{
- post_eyebrow:"Post check-in",
- post_title:"Posted? Check in here.",
- post_sub:"Paste the link to your post and get a check-in code. Show it at the counter for your luggage tag.",
- pf_platform:"Where did you post?",
- pf_follow:"I followed {acct}",
- pf_open:"Open account ↗",
- pf_link:"Link to your post",
- pf_link_ph:"Paste your post link (https://…)",
- pf_handle:"Your account (optional)",
- pf_handle_ph:"@your_account",
- pf_submit:"Send and get my code",
- pf_note:"We use your link only to check your post at the booth. Use the two hashtags in your post.",
- pf_err_follow:"Please follow JUNGSAEMMOOL first, then tick the box.",
- pf_err_link:"This doesn't look like a {plat} post link. Copy it from the Share menu of your post.",
- pf_done_t:"You're checked in",
- pf_done_d:"Show this screen at the BUSAN MAJI counter. Staff will open your post and give you a JUNGSAEMMOOL luggage tag.",
- pf_code:"CODE",
- pf_again:"Send another link",
- pp1:"Follow JUNGSAEMMOOL's official account",
- pp2:"Post your look with #BUSANMAJI #JUNGSAEMMOOL",
- pp3:"Paste the post link here and show your code at the counter",
- pf_cta:"Check in your post →",
  nav_how:"How it works",nav_looks:"Looks",nav_products:"Products",nav_visit:"Visit",
  hero_eyebrow:"Arrivals · Gimhae International Airport · PUS",
  hero_title:"Welcome to Busan.<br><em>Your first look</em> is on us.",
@@ -739,28 +617,6 @@ en:{
  foot_note:"Coupon terms may change. See the booth for details."
 },
 ja:{
- post_eyebrow:"投稿チェックイン",
- post_title:"投稿したら、ここでチェックイン",
- post_sub:"投稿のリンクを貼り付けるとチェックインコードが出ます。カウンターで見せるとラゲッジタグをお渡しします。",
- pf_platform:"投稿したSNS",
- pf_follow:"{acct} をフォローしました",
- pf_open:"アカウントを開く ↗",
- pf_link:"投稿のリンク",
- pf_link_ph:"投稿のリンクを貼り付け (https://…)",
- pf_handle:"あなたのアカウント(任意)",
- pf_handle_ph:"@your_account",
- pf_submit:"送信してコードを受け取る",
- pf_note:"リンクはブースでの投稿確認にのみ使用します。投稿には2つのハッシュタグを付けてください。",
- pf_err_follow:"先にジョンセンムルをフォローして、チェックを入れてください。",
- pf_err_link:"{plat}の投稿リンクではないようです。投稿の共有メニューからコピーしてください。",
- pf_done_t:"チェックイン完了",
- pf_done_d:"この画面をBUSAN MAJIカウンターでご提示ください。スタッフが投稿を確認し、ラゲッジタグをお渡しします。",
- pf_code:"コード",
- pf_again:"別のリンクを送る",
- pp1:"ジョンセンムル公式アカウントをフォロー",
- pp2:"#BUSANMAJI #JUNGSAEMMOOL を付けてメイクを投稿",
- pp3:"投稿リンクをここに貼り付け、カウンターでコードを提示",
- pf_cta:"投稿をチェックイン →",
  nav_how:"参加方法",nav_looks:"メイク",nav_products:"使用アイテム",nav_visit:"アクセス",
  hero_eyebrow:"到着ロビー · 金海国際空港 · PUS",
  hero_title:"ようこそ、釜山へ。<br><em>最初のメイクは私たちから。</em>",
@@ -816,28 +672,6 @@ ja:{
  foot_note:"クーポン条件は変更される場合があります。詳細はブースにて。"
 },
 "zh-TW":{
- post_eyebrow:"貼文登記",
- post_title:"發文了嗎?在這裡登記",
- post_sub:"貼上貼文連結即可取得登記碼。在櫃檯出示即可領取行李吊牌。",
- pf_platform:"發布平台",
- pf_follow:"我已追蹤 {acct}",
- pf_open:"開啟帳號 ↗",
- pf_link:"貼文連結",
- pf_link_ph:"貼上貼文連結 (https://…)",
- pf_handle:"你的帳號(選填)",
- pf_handle_ph:"@your_account",
- pf_submit:"送出並取得登記碼",
- pf_note:"連結僅用於攤位確認貼文。請在貼文中加上兩個標籤。",
- pf_err_follow:"請先追蹤鄭泉水,再勾選此項。",
- pf_err_link:"這看起來不像{plat}的貼文連結。請從貼文的分享選單複製。",
- pf_done_t:"登記完成",
- pf_done_d:"請在BUSAN MAJI櫃檯出示此畫面。工作人員確認貼文後,即可領取鄭泉水行李吊牌。",
- pf_code:"登記碼",
- pf_again:"送出其他連結",
- pp1:"追蹤鄭泉水官方帳號",
- pp2:"加上 #BUSANMAJI #JUNGSAEMMOOL 分享妝容",
- pp3:"在此貼上貼文連結,並在櫃檯出示登記碼",
- pf_cta:"登記我的貼文 →",
  nav_how:"參加方式",nav_looks:"妝容",nav_products:"使用產品",nav_visit:"位置",
  hero_eyebrow:"入境大廳 · 金海國際機場 · PUS",
  hero_title:"歡迎來到釜山。<br><em>你的第一個妝,我們請客。</em>",
@@ -893,28 +727,6 @@ ja:{
  foot_note:"優惠條件可能變更,詳情請洽攤位。"
 },
 "zh-CN":{
- post_eyebrow:"帖子登记",
- post_title:"发帖了吗?在这里登记",
- post_sub:"粘贴帖子链接即可获得登记码。在柜台出示即可领取行李牌。",
- pf_platform:"发布平台",
- pf_follow:"我已关注 {acct}",
- pf_open:"打开账号 ↗",
- pf_link:"帖子链接",
- pf_link_ph:"粘贴帖子链接 (https://…)",
- pf_handle:"你的账号(选填)",
- pf_handle_ph:"@your_account",
- pf_submit:"提交并获取登记码",
- pf_note:"链接仅用于展位确认帖子。请在帖子中带上两个话题标签。",
- pf_err_follow:"请先关注郑泉水,再勾选此项。",
- pf_err_link:"这看起来不像{plat}的帖子链接。请从帖子的分享菜单复制。",
- pf_done_t:"登记完成",
- pf_done_d:"请在BUSAN MAJI柜台出示此页面。工作人员确认帖子后,即可领取郑泉水行李牌。",
- pf_code:"登记码",
- pf_again:"提交其他链接",
- pp1:"关注郑泉水官方账号",
- pp2:"带上 #BUSANMAJI #JUNGSAEMMOOL 分享妆容",
- pp3:"在此粘贴帖子链接,并在柜台出示登记码",
- pf_cta:"登记我的帖子 →",
  nav_how:"参与方式",nav_looks:"妆容",nav_products:"使用产品",nav_visit:"位置",
  hero_eyebrow:"到达大厅 · 金海国际机场 · PUS",
  hero_title:"欢迎来到釜山。<br><em>你的第一个妆,我们请客。</em>",
@@ -970,28 +782,6 @@ ja:{
  foot_note:"优惠条件可能变更,详情请咨询展位。"
 },
 ko:{
- post_eyebrow:"게시물 인증",
- post_title:"올리셨나요? 여기서 인증하세요",
- post_sub:"게시물 링크를 붙여 넣으면 인증 코드가 나와요. 카운터에서 보여주면 러기지택을 드려요.",
- pf_platform:"올린 곳",
- pf_follow:"{acct} 팔로우했어요",
- pf_open:"계정 열기 ↗",
- pf_link:"게시물 링크",
- pf_link_ph:"게시물 링크 붙여 넣기 (https://…)",
- pf_handle:"내 계정 (선택)",
- pf_handle_ph:"@your_account",
- pf_submit:"보내고 코드 받기",
- pf_note:"링크는 부스에서 게시물을 확인하는 데만 써요. 게시물에 두 해시태그를 꼭 달아 주세요.",
- pf_err_follow:"정샘물 계정을 먼저 팔로우하고 체크해 주세요.",
- pf_err_link:"{plat} 게시물 링크가 아닌 것 같아요. 게시물의 공유 메뉴에서 링크를 복사해 주세요.",
- pf_done_t:"인증 완료",
- pf_done_d:"BUSAN MAJI 카운터에서 이 화면을 보여주세요. 직원이 게시물을 확인하고 정샘물 러기지택을 드려요.",
- pf_code:"인증 코드",
- pf_again:"다른 링크 보내기",
- pp1:"정샘물 공식 계정 팔로우",
- pp2:"#BUSANMAJI #JUNGSAEMMOOL 태그해 메이크업 올리기",
- pp3:"게시물 링크를 여기 붙여 넣고 카운터에서 코드 보여주기",
- pf_cta:"게시물 인증하기 →",
  nav_how:"참여 방법",nav_looks:"메이크업",nav_products:"사용 제품",nav_visit:"위치",
  hero_eyebrow:"도착 · 김해국제공항 · PUS",
  hero_title:"부산에 오신 여러분을 맞이합니다.<br><em>첫 메이크업은 저희가 할게요.</em>",
@@ -1052,8 +842,6 @@ function setLang(lang){
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-i18n]").forEach(el=>{ const k=el.dataset.i18n; if(d[k]!=null) el.textContent=d[k].split("|").join(String.fromCharCode(10)); });  /* "|" = line break */
   document.querySelectorAll("[data-i18n-html]").forEach(el=>{ const k=el.dataset.i18nHtml; if(d[k]!=null) el.innerHTML=d[k]; });
-  document.querySelectorAll("[data-i18n-ph]").forEach(el=>{ const k=el.dataset.i18nPh; if(d[k]!=null) el.placeholder=d[k]; });
-  if(window.__post) window.__post();
   document.querySelectorAll(".langs button").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.lang===lang)));
   try{ localStorage.setItem("maji-lang", lang); }catch(e){}
   if(window.__split) window.__split();
@@ -1063,46 +851,6 @@ document.querySelectorAll("[data-cfg]").forEach(el=>{
   el.textContent = k==="discountTag" ? CONFIG.discountMin+"–"+CONFIG.discount+"% OFF" : CONFIG[k];
 });
 document.querySelectorAll(".langs button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));
-
-/* ===== Post check-in: validate the link, issue a code, send it to analytics ===== */
-(function(){
-  const ACCT={instagram:{name:"@jsmbeauty_",url:"https://www.instagram.com/jsmbeauty_",label:"Instagram"},
-              x:{name:"@jsmbeauty_jp",url:"https://x.com/jsmbeauty_jp",label:"X"},
-              weibo:{name:"JUNGSAEMMOOL",url:"https://s.weibo.com/weibo?q=JUNGSAEMMOOL",label:"Weibo"},
-              xiaohongshu:{name:"JUNGSAEMMOOL",url:"https://www.xiaohongshu.com/search_result?keyword=JUNGSAEMMOOL",label:"小红书"}};
-  const HOSTS={instagram:/(^|\.)(instagram\.com|instagr\.am)$/,x:/(^|\.)(x|twitter)\.com$/,weibo:/(^|\.)weibo\.(com|cn)$/,xiaohongshu:/(^|\.)(xiaohongshu\.com|xhslink\.com)$/};
-  const $=id=>document.getElementById(id), form=$("pform"), ticket=$("pticket"), err=$("pf-err");
-  const tr=k=>{const d=T[document.documentElement.lang]||T.en;return d[k]||T.en[k]||"";};
-  const plat=()=>(form.querySelector("input[name=plat]:checked")||{}).value||"instagram";
-  function paint(){
-    const a=ACCT[plat()];
-    $("pf-follow-txt").textContent=tr("pf_follow").replace("{acct}",a.label+" "+a.name);
-    $("pf-acct").textContent=tr("pf_open"); $("pf-acct").href=a.url;
-    err.textContent="";
-  }
-  function showTicket(r){
-    $("pt-code").textContent=r.code; $("pt-link").textContent=ACCT[r.plat].label+" · "+r.url;
-    form.hidden=true; ticket.hidden=false;
-  }
-  window.__post=paint;
-  form.querySelectorAll("input[name=plat]").forEach(i=>i.addEventListener("change",paint));
-  form.addEventListener("submit",e=>{
-    e.preventDefault();
-    const p=plat(), raw=$("pf-link").value.trim();
-    if(!$("pf-followed").checked){err.textContent=tr("pf_err_follow");$("pf-followed").focus();return;}
-    let u=null; try{u=new URL(/^https?:\/\//i.test(raw)?raw:"https://"+raw);}catch(x){}
-    if(!u||!HOSTS[p].test(u.hostname.toLowerCase())||u.pathname.length<2){err.textContent=tr("pf_err_link").replace("{plat}",ACCT[p].label);$("pf-link").focus();return;}
-    const A="ABCDEFGHJKMNPQRSTUVWXYZ23456789"; let c=""; for(let i=0;i<4;i++)c+=A[Math.floor(Math.random()*A.length)];
-    const h=$("pf-handle").value.trim().replace(/^@+/,"");
-    const r={plat:p,url:u.href,handle:h?"@"+h:"",code:"MAJI-"+c,t:Date.now()};
-    try{localStorage.setItem("maji-post",JSON.stringify(r));}catch(x){}
-    try{if(window.majiTrack)window.majiTrack("submit_post",{platform:p,post_url:r.url,handle:r.handle,followed:true,checkin_code:r.code});}catch(x){}
-    showTicket(r);
-  });
-  $("pf-again").addEventListener("click",()=>{ticket.hidden=true;form.hidden=false;$("pf-link").value="";$("pf-link").focus();});
-  paint();
-  try{const r=JSON.parse(localStorage.getItem("maji-post")||"null"); if(r&&r.code&&ACCT[r.plat])showTicket(r);}catch(x){}
-})();
 
 (function init(){
   let saved=null; try{ saved=localStorage.getItem("maji-lang"); }catch(e){}
