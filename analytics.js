@@ -33,6 +33,7 @@
   on('.more a', function(){ track("select_promotion", { promotion_name: "busan_maji", location: PAGE }); });
 
   if(PAGE === "landing"){
+    on('a.map-link', function(){ track("click_map", { provider: "naver" }); });
     on('a[href="#visit"]', function(a){
       track("click_find_booth", { location: a.closest(".hero") ? "hero" : a.closest(".final") ? "bottom" : "other" });
     });

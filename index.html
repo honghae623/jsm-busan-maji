@@ -246,6 +246,9 @@ section.block{padding-block:88px;border-bottom:1px solid var(--line)}
 .facts dd{margin:0;font-size:16px;font-weight:600;line-height:1.45}
 .map{background:var(--mist);padding:24px;display:flex;flex-direction:column;gap:14px}
 .map svg{width:100%;height:auto;display:block}
+.map-link{position:relative;display:block;cursor:pointer;transition:opacity .2s}
+.map-link:hover{opacity:.85}
+.map-chip{position:absolute;right:8px;top:8px;background:#141312;color:#fff;font-size:10px;font-weight:700;letter-spacing:.08em;padding:5px 8px}
 .map svg text{font-family:var(--body);letter-spacing:.06em}
 .map p{font-size:13px;color:var(--muted)}
 @media (max-width:860px){.visit{grid-template-columns:1fr}}
@@ -471,6 +474,7 @@ html[lang="ja"] .final h2,html[lang^="zh"] .final h2,html[lang="ko"] .final h2{l
           <div><dt data-i18n="f_lang"></dt><dd>English · 日本語 · 中文</dd></div>
         </dl>
         <div class="map">
+          <a class="map-link" href="https://map.naver.com/p/search/%EB%B6%80%EC%82%B0%20%EA%B0%95%EC%84%9C%EA%B5%AC%20%EA%B3%B5%ED%95%AD%EC%A7%84%EC%9E%85%EB%A1%9C%20108" target="_blank" rel="noopener" aria-label="Open in Naver Map: 108 Gonghangjinip-ro, Gangseo-gu, Busan">
           <svg viewBox="0 0 400 268" role="img" aria-label="Gimhae International Airport, international terminal 1F arrivals hall, with the proposed BUSAN MAJI booth">
             <!-- based on the KAC Gimhae Airport international terminal 1F facility map (simplified) -->
             <path d="M14 18 H386 V196 H14 Z" fill="#ffffff" stroke="#141312" stroke-width="1.5"/>
@@ -507,6 +511,8 @@ html[lang="ja"] .final h2,html[lang^="zh"] .final h2,html[lang="ko"] .final h2{l
               <marker id="arr2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b98f76"/></marker>
             </defs>
           </svg>
+          <span class="map-chip">NAVER MAP ↗</span>
+          </a>
           <p data-i18n="map_note"></p>
         </div>
       </div>
