@@ -97,6 +97,7 @@ nav.links a:hover{color:var(--ink)}
 .stat.hot strong{color:var(--nude)}
 .stat>span{display:block;font-size:13px;color:#bdb6b0;margin-top:10px}
 .stat strong span{font:inherit;color:inherit}
+.stat strong .upto{font-size:clamp(12px,1.1vw,15px);font-weight:700;letter-spacing:0;margin-right:6px;vertical-align:.25em;color:#bdb6b0}
 .hero .btn.solid{background:var(--nude);color:var(--ink);border-color:var(--nude)}
 .hero .btn.solid:hover{background:var(--paper);border-color:var(--paper)}
 .hero .btn.ghost{border-color:var(--paper);color:var(--paper)}
@@ -356,7 +357,7 @@ html[lang="ja"] .final h2,html[lang^="zh"] .final h2,html[lang="ko"] .final h2{l
         <div class="stat hot"><strong>FREE</strong><span data-i18n="s1_t"></span></div>
         <div class="stat hot"><strong>FREE</strong><span data-i18n="s2_t"></span></div>
         <div class="stat"><strong><span class="count">20</span>′</strong><span data-i18n="chip_time"></span></div>
-        <div class="stat"><strong><span data-cfg="discountMin"></span>–<span data-cfg="discount"></span>%</strong><span data-i18n="st_cpn"></span></div>
+        <div class="stat"><strong><small class="upto" data-i18n="st_upto"></small><span data-cfg="discount"></span>%</strong><span data-i18n="st_cpn"></span></div>
       </div>
       <div class="ctas">
         <a class="btn solid" href="#how" data-i18n="cta_how"></a>
@@ -585,7 +586,7 @@ en:{
  s3_t:"Spin for 5–20% off",s3_d:"After your makeup, spin the roulette at the booth for a 5, 10, 15 or 20% coupon, then use it at the BUSAN MAJI counter.",
  pass_from:"From",pass_from_v:"Anywhere",pass_to:"To",pass_gate:"Gate",pass_gate_v:"Arrivals 1F",pass_seat:"Seat",pass_seat_v:"Artist chair",pass_class:"Class",
  pass_off:"",
- pass_note:"Spin the roulette after your makeup. One spin and one coupon per person, valid during the event period.", st_cpn:"Roulette coupon",
+ pass_note:"Spin the roulette after your makeup. One spin and one coupon per person, valid during the event period.", st_cpn:"Roulette coupon",st_upto:"UP TO",
  looks_eyebrow:"Today's arrivals board",looks_title:"Choose your look",looks_sub:"Pick one, or let the artist choose what suits your skin and your trip.",
  col_look:"Look",col_time:"Time",col_status:"Status",status:"Boarding",
  look1:"Flight-tired skin, made sheer and clear like bare skin.",
@@ -640,7 +641,7 @@ ja:{
  s3_t:"ルーレットで最大20%オフ",s3_d:"メイク後にブースでルーレットを回すと、5・10・15・20%のいずれかのクーポンが当たります。BUSAN MAJIカウンターでご利用ください。",
  pass_from:"出発",pass_from_v:"あなたの街",pass_to:"到着",pass_gate:"ゲート",pass_gate_v:"到着ロビー1F",pass_seat:"座席",pass_seat_v:"アーティストチェア",pass_class:"クラス",
  pass_off:"",
- pass_note:"メイク後にルーレットを1回。クーポンはお一人様1枚、イベント期間中有効。", st_cpn:"ルーレットクーポン",
+ pass_note:"メイク後にルーレットを1回。クーポンはお一人様1枚、イベント期間中有効。", st_cpn:"ルーレットクーポン",st_upto:"最大",
  looks_eyebrow:"本日の到着案内板",looks_title:"メイクを選ぶ",looks_sub:"お好きなメイクを選ぶか、肌と旅に合わせてアーティストにお任せください。",
  col_look:"メイク",col_time:"所要時間",col_status:"状況",status:"案内中",
  look1:"長いフライトで疲れた肌を、素肌のように薄く澄んだ肌に。",
@@ -695,7 +696,7 @@ ja:{
  s3_t:"轉盤抽最高20%折扣",s3_d:"化妝後在攤位轉動輪盤,可抽中5、10、15或20%的優惠券,於BUSAN MAJI櫃檯使用。",
  pass_from:"出發",pass_from_v:"你的城市",pass_to:"抵達",pass_gate:"登機門",pass_gate_v:"入境大廳1F",pass_seat:"座位",pass_seat_v:"彩妝師座椅",pass_class:"艙等",
  pass_off:"",
- pass_note:"化妝後轉一次輪盤。每人限一張優惠券,活動期間有效。", st_cpn:"轉盤優惠券",
+ pass_note:"化妝後轉一次輪盤。每人限一張優惠券,活動期間有效。", st_cpn:"轉盤優惠券",st_upto:"最高",
  looks_eyebrow:"今日入境看板",looks_title:"選擇你的妝容",looks_sub:"自己挑選,或交給彩妝師依膚況與行程決定。",
  col_look:"妝容",col_time:"時間",col_status:"狀態",status:"服務中",
  look1:"長途飛行後疲憊的肌膚,如素肌般輕薄透亮。",
@@ -750,7 +751,7 @@ ja:{
  s3_t:"转盘抽最高20%折扣",s3_d:"化妆后在展位转动转盘,可抽中5、10、15或20%的优惠券,在BUSAN MAJI柜台使用。",
  pass_from:"出发",pass_from_v:"你的城市",pass_to:"到达",pass_gate:"登机口",pass_gate_v:"到达大厅1F",pass_seat:"座位",pass_seat_v:"化妆师座椅",pass_class:"舱位",
  pass_off:"",
- pass_note:"化妆后转一次转盘。每人限一张优惠券,活动期间有效。", st_cpn:"转盘优惠券",
+ pass_note:"化妆后转一次转盘。每人限一张优惠券,活动期间有效。", st_cpn:"转盘优惠券",st_upto:"最高",
  looks_eyebrow:"今日到达看板",looks_title:"选择你的妆容",looks_sub:"自己挑选,或交给化妆师根据肤质和行程决定。",
  col_look:"妆容",col_time:"时间",col_status:"状态",status:"服务中",
  look1:"长途飞行后疲惫的肌肤,如素肌般轻薄透亮。",
@@ -805,7 +806,7 @@ ko:{
  s3_t:"룰렛 돌리고 최대 20% 할인",s3_d:"메이크업 후 부스에서 룰렛을 돌리면 5·10·15·20% 중 하나의 쿠폰을 받아요. BUSAN MAJI 카운터에서 쓰세요.",
  pass_from:"출발",pass_from_v:"당신의 도시",pass_to:"도착",pass_gate:"게이트",pass_gate_v:"도착층 1F",pass_seat:"좌석",pass_seat_v:"아티스트 체어",pass_class:"클래스",
  pass_off:"",
- pass_note:"메이크업 후 룰렛 1회. 쿠폰은 1인 1매, 이벤트 기간 내 사용 가능.", st_cpn:"룰렛 쿠폰",
+ pass_note:"메이크업 후 룰렛 1회. 쿠폰은 1인 1매, 이벤트 기간 내 사용 가능.", st_cpn:"룰렛 쿠폰",st_upto:"최대",
  looks_eyebrow:"오늘의 도착 안내판",looks_title:"메이크업 고르기",looks_sub:"직접 고르거나, 피부와 여행에 맞게 아티스트에게 맡겨주세요.",
  col_look:"메이크업",col_time:"소요 시간",col_status:"상태",status:"진행 중",
  look1:"긴 비행으로 지친 피부를 맨살처럼 얇고 맑게.",
