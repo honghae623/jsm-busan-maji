@@ -20,7 +20,7 @@
 *{box-sizing:border-box}
 html,body{height:100%}
 body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-.stage{position:relative;z-index:1;min-height:100%;display:flex;flex-direction:column;align-items:center;gap:clamp(14px,2.4vh,26px);
+.stage{position:relative;z-index:1;min-height:100%;min-height:100dvh;display:flex;flex-direction:column;align-items:center;gap:clamp(14px,2.4vh,26px);
   padding-block:clamp(16px,3vh,32px);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .lockup{display:flex;flex-direction:column;align-items:center;gap:6px}
 .lockup img{display:block;height:22px;width:auto}
@@ -31,7 +31,7 @@ body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--body);-
 .head p{margin:0;font-size:clamp(12px,1.5vw,15px);color:var(--mute);line-height:1.6}
 .head p span{white-space:nowrap}
 
-.wheel-wrap{position:relative;width:min(78vw,58vh,520px);aspect-ratio:1;max-width:100%}
+.wheel-wrap{margin-block:auto;position:relative;width:min(80vw,60vh,560px);aspect-ratio:1;max-width:100%}
 .wheel{width:100%;height:100%;display:block;transform:rotate(0deg);will-change:transform}
 .wheel.spinning{transition:transform 5.2s cubic-bezier(.12,.62,.08,1)}
 .pointer{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:34px;height:44px;z-index:2;filter:drop-shadow(0 3px 6px rgba(0,0,0,.5))}
@@ -48,8 +48,6 @@ body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--body);-
 .hub small{display:block;font-size:clamp(8px,1vw,10px);letter-spacing:.06em;color:var(--mute);margin-top:3px;white-space:nowrap}
 
 .reset:focus-visible{outline:3px solid var(--paper);outline-offset:3px}
-.odds{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;font-size:12px;color:var(--mute)}
-.odds span{border:1px solid var(--line);padding:3px 10px;font-variant-numeric:tabular-nums}
 
 /* result card, laid over the wheel */
 .result{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:rgba(20,19,18,.86);
@@ -88,7 +86,6 @@ body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--body);-
     <button type="button" class="hub" id="spin" aria-label="Spin the roulette"><span><b>SPIN</b><small>回す · 轉 · 돌리기</small></span></button>
   </div>
 
-  <div class="odds" aria-label="Prizes"><span>5% OFF</span><span>10% OFF</span><span>15% OFF</span><span>20% OFF</span></div>
 </main>
 
 <div class="result" id="result" hidden>
