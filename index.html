@@ -567,6 +567,22 @@ html[lang] .hero.e h1 em{display:block;font-style:normal;font-weight:500;color:v
 .how .kit-show .card-beam{display:none}
 @keyframes phoneMove{0%{opacity:0;transform:translate(var(--dx,0px),var(--dy,0px)) scale(var(--ds,.62))}5%,40%{opacity:1;transform:translate(var(--dx,0px),var(--dy,0px)) scale(var(--ds,.62))}56%,92%{opacity:1;transform:none}98%,100%{opacity:0;transform:none}}
 @media (max-width:600px){.how .kit-show{margin-top:76px;--ds:.5}}
+/* looks stacked vertically: photo on the left, description on the right */
+.how .art-looks{grid-template-columns:minmax(0,1fr);gap:14px}
+.how .art-looks figure{display:grid;grid-template-columns:220px minmax(0,1fr);grid-template-rows:1fr auto auto auto auto 1fr;column-gap:22px}
+.how .art-looks img{grid-column:1;grid-row:1/-1}
+.how .art-looks figure>:not(img){grid-column:2;margin-top:0}
+.how .art-looks .look-no{grid-row:2}
+.how .art-looks .look-name{grid-row:3;margin-top:6px;font-size:18px}
+.how .art-looks .look-desc{grid-row:4;margin-top:8px;font-size:15px}
+.how .art-looks .look-time{grid-row:5;margin-top:12px}
+@media (max-width:600px){
+.how .art-looks figure{grid-template-columns:42% minmax(0,1fr);column-gap:14px}
+.how .art-looks .look-no{font-size:15px}
+.how .art-looks .look-name{margin-top:4px;font-size:15px}
+.how .art-looks .look-desc{margin-top:6px;font-size:13px}
+.how .art-looks .look-time{margin-top:8px;font-size:12px}
+}
 </style>
 
 <header>
