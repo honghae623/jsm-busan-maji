@@ -474,9 +474,6 @@ html[lang] .hero.e h1 em{display:block;font-style:normal;font-weight:500;color:v
 .bp-row{display:flex;flex-direction:column;align-items:flex-start;gap:20px}
 .bp-row>.bp{width:100%;min-width:0}
 .bp-spinbox{align-self:center;display:flex;flex-direction:column;align-items:center;gap:10px;width:min(280px,82%)}
-.bp-result{margin:0;min-height:46px;text-align:center;line-height:1.35;word-break:keep-all}
-.bp-result b{display:block;font-size:20px;font-weight:900;color:#141312}
-.bp-result small{display:block;font-size:12px;color:#6f6964}
 .bp-wheel{position:relative;width:100%;aspect-ratio:1;flex:none;align-self:center;padding:0;border:0;background:none;cursor:pointer;border-radius:50%}
 .bp-wheel:focus-visible{outline:3px solid #b98f76;outline-offset:3px}
 .bp-spin{transform-origin:0 0;transition:transform 4.5s cubic-bezier(.12,.62,.08,1)}
@@ -537,7 +534,7 @@ html[lang] .hero.e h1 em{display:block;font-style:normal;font-weight:500;color:v
           <li><span class="n">3</span><div><h3><span data-i18n="s3_t"></span><span class="tag nude" data-cfg="discountTag"></span></h3><p data-i18n="s3_d"></p>
             <div class="coupon-slot">
           <div class="bp-row">
-          <div class="bp-spinbox"><button type="button" class="bp-wheel" id="bpSpin" aria-label="Spin the roulette"><svg id="bpWheel" viewBox="-110 -110 220 220" aria-hidden="true"></svg></button><p class="bp-result" id="bpResult" role="status"></p></div>
+          <div class="bp-spinbox"><button type="button" class="bp-wheel" id="bpSpin" aria-label="Spin the roulette"><svg id="bpWheel" viewBox="-110 -110 220 220" aria-hidden="true"></svg></button></div>
           <div class="bp" aria-label="Boarding pass coupon">
             <div class="bp-side" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span>BOARDING PASS</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15.5v-2l-8-5V3.6c0-.9-.7-1.6-1.5-1.6S10 2.7 10 3.6v4.9l-8 5v2l8-2.5v5.5L8 20v1.5l3.5-1 3.5 1V20l-2-1.5V13z" transform="rotate(90 12 12)"/></svg></div>
             <div class="bp-main">
@@ -1214,26 +1211,16 @@ document.querySelectorAll(".langs button").forEach(b=>b.addEventListener("click"
   svg.innerHTML=h;
   // for fun only: no coupon is issued here, the real spin happens at the booth
   const btn=document.getElementById("bpSpin"),disc=document.getElementById("bpDisc");let turn=0,busy=false;
-  const out=document.getElementById("bpResult");let won=null;
-  const TXT={en:["You got {n}% OFF!","Just for fun · get your real coupon at the booth"],
-    ja:["{n}% OFF 当選！","お試しです · 実際のクーポンはブースで"],
-    "zh-TW":["抽中 {n}% OFF!","僅供試玩 · 正式優惠券請到攤位抽取"],
-    "zh-CN":["抽中 {n}% OFF!","仅供试玩 · 正式优惠券请到展位抽取"],
-    ko:["{n}% 할인 당첨!","체험용이에요 · 실제 쿠폰은 부스에서 받아요"]};
-  function showResult(){
-    out.textContent="";if(won===null)return;
-    const t=TXT[document.documentElement.lang]||TXT.en;
-    const b=document.createElement("b"),m=document.createElement("small");
-    b.textContent=t[0].replace("{n}",won);m.textContent=t[1];out.append(b,m);
-  }
-  new MutationObserver(showResult).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+  // side by side: the wheel is as tall as the boarding pass
+  const box=btn.parentElement,pass=box.parentElement.querySelector(".bp"),wide=matchMedia("(min-width:1000px)");
+  const fit=()=>{const h=wide.matches?Math.round(pass.getBoundingClientRect().height):0;box.style.width=h?h+"px":"";};
+  new ResizeObserver(fit).observe(pass);wide.addEventListener("change",fit);
   btn.addEventListener("click",()=>{
     if(busy)return;busy=true;
     const idx=Math.floor(Math.random()*SEG.length),target=360-(idx*seg+seg/2)+(Math.random()-.5)*(seg-12);
     turn+=360*5+((target-(turn%360))+360)%360;
-    won=null;showResult();
     disc.style.transform=`rotate(${turn}deg)`;
-    setTimeout(()=>{busy=false;won=SEG[idx];showResult();},matchMedia("(prefers-reduced-motion: reduce)").matches?50:4600);
+    setTimeout(()=>{busy=false},matchMedia("(prefers-reduced-motion: reduce)").matches?50:4600);
   });
 })();
 </script>
