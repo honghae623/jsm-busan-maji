@@ -458,6 +458,11 @@ html[lang] .hero.e h1 em{display:block;font-style:normal;font-weight:500;color:v
 .final-logo{position:absolute;top:28px;left:max(20px,env(safe-area-inset-left,0px));z-index:1;align-items:center}
 @media (min-width:761px){.final h2{left:-48px}}
 @media (max-width:760px){.final-logo{position:static;align-self:flex-start;margin-bottom:28px}.final .in{padding-top:28px}}
+.steps p.art-lead{margin-top:16px;font-weight:600;color:var(--ink-t)}
+.art-looks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px;max-width:640px}
+.art-looks figure{margin:0;min-width:0}
+.art-looks img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:4px}
+.art-looks figcaption{margin-top:6px;font-size:12.5px;font-weight:700;line-height:1.35;word-break:keep-all}
 </style>
 
 <header>
@@ -505,7 +510,9 @@ html[lang] .hero.e h1 em{display:block;font-style:normal;font-weight:500;color:v
     <div class="wrap">
       <div class="how">
         <ol class="steps">
-          <li><span class="n">1</span><div><h3><span data-i18n="s1_t"></span><span class="tag fill">FREE</span><span class="tag nude">SHADE MATCH</span></h3><p data-i18n="s1_d"></p></div></li>
+          <li><span class="n">1</span><div><h3><span data-i18n="s1_t"></span><span class="tag fill">FREE</span><span class="tag nude">SHADE MATCH</span></h3><p data-i18n="s1_d"></p>
+            <p class="art-lead" data-i18n="art_lead"></p>
+            <div class="art-looks"><figure><img src="img/artist-look-3.webp" alt="" width="600" height="801" loading="lazy"><figcaption data-i18n="art3"></figcaption></figure><figure><img src="img/artist-look-2.webp" alt="" width="600" height="801" loading="lazy"><figcaption data-i18n="art2"></figcaption></figure><figure><img src="img/artist-look-1.webp" alt="" width="600" height="801" loading="lazy"><figcaption data-i18n="art1"></figcaption></figure></div></div></li>
           <li><span class="n">2</span><div><h3><span data-i18n="s2_t"></span><span class="tag fill">FREE</span></h3><p data-i18n="s2_d"></p></div></li>
           <li><span class="n">3</span><div><h3><span data-i18n="s3_t"></span><span class="tag nude" data-cfg="discountTag"></span></h3><p data-i18n="s3_d"></p>
             <div class="coupon-slot">
@@ -723,6 +730,7 @@ en:{
  more_btn:"View all products",
  s4_d:"Follow JUNGSAEMMOOL's official account.<br>Share your look on Instagram, X, Weibo or Xiaohongshu and tag #BUSANMAJI and #JUNGSAEMMOOL.<br>Show the follow and your post at the counter and take home a JUNGSAEMMOOL luggage tag.<br>Photos taken at the BUSAN MAJI photo wall work too.",
  s4_t:"Follow, post, get a luggage tag",
+ art_lead:"Same artist, a look made for your face.",art1:"Rosy glow",art2:"Clear, natural skin",art3:"Soft coral",
  s1_t:"Artist makeup",s1_d:"Show your passport. An artist checks your skin and creates your look in about 20 minutes. We also find your cushion shade, so you know exactly which tone suits you.",
  s2_t:"Your product card",s2_d:"You get a card listing every product and shade used on your face, so you can recreate the look at home.",
  s3_t:"Spin for 5–20% off",s3_d:"After your makeup, spin the roulette at the booth for a 5, 10, 15 or 20% coupon, then use it at the BUSAN MAJI counter.",
@@ -780,6 +788,7 @@ ja:{
  more_btn:"製品をもっと見る",
  s4_d:"ジョンセンムル公式アカウントをフォロー。<br>Instagram・X・Weibo・小紅書などに#BUSANMAJIと#JUNGSAEMMOOLを付けてメイクを投稿。<br>カウンターでフォロー画面と投稿を見せると、ジョンセンムルのラゲッジタグをプレゼント。<br>ブース前のBUSAN MAJIフォトウォールで撮った写真もOK。",
  s4_t:"フォロー＆レビューでラゲッジタグ",
+ art_lead:"同じアーティストでも、仕上がりはあなたの顔に合わせて。",art1:"ローズツヤ肌",art2:"素肌感ナチュラル",art3:"ソフトコーラル",
  s1_t:"アーティストメイク",s1_d:"パスポートをご提示ください。アーティストが肌を診断し、約20分でメイクを仕上げます。あなたに合うクッションの色番号も一緒に見つけます。",
  s2_t:"アイテムカード",s2_d:"使用したアイテムと色番号をすべて記載したカードをお渡し。帰国後も同じメイクを再現できます。",
  s3_t:"ルーレットで最大20%オフ",s3_d:"メイク後にブースでルーレットを回すと、5・10・15・20%のいずれかのクーポンが当たります。BUSAN MAJIカウンターでご利用ください。",
@@ -837,6 +846,7 @@ ja:{
  more_btn:"查看更多產品",
  s4_d:"追蹤鄭泉水官方帳號。<br>在Instagram、X、微博、小紅書等平台標記#BUSANMAJI和#JUNGSAEMMOOL分享妝容。<br>在櫃檯出示追蹤畫面與貼文,即可獲得鄭泉水行李吊牌。<br>在攤位前的BUSAN MAJI拍照牆打卡也可以。",
  s4_t:"追蹤並發布評論,領取行李吊牌",
+ art_lead:"依照你的臉型與膚色,打造專屬妝容。",art1:"玫瑰光澤妝",art2:"清透裸肌妝",art3:"柔霧珊瑚妝",
  s1_t:"彩妝師化妝",s1_d:"出示護照。彩妝師會先了解你的膚況,約20分鐘完成妝容。也會幫你找到最適合的氣墊色號。",
  s2_t:"專屬產品卡",s2_d:"卡片列出臉上使用的每一款產品與色號,回家也能自己畫出同樣的妝。",
  s3_t:"轉盤抽最高20%折扣",s3_d:"化妝後在攤位轉動輪盤,可抽中5、10、15或20%的優惠券,於BUSAN MAJI櫃檯使用。",
@@ -894,6 +904,7 @@ ja:{
  more_btn:"查看更多产品",
  s4_d:"关注郑泉水官方账号。<br>在Instagram、X、微博、小红书等平台标记#BUSANMAJI和#JUNGSAEMMOOL分享妆容。<br>在柜台出示关注页面和帖子,即可获得郑泉水行李牌。<br>在展位前的BUSAN MAJI拍照墙打卡也可以。",
  s4_t:"关注并发布评价,领取行李牌",
+ art_lead:"根据你的脸型与肤色,打造专属妆容。",art1:"玫瑰光泽妆",art2:"清透裸肌妆",art3:"柔雾珊瑚妆",
  s1_t:"化妆师上妆",s1_d:"出示护照。化妆师先了解你的肤质,约20分钟完成妆容。还会帮你找到最适合的气垫色号。",
  s2_t:"专属产品卡",s2_d:"卡片列出脸上使用的每一款产品和色号,回家也能自己画出同样的妆。",
  s3_t:"转盘抽最高20%折扣",s3_d:"化妆后在展位转动转盘,可抽中5、10、15或20%的优惠券,在BUSAN MAJI柜台使用。",
@@ -951,6 +962,7 @@ ko:{
  more_btn:"제품 더보기",
  s4_d:"정샘물 공식 계정을 팔로우해 주세요.<br>인스타그램, X, 웨이보, 샤오홍슈 등에 #BUSANMAJI #JUNGSAEMMOOL을 태그해 메이크업을 올려주세요.<br>카운터에서 팔로우 화면과 게시물을 보여주면 정샘물 러기지택을 드려요.<br>부스 앞 BUSAN MAJI 포토월에서 찍은 사진도 좋아요.",
  s4_t:"팔로우하고 리뷰 쓰면 러기지택",
+ art_lead:"내 얼굴과 피부 톤에 맞춰, 나만의 메이크업을 완성해요.",art1:"로지 글로우",art2:"맑은 내추럴 스킨",art3:"소프트 코랄",
  s1_t:"아티스트 메이크업",s1_d:"여권을 보여주세요. 아티스트가 피부를 확인하고 약 20분 동안 메이크업해요. 내 피부에 맞는 쿠션 호수도 함께 찾아드려요.",
  s2_t:"제품 카드",s2_d:"얼굴에 사용한 모든 제품과 컬러 번호를 적은 카드를 드려요. 집에서도 같은 메이크업을 할 수 있어요.",
  s3_t:"룰렛 돌리고 최대 20% 할인",s3_d:"메이크업 후 부스에서 룰렛을 돌리면 5·10·15·20% 중 하나의 쿠폰을 받아요. BUSAN MAJI 카운터에서 쓰세요.",
