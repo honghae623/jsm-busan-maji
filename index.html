@@ -470,12 +470,16 @@ html[lang] .hero.e h1 em{display:block;font-style:normal;font-weight:500;color:v
 @media (max-width:560px){.how .steps li{padding-block:32px}}
 /* hero: end the stats divider before the product image on the right */
 @media (min-width:761px){.hero.e .e-stats{max-width:calc(min(100vw,1180px) - max(5vw,16px) - min(38vw,540px) - 70px)}.hero.e .e-stats .stat>span{word-break:keep-all}}
-/* roulette wheel (same look as roulette.html) to the left of the boarding pass; display only, the spin happens at the booth */
+/* roulette wheel (same look as roulette.html) to the left of the boarding pass; spins on click for fun, the real coupon spin happens at the booth */
 .bp-row{display:flex;flex-direction:column;align-items:flex-start;gap:20px}
 .bp-row>.bp{width:100%;min-width:0}
-.bp-wheel{position:relative;width:min(240px,70%);aspect-ratio:1;flex:none;align-self:center}
+.bp-wheel{position:relative;width:min(240px,70%);aspect-ratio:1;flex:none;align-self:center;padding:0;border:0;background:none;cursor:pointer;border-radius:50%}
+.bp-wheel:focus-visible{outline:3px solid #b98f76;outline-offset:3px}
+.bp-spin{transform-origin:0 0;transition:transform 4.5s cubic-bezier(.12,.62,.08,1)}
+.bp-row>.bp{zoom:.92}
+@media (prefers-reduced-motion:reduce){.bp-spin{transition-duration:.01s}}
 .bp-wheel svg{display:block;width:100%;height:100%}
-@media (min-width:1000px){.how .coupon-slot{max-width:none}.bp-row{flex-direction:row;align-items:center;gap:20px}.bp-row>.bp{flex:1}.bp-wheel{width:190px}.bp-row .bp-grid b{font-size:11px;letter-spacing:0}}
+@media (min-width:1000px){.how .coupon-slot{max-width:none}.bp-row{flex-direction:row;align-items:center;gap:20px}.bp-row>.bp{flex:none;width:650px;zoom:.88}.bp-wheel{width:190px}.bp-row .bp-grid b{font-size:11px;letter-spacing:0}}
 </style>
 
 <header>
@@ -529,7 +533,7 @@ html[lang] .hero.e h1 em{display:block;font-style:normal;font-weight:500;color:v
           <li><span class="n">3</span><div><h3><span data-i18n="s3_t"></span><span class="tag nude" data-cfg="discountTag"></span></h3><p data-i18n="s3_d"></p>
             <div class="coupon-slot">
           <div class="bp-row">
-          <div class="bp-wheel" aria-hidden="true"><svg id="bpWheel" viewBox="-110 -110 220 220"></svg></div>
+          <button type="button" class="bp-wheel" id="bpSpin" aria-label="Spin the roulette"><svg id="bpWheel" viewBox="-110 -110 220 220" aria-hidden="true"></svg></button>
           <div class="bp" aria-label="Boarding pass coupon">
             <div class="bp-side" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span>BOARDING PASS</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15.5v-2l-8-5V3.6c0-.9-.7-1.6-1.5-1.6S10 2.7 10 3.6v4.9l-8 5v2l8-2.5v5.5L8 20v1.5l3.5-1 3.5 1V20l-2-1.5V13z" transform="rotate(90 12 12)"/></svg></div>
             <div class="bp-main">
@@ -1194,16 +1198,24 @@ document.querySelectorAll(".langs button").forEach(b=>b.addEventListener("click"
   const svg=document.getElementById("bpWheel"); if(!svg)return;
   const SEG=[5,10,15,20,5,10,15,20],STYLE={5:[.16,"#fff"],10:[.38,"#fff"],15:[.64,"#141312"],20:[.94,"#141312"]},R=104,seg=360/SEG.length;
   const pt=(a,r)=>{const t=(a-90)*Math.PI/180;return (r*Math.cos(t)).toFixed(2)+" "+(r*Math.sin(t)).toFixed(2)};
-  let h='<circle r="108" fill="#141312" stroke="#e7d6c8" stroke-width="4"/>';
+  let h='<circle r="108" fill="#141312" stroke="#e7d6c8" stroke-width="4"/><g class="bp-spin" id="bpDisc">';
   SEG.forEach((v,i)=>{
     const [op,fg]=STYLE[v],mid=i*seg+seg/2;
     h+=`<path d="M0 0 L${pt(i*seg,R)} A${R} ${R} 0 0 1 ${pt(i*seg+seg,R)} Z" fill="#e7d6c8" fill-opacity="${op}" stroke="#e7d6c8" stroke-opacity=".55" stroke-width=".8"/>`;
     h+=`<g transform="translate(${pt(mid,R*.68)}) rotate(${mid})" font-family="Noto Sans, sans-serif" font-weight="900" fill="${fg}" text-anchor="middle"><text y="4" font-size="22">${v}<tspan font-size="11" dy="-8">%</tspan></text><text y="18" font-size="7" letter-spacing="2">OFF</text></g>`;
   });
   SEG.forEach((v,i)=>{const [x,y]=pt(i*seg,106).split(" ");h+=`<circle cx="${x}" cy="${y}" r="2.2" fill="#e7d6c8"/>`;});
-  h+='<circle r="26" fill="#141312" stroke="#e7d6c8" stroke-width="2.5"/><text y="5" text-anchor="middle" font-family="Noto Sans, sans-serif" font-weight="900" font-size="13" letter-spacing="1.5" fill="#e7d6c8">MAJI</text>';
+  h+='</g><circle r="26" fill="#141312" stroke="#e7d6c8" stroke-width="2.5"/><text y="5" text-anchor="middle" font-family="Noto Sans, sans-serif" font-weight="900" font-size="13" letter-spacing="1" fill="#e7d6c8">START</text>';
   h+='<path d="M0 -88 L-9 -105 Q0 -112 9 -105 Z" fill="#fff" stroke="#141312" stroke-width="1.5"/>';
   svg.innerHTML=h;
+  // for fun only: no coupon is issued here, the real spin happens at the booth
+  const btn=document.getElementById("bpSpin"),disc=document.getElementById("bpDisc");let turn=0,busy=false;
+  btn.addEventListener("click",()=>{
+    if(busy)return;busy=true;
+    turn+=360*5+Math.floor(Math.random()*SEG.length)*seg+seg/2-(turn%seg)+(Math.random()-.5)*(seg-12);
+    disc.style.transform=`rotate(${turn}deg)`;
+    setTimeout(()=>{busy=false},matchMedia("(prefers-reduced-motion: reduce)").matches?50:4600);
+  });
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@amplitude/analytics-browser@2.11.1/lib/scripts/amplitude-min.js"></script>
