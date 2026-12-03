@@ -1396,14 +1396,15 @@ document.querySelectorAll(".langs button").forEach(b=>b.addEventListener("click"
     ready(); paper.style.visibility="visible";
     const at=(x,y,z,r,s,rz)=>"translate3d("+x+"%,"+y+"%,"+z+"px) rotateY("+r+"deg) rotateZ("+rz+"deg) scale("+s+")";
     fly=paper.animate([
-      {offset:0,   transform:at(60,-30,160,0,.8,14)},
-      {offset:.08, transform:at(42,-22,160,90,.9,10)},
-      {offset:.3,  transform:at(-14,-12,150,450,1.05,-8)},
-      {offset:.52, transform:at(10,-20,130,810,1.05,6)},
-      {offset:.68, transform:at(0,-16,90,1080,1.02,0)},
-      {offset:.76, transform:at(0,-14,60,1080,1,0)},
+      /* flutters in on the left, lines up beside the window, then slips in sideways */
+      {offset:0,   transform:at(-110,-8,150,0,.7,-16), easing:"ease-out"},
+      {offset:.18, transform:at(-62,-12,140,360,.82,10), easing:"linear"},
+      {offset:.36, transform:at(-50,9,120,720,.86,-8), easing:"linear"},
+      {offset:.54, transform:at(-58,-3,80,1080,.9,3), easing:"ease-out"},
+      {offset:.74, transform:at(-56,0,10,1080,.97,0), easing:"cubic-bezier(.7,0,.25,1)"},
+      {offset:.93, transform:at(2.5,0,8,1080,1,0), easing:"ease-out"},
       {offset:1,   transform:at(0,0,8,1080,1,0)}
-    ],{duration:3200,easing:"ease-in-out",fill:"forwards"});
+    ],{duration:3200,fill:"forwards"});
     fly.onfinish=()=>{
       filled(); fly.cancel(); fly=null; paper.style.visibility="";
       const w0=performance.now();
