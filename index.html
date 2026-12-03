@@ -448,76 +448,8 @@ html[lang] .hero.e h1 em{display:block;font-style:normal;font-weight:500;color:v
 }
 
 
-/* ===== Opening intro (4 s): window -> Gwangan Bridge -> logo -> black -> page ===== */
-.intro{display:none;position:fixed;inset:0;z-index:9999;overflow:hidden;background:#120f0d;container-type:size;cursor:pointer;isolation:isolate}
-.intro.on{display:block}
-html.intro-lock{overflow:hidden}
-.intro > *{position:absolute}
-.i-view{inset:0;will-change:transform,filter}
-.i-view img{width:100%;height:100%;object-fit:cover;object-position:50% 16%;display:block}
-@container (max-aspect-ratio:4/5){.i-view img{object-position:50% 30%}}
-.i-cabin{width:min(100cqw,80cqh);aspect-ratio:768/960;inset:0;margin:auto;transform-origin:48.1% 46.7%;will-change:transform}
-.i-cabin img{width:100%;height:100%;display:block}
-.i-cabin::before{content:"";position:absolute;inset:0;box-shadow:0 0 0 300cqmax #120f0d;pointer-events:none}
-.i-cabin::after{content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(90deg,#120f0d 0,rgba(18,15,13,0) 9%,rgba(18,15,13,0) 88%,#120f0d 100%),linear-gradient(180deg,#120f0d 0,rgba(18,15,13,0) 4%,rgba(18,15,13,0) 92%,#120f0d 100%);
-  -webkit-mask:radial-gradient(ellipse 48% 47% at 48% 47%,transparent 98%,#000 100%);mask:radial-gradient(ellipse 48% 47% at 48% 47%,transparent 98%,#000 100%)}
-.i-logo{--h:clamp(28px,4.6cqw,64px);left:0;right:0;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:calc(var(--h)*.24);padding:6cqh 0;opacity:0;pointer-events:none;
-  background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(0,0,0,.5),transparent 75%)}
-.i-logo img{display:block;width:auto;filter:drop-shadow(0 2px 14px rgba(0,0,0,.55))}
-.i-logo .a{height:var(--h)}
-.i-logo .b{height:calc(var(--h)*.36);opacity:.85}
-.i-veil{inset:0;background:#141312;opacity:0;pointer-events:none}
-.i-skip{right:max(14px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:2;font:500 11px/1 var(--body,system-ui);letter-spacing:.2em;color:rgba(255,255,255,.65);background:none;border:0;padding:10px;cursor:pointer}
-@media (prefers-reduced-motion:reduce){.intro{display:none!important}}
 </style>
 
-<div class="intro" id="intro" aria-hidden="true">
-  <div class="i-view"><img src="img/intro-gwangan.jpg" alt="" width="750" height="933" fetchpriority="high"></div>
-  <div class="i-cabin"><img src="img/intro-frame.webp" alt="" width="768" height="960" fetchpriority="high"></div>
-  <div class="i-logo"><img class="a" src="img/logo_wh.png" alt="" width="516" height="72"><img class="b" src="img/busan-maji_wh.png" alt="" width="553" height="46"></div>
-  <div class="i-veil"></div>
-  <button class="i-skip" type="button" tabindex="-1">SKIP</button>
-</div>
-<script>
-/* Intro D. Plays once per page load; deep links (#how ...), reduced motion and slow connections skip it. */
-(function(){
-  var el=document.getElementById("intro"),de=document.documentElement;
-  if(!el||!el.animate||location.hash.length>1||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))return;
-  el.classList.add("on");de.classList.add("intro-lock");
-  var anims=[],ended=false;
-  function finish(fast){
-    if(ended)return;ended=true;
-    var f=el.animate([{opacity:1},{opacity:0}],{duration:fast?300:450,easing:"ease-out",fill:"forwards"});
-    f.onfinish=function(){el.remove();de.classList.remove("intro-lock");};
-  }
-  function skip(){anims.forEach(function(a){a.pause();});finish(true);}
-  el.addEventListener("click",skip);
-  ["wheel","touchmove","keydown"].forEach(function(t){addEventListener(t,function h(){removeEventListener(t,h);if(!ended)skip();},{passive:true});});
-  var q=function(c){return el.querySelector(c);};
-  var imgs=[].slice.call(el.querySelectorAll("img"));
-  var ready=Promise.all(imgs.map(function(i){return i.decode?i.decode().catch(function(){}):0;}));
-  var late=new Promise(function(r){setTimeout(function(){r("late");},1500);});
-  Promise.race([ready,late]).then(function(r){
-    if(ended)return;
-    if(r==="late"){finish(true);return;}            // images too slow: go straight to the page
-    var W=el.clientWidth,H=el.clientHeight,cab=q(".i-cabin").getBoundingClientRect();
-    var pw=cab.width*.772,ph=cab.height*.881;          // window opening
-    var F=Math.max(W/pw,H/ph)*1.35;                     // frame scale that clears the screen
-    var P=W/H<.8?.26:.5;                                // tall phones: aim the opening at the bridge
-    var s0=Math.max(pw/W,ph/H,P<.5?ph/(2*P*H):0)*1.02,ty=(.5-P)*s0*H;
-    var E="cubic-bezier(.55,0,.35,1)",zT=250,zD=1600,end=zT+zD;
-    function o(n,k,t,d,e){var a=q(n).animate(k,{duration:d,delay:t,easing:e||"linear",fill:"both"});anims.push(a);return a;}
-    o(".i-cabin",[{transform:"scale(1)"},{transform:"scale("+F+")"}],zT,zD,E);
-    o(".i-view",[{transform:"translateY("+ty+"px) scale("+s0+")"},{transform:"translateY(0px) scale(1)"}],zT,zD,E);
-    o(".i-view",[{transform:"scale(1)"},{transform:"scale(1.07)"}],end,1800,"ease-out");
-    o(".i-logo",[{opacity:0,transform:"translateY(-50%) scale(.96)",filter:"blur(6px)"},{opacity:1,transform:"translateY(-50%) scale(1)",filter:"blur(0px)"}],end-150,700,"ease-out");
-    o(".i-logo",[{opacity:1},{opacity:0}],end+1050,400);
-    o(".i-view",[{filter:"blur(0px) brightness(1)"},{filter:"blur(16px) brightness(.2)"}],end+1050,550,"ease-in");
-    o(".i-veil",[{opacity:0},{opacity:1}],end+1250,400,"ease-in").onfinish=function(){finish(false);};
-  });
-})();
-</script>
 <header>
   <div class="wrap bar">
     <a class="logo" href="#top"><img class="logo-img" src="img/logo_bk.png" alt="JUNGSAEMMOOL" width="516" height="72"><img class="logo-sub" src="img/busan-maji_bk.png" alt="BUSAN MAJI" width="553" height="46"></a>
