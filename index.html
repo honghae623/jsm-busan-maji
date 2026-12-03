@@ -219,6 +219,9 @@ section.block{padding-block:88px;border-bottom:1px solid var(--line)}
 .bp-main{position:relative;padding:16px 22px 14px;border-right:2px dashed rgba(20,19,18,.25)}
 .bp-top{display:grid;grid-template-columns:auto 1fr;align-items:start;gap:12px}
 .bp-title{text-align:center;padding-right:60px}
+.bp-brand{display:flex;flex-direction:column;align-items:center;gap:7px;padding-top:4px}
+.bp-brand img{display:block;width:min(210px,100%);height:auto}
+.bp-brand img.sub{width:min(136px,66%);opacity:.7}
 .bp-title strong{display:block;font-size:clamp(28px,3.4vw,40px);font-weight:300;letter-spacing:.24em;line-height:1.05;padding-left:.24em}
 .bp-title em{display:block;font-style:normal;font-size:10px;letter-spacing:.3em;color:#b98f76;font-weight:600;margin-top:4px}
 .bp-route{display:grid;grid-template-columns:minmax(0,1fr) minmax(48px,.7fr) minmax(0,1fr);align-items:center;gap:10px;margin-top:14px}
@@ -243,9 +246,6 @@ section.block{padding-block:88px;border-bottom:1px solid var(--line)}
 .bp-head svg{width:16px;height:16px;fill:currentColor}
 .bp-s b{font-size:22px;font-weight:700;letter-spacing:.02em}
 .bp-off{margin-top:2px;position:relative}
-.bp-pop{position:absolute;left:50%;top:50%;z-index:3;width:min(440px,90%);padding:38px 16px;border-radius:18px;background:#141312;color:#fff;text-align:center;font-size:clamp(30px,7vw,48px);font-weight:900;line-height:1.25;word-break:keep-all;box-shadow:0 16px 48px rgba(20,19,18,.4);pointer-events:none;opacity:0;visibility:hidden;transform:translate(-50%,-50%) scale(.7);transition:opacity .35s,transform .35s,visibility .35s}
-.bp-pop.on{opacity:1;visibility:visible;transform:translate(-50%,-50%) scale(1)}
-@media (prefers-reduced-motion:reduce){.bp-pop{transition:none}}
 .bp-off strong{display:block;font-size:26px;font-weight:700;color:#b98f76;letter-spacing:-.01em;line-height:1.1}
 .bp-off > span{display:block;font-size:11px;color:#6f6964;margin-top:2px}
 .bp-bar{height:34px;margin-top:auto;background:repeating-linear-gradient(90deg,#141312 0 2px,transparent 2px 4px,#141312 4px 5px,transparent 5px 8px,#141312 8px 11px,transparent 11px 13px)}
@@ -541,7 +541,7 @@ html[lang] .hero.e h1 em{display:block;font-style:normal;font-weight:500;color:v
           <div class="bp" aria-label="Boarding pass coupon">
             <div class="bp-side" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span>BOARDING PASS</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15.5v-2l-8-5V3.6c0-.9-.7-1.6-1.5-1.6S10 2.7 10 3.6v4.9l-8 5v2l8-2.5v5.5L8 20v1.5l3.5-1 3.5 1V20l-2-1.5V13z" transform="rotate(90 12 12)"/></svg></div>
             <div class="bp-main">
-              <div class="bp-top"><div><small>PASSENGER</small><b>YOU</b></div><div class="bp-title"><strong>BUSAN</strong><em>JUNGSAEMMOOL · MAJI</em></div></div>
+              <div class="bp-top"><div><small>PASSENGER</small><b>YOU</b></div><div class="bp-title bp-brand"><img src="img/logo_bk.png" alt="JUNGSAEMMOOL" width="516" height="72"><img class="sub" src="img/busan-maji_bk.png" alt="BUSAN MAJI" width="553" height="46"></div></div>
               <div class="bp-route">
                 <div class="bp-from"><strong class="bp-code" data-bp="code">NRT</strong><span class="bp-city" data-bp="city">TOKYO NARITA</span></div>
                 <div class="bp-fly" aria-hidden="true"><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15.5v-2l-8-5V3.6c0-.9-.7-1.6-1.5-1.6S10 2.7 10 3.6v4.9l-8 5v2l8-2.5v5.5L8 20v1.5l3.5-1 3.5 1V20l-2-1.5V13z" transform="rotate(90 12 12)"/></svg><i></i></div>
@@ -550,8 +550,8 @@ html[lang] .hero.e h1 em{display:block;font-style:normal;font-weight:500;color:v
               <div class="bp-grid">
                 <div><small>DATE</small><b data-cfg="period"></b></div>
                 <div><small>TIME</small><b data-cfg="hours"></b></div>
-                <div><small>FLIGHT</small><b>MAJI 020</b></div>
-                <div><small>SEAT</small><b>ARTIST CHAIR</b></div>
+                <div><small>FLIGHT</small><b>MAJI 051</b></div>
+                <div><small>SEAT</small><b>FIRST CLASS</b></div>
               </div>
               <p class="bp-wish">HAVE A GLOWING TRIP <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15.5v-2l-8-5V3.6c0-.9-.7-1.6-1.5-1.6S10 2.7 10 3.6v4.9l-8 5v2l8-2.5v5.5L8 20v1.5l3.5-1 3.5 1V20l-2-1.5V13z" transform="rotate(90 12 12)"/></svg></p>
               <svg class="bp-stamp" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="bpc" d="M60 60m-42 0a42 42 0 1 1 84 0a42 42 0 1 1 -84 0"/></defs><circle cx="60" cy="60" r="54" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="60" cy="60" r="34" fill="none" stroke="currentColor" stroke-width="1.2"/><text font-size="11" font-weight="700" letter-spacing="3" fill="currentColor"><textPath href="#bpc">BUSAN MAJI · ARRIVALS 1F ·</textPath></text><text x="60" y="66" text-anchor="middle" font-size="17" font-weight="700" fill="currentColor">PUS</text></svg>
@@ -560,7 +560,7 @@ html[lang] .hero.e h1 em{display:block;font-style:normal;font-weight:500;color:v
               <div class="bp-head">BOARDING PASS <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15.5v-2l-8-5V3.6c0-.9-.7-1.6-1.5-1.6S10 2.7 10 3.6v4.9l-8 5v2l8-2.5v5.5L8 20v1.5l3.5-1 3.5 1V20l-2-1.5V13z" transform="rotate(90 12 12)"/></svg></div>
               <div class="bp-s"><small>FROM</small><b><span class="bp-code" data-bp="code">NRT</span></b></div>
               <div class="bp-s"><small>TO</small><b>PUS</b></div>
-              <div class="bp-s bp-off"><small class="upto" data-i18n="st_upto"></small><strong><span data-cfg="discount" id="bpMax"></span><span id="bpWon" aria-live="polite" hidden></span>% OFF</strong><span data-i18n="st_cpn"></span></div>
+              <div class="bp-s bp-off"><small class="upto" data-i18n="st_upto"></small><strong><span data-cfg="discount" id="bpMax"></span><span id="bpWon" aria-live="polite" hidden></span>% OFF</strong></div>
               <div class="bp-bar" aria-hidden="true"></div>
             </div>
           </div>
@@ -1220,21 +1220,12 @@ document.querySelectorAll(".langs button").forEach(b=>b.addEventListener("click"
     max.hidden=pct!==null;won.hidden=pct===null;won.textContent=pct===null?"":pct;upto.style.visibility=pct===null?"":"hidden";
   }
   const pass=document.querySelector(".bp-row .bp");
-  // short pop-up over the ticket, gone after a moment
-  const pop=document.createElement("div");pop.className="bp-pop";pop.setAttribute("role","status");pass.append(pop);
-  const WIN={en:"You got {n}%!",ja:"{n}% 当選！","zh-TW":"抽中 {n}%!","zh-CN":"抽中 {n}%!",ko:"{n}% 당첨!"};let timer;
-  function popup(pct){
-    clearTimeout(timer);pop.classList.toggle("on",pct!==null);
-    if(pct===null)return;
-    pop.textContent=(WIN[document.documentElement.lang]||WIN.en).replace("{n}",pct);
-    timer=setTimeout(()=>pop.classList.remove("on"),2200);
-  }
   btn.addEventListener("click",()=>{
-    if(busy)return;busy=true;ticket(null);popup(null);
+    if(busy)return;busy=true;ticket(null);
     const idx=Math.floor(Math.random()*SEG.length),target=360-(idx*seg+seg/2)+(Math.random()-.5)*(seg-12);
     turn+=360*5+((target-(turn%360))+360)%360;
     disc.style.transform=`rotate(${turn}deg)`;
-    setTimeout(()=>{busy=false;ticket(SEG[idx]);popup(SEG[idx])},matchMedia("(prefers-reduced-motion: reduce)").matches?50:4600);
+    setTimeout(()=>{busy=false;ticket(SEG[idx])},matchMedia("(prefers-reduced-motion: reduce)").matches?50:4600);
   });
 })();
 </script>
