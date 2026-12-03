@@ -462,6 +462,8 @@ html[lang] .hero.e h1 em{display:block;font-style:normal;font-weight:500;color:v
 .art-looks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px;max-width:640px}
 .art-looks figure{margin:0;min-width:0}
 .art-looks img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:4px}
+.art-looks .look-name{display:block;margin-top:8px;font-size:14px;font-weight:700;line-height:1.3}
+.art-looks .look-name+figcaption{margin-top:2px;font-weight:400}
 .art-looks figcaption{margin-top:6px;font-size:12.5px;font-weight:700;line-height:1.35;word-break:keep-all}
 /* four stages as headed categories, no step numbers */
 .how .steps li{grid-template-columns:minmax(0,1fr);gap:0;padding-block:44px;border-top:0;border-bottom:0}
@@ -519,7 +521,7 @@ html[lang] .hero.e h1 em{display:block;font-style:normal;font-weight:500;color:v
         <ol class="steps">
           <li><span class="n">1</span><div><h3><span data-i18n="s1_t"></span><span class="tag fill">FREE</span><span class="tag nude">SHADE MATCH</span></h3><p data-i18n="s1_d"></p>
             <p class="art-lead" data-i18n="art_lead"></p>
-            <div class="art-looks"><figure><img src="img/artist-look-3.webp" alt="" width="600" height="801" loading="lazy"><figcaption data-i18n="art3"></figcaption></figure><figure><img src="img/artist-look-2.webp" alt="" width="600" height="801" loading="lazy"><figcaption data-i18n="art2"></figcaption></figure><figure><img src="img/artist-look-1.webp?v=2" alt="" width="600" height="801" loading="lazy"><figcaption data-i18n="art1"></figcaption></figure></div></div></li>
+            <div class="art-looks"><figure><img src="img/artist-look-3.webp" alt="" width="600" height="801" loading="lazy"><strong class="look-name">Busan Sunset</strong><figcaption data-i18n="art3"></figcaption></figure><figure><img src="img/artist-look-2.webp" alt="" width="600" height="801" loading="lazy"><strong class="look-name">Artist Signature</strong><figcaption data-i18n="art2"></figcaption></figure><figure><img src="img/artist-look-1.webp?v=2" alt="" width="600" height="801" loading="lazy"><strong class="look-name">Nuder Glow</strong><figcaption data-i18n="art1"></figcaption></figure></div></div></li>
           <li><span class="n">3</span><div><h3><span data-i18n="s3_t"></span><span class="tag nude" data-cfg="discountTag"></span></h3><p data-i18n="s3_d"></p>
             <div class="coupon-slot">
           <div class="bp" aria-label="Boarding pass coupon">
