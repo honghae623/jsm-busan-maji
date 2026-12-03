@@ -1206,7 +1206,7 @@ document.querySelectorAll(".langs button").forEach(b=>b.addEventListener("click"
   SEG.forEach((v,i)=>{
     const mid=i*seg+seg/2;
     h+=`<path d="M0 0 L${pt(i*seg,R)} A${R} ${R} 0 0 1 ${pt(i*seg+seg,R)} Z" fill="${FILL[v]}"/>`;
-    h+=`<g transform="translate(${pt(mid,R*.68)}) rotate(${mid})" font-family="Noto Sans, sans-serif" font-weight="900" fill="${INK}" fill-opacity=".62" text-anchor="middle"><text y="4" font-size="22">${v}<tspan font-size="11" dy="-8">%</tspan></text><text y="18" font-size="7" letter-spacing="2">OFF</text></g>`;
+    h+=`<g transform="translate(${pt(mid,R*.68)}) rotate(${mid})" font-family="Noto Sans, sans-serif" font-weight="900" fill="${INK}" fill-opacity=".78" text-anchor="middle"><text y="4" font-size="22">${v}<tspan font-size="11" dy="-8">%</tspan></text><text y="18" font-size="7" letter-spacing="2">OFF</text></g>`;
   });
   h+='</g><circle r="'+R+'" fill="none" stroke="#141312" stroke-opacity=".4" stroke-width="1.6"/>';
   h+='<circle r="25" fill="#141312"/><text y="4.5" text-anchor="middle" font-family="Noto Sans, sans-serif" font-weight="900" font-size="12.5" letter-spacing="1" fill="#fff">START</text>';
