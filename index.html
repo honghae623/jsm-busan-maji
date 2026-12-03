@@ -163,6 +163,21 @@ section.block{padding-block:88px;border-bottom:1px solid var(--line)}
 .stub .off small.upto{display:block;font-size:11px;font-weight:700;letter-spacing:.16em;margin-bottom:4px}
 .stub p{font-size:12px;line-height:1.45}
 .stub .bars{height:44px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 8px,var(--ink) 8px 11px,transparent 11px 13px)}
+/* classic coupon: nude ticket with half-circle notches and a dashed tear line */
+.cpn{display:grid;grid-template-columns:auto 1fr;background:var(--nude);color:var(--ink);border-radius:10px;
+  -webkit-mask:radial-gradient(circle 11px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;
+  mask:radial-gradient(circle 11px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat}
+.cpn-l{padding:18px 22px 18px 28px;border-right:2px dashed rgba(20,19,18,.32);display:grid;justify-items:center;align-content:center;text-align:center}
+.cpn-l .upto{font-size:10px;font-weight:700;letter-spacing:.14em}
+.cpn-l strong{font-size:52px;font-weight:900;letter-spacing:-.04em;line-height:.95}
+.cpn-l strong sup{font-size:.4em;vertical-align:.95em;margin-left:1px}
+.cpn-l b{font-size:12px;font-weight:900;letter-spacing:.32em;padding-left:.32em}
+.cpn-r{padding:18px 28px 18px 20px;display:grid;align-content:center;gap:3px;min-width:0}
+.cpn-r .brand{font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:#6f6964}
+.cpn-r .t{font-size:20px;font-weight:900;letter-spacing:.03em}
+.cpn-r .d{font-size:12px;font-weight:600}
+.cpn-r .p{font-size:11px;color:#6f6964;font-variant-numeric:tabular-nums}
+@media (max-width:520px){.cpn-l{padding:14px 12px 14px 20px}.cpn-l strong{font-size:36px}.cpn-l .upto{font-size:9px}.cpn-l b{font-size:10px}.cpn-r{padding:14px 20px 14px 12px}.cpn-r .brand{font-size:7.5px;letter-spacing:.1em}.cpn-r .t{font-size:15px;white-space:nowrap}.cpn-r .d{font-size:11px}.cpn-r .p{font-size:10px}}
 .pass-note{margin-top:10px;font-size:12px;color:var(--muted)}
 /* compact coupon inside step 3 */
 .coupon-slot{margin-top:16px;max-width:440px}
@@ -385,25 +400,9 @@ html[lang="ja"] .final h2,html[lang^="zh"] .final h2,html[lang="ko"] .final h2{l
           <li><span class="n">2</span><div><h3><span data-i18n="s2_t"></span><span class="tag fill">FREE</span></h3><p data-i18n="s2_d"></p></div></li>
           <li><span class="n">3</span><div><h3><span data-i18n="s3_t"></span><span class="tag nude" data-cfg="discountTag"></span></h3><p data-i18n="s3_d"></p>
             <div class="coupon-slot">
-          <div class="pass mini" aria-label="Coupon">
-            <div class="main">
-              <div class="top"><span>JUNGSAEMMOOL · BUSAN MAJI</span><span>BEAUTY PASS</span></div>
-              <div class="route">
-                <div><small data-i18n="pass_from"></small><strong>YOU</strong><div class="city" data-i18n="pass_from_v"></div></div>
-                <div class="plane" aria-hidden="true">✈</div>
-                <div><small data-i18n="pass_to"></small><strong>PUS</strong><div class="city">BUSAN · GIMHAE</div></div>
-              </div>
-              <div class="grid4">
-                <div><small data-i18n="pass_gate"></small><span data-i18n="pass_gate_v"></span></div>
-                <div><small data-i18n="pass_seat"></small><span data-i18n="pass_seat_v"></span></div>
-                <div><small data-i18n="pass_class"></small>ARTIST</div>
-              </div>
-            </div>
-            <div class="stub">
-              <div class="off"><small class="upto">UP TO</small><span data-cfg="discount"></span><small>%</small></div>
-              <p data-i18n="pass_off"></p>
-              <div class="bars" aria-hidden="true"></div>
-            </div>
+          <div class="cpn" aria-label="Coupon">
+            <div class="cpn-l"><small class="upto" data-i18n="st_upto"></small><strong><span data-cfg="discount"></span><sup>%</sup></strong><b>OFF</b></div>
+            <div class="cpn-r"><span class="brand">JUNGSAEMMOOL · BUSAN MAJI</span><span class="t">BEAUTY COUPON</span><span class="d" data-i18n="st_cpn"></span><span class="p" data-cfg="period"></span></div>
           </div>
           <p class="pass-note" data-i18n="pass_note"></p>
             </div></div></li>
