@@ -538,26 +538,32 @@ html[lang] .hero.e h1 em{display:block;font-style:normal;font-weight:500;color:v
 .how .kit-show .qr-card{margin:0;flex:1 1 300px;max-width:440px}
 .how .qr-card img{display:block;width:100%;height:auto;border:1px solid #3a3734}
 @media (max-width:600px){.how .kit-show{flex-direction:column;gap:18px}.how .kit-show .phone-shot{flex:none;width:300px}.how .kit-show .qr-card{flex:none;width:100%}}
-/* QR scan motion: camera reads the card, then the product list appears (7s loop).
+/* QR scan motion: camera reads the card, then the product list appears (8s loop).
    Without animation (reduced motion) only the product list shows. */
 .how .phone-shot{position:relative}
-.how .phone-shot .scan-cam{position:absolute;left:3.95%;top:1.46%;width:92.1%;height:97.08%;border-radius:14.6% / 6.7%;background:#2b2927;overflow:hidden;opacity:0;pointer-events:none;animation:camShow 7s ease infinite}
+.how .phone-shot .scan-cam{position:absolute;left:3.95%;top:1.46%;width:92.1%;height:97.08%;border-radius:14.6% / 6.7%;background:#2b2927;overflow:hidden;opacity:0;pointer-events:none;animation:camShow 8s ease infinite}
 .scan-cam .isl{position:absolute;left:34.4%;width:31.2%;top:1.32%;height:4.09%;border-radius:99px;background:#000}
 .scan-cam .finder{position:absolute;left:14%;width:72%;top:50%;aspect-ratio:1;transform:translateY(-55%)}
-.how .scan-cam .qr{position:absolute;inset:9%;overflow:hidden;border-radius:8px;background:#fff;animation:qrFocus 7s ease infinite}
+.how .scan-cam .qr{position:absolute;inset:9%;overflow:hidden;border-radius:8px;background:#fff;animation:qrFocus 8s ease infinite}
 .how .phone-shot .scan-cam .qr img{position:absolute;width:257.14%;max-width:none;height:auto;left:-18.37%;top:-21.57%}
-.scan-cam .frame{position:absolute;inset:0;--c:#ffd60a;background:linear-gradient(var(--c),var(--c)) 0 0/22% 4px,linear-gradient(var(--c),var(--c)) 0 0/4px 22%,linear-gradient(var(--c),var(--c)) 100% 0/22% 4px,linear-gradient(var(--c),var(--c)) 100% 0/4px 22%,linear-gradient(var(--c),var(--c)) 0 100%/22% 4px,linear-gradient(var(--c),var(--c)) 0 100%/4px 22%,linear-gradient(var(--c),var(--c)) 100% 100%/22% 4px,linear-gradient(var(--c),var(--c)) 100% 100%/4px 22%;background-repeat:no-repeat;animation:frameLock 7s ease infinite}
-.scan-cam .beam,.how .card-beam{position:absolute;height:3px;border-radius:3px;background:#ffd60a;box-shadow:0 0 14px 4px rgba(255,214,10,.6);opacity:0;animation:beam 7s linear infinite}
+.scan-cam .frame{position:absolute;inset:0;--c:#ffd60a;background:linear-gradient(var(--c),var(--c)) 0 0/22% 4px,linear-gradient(var(--c),var(--c)) 0 0/4px 22%,linear-gradient(var(--c),var(--c)) 100% 0/22% 4px,linear-gradient(var(--c),var(--c)) 100% 0/4px 22%,linear-gradient(var(--c),var(--c)) 0 100%/22% 4px,linear-gradient(var(--c),var(--c)) 0 100%/4px 22%,linear-gradient(var(--c),var(--c)) 100% 100%/22% 4px,linear-gradient(var(--c),var(--c)) 100% 100%/4px 22%;background-repeat:no-repeat;animation:frameLock 8s ease infinite}
+.scan-cam .beam,.how .card-beam{position:absolute;height:3px;border-radius:3px;background:#ffd60a;box-shadow:0 0 14px 4px rgba(255,214,10,.6);opacity:0;animation:beam 8s linear infinite}
 .scan-cam .beam{left:9%;width:82%}
-.scan-cam .hit{position:absolute;left:50%;top:75%;transform:translateX(-50%);white-space:nowrap;background:#ffd60a;color:#141312;font-size:12px;font-weight:800;padding:7px 14px;border-radius:99px;opacity:0;animation:hit 7s ease infinite}
+.scan-cam .hit{position:absolute;left:50%;top:75%;transform:translateX(-50%);white-space:nowrap;background:#ffd60a;color:#141312;font-size:12px;font-weight:800;padding:7px 14px;border-radius:99px;opacity:0;animation:hit 8s ease infinite}
 .how .qr-card{position:relative}
 .how .card-beam{left:9%;width:36%;animation-name:cardBeam}
-@keyframes camShow{0%,46%{opacity:1}54%,93%{opacity:0}100%{opacity:1}}
+@keyframes camShow{0%,42%{opacity:1}56%,93%{opacity:0}94%,100%{opacity:1}}
 @keyframes qrFocus{0%{transform:scale(.86);filter:blur(4px)}14%,100%{transform:scale(1);filter:blur(0)}}
 @keyframes frameLock{0%{transform:scale(1.16)}14%{transform:scale(1)}32%{transform:scale(1)}36%{transform:scale(.95)}40%,100%{transform:scale(1)}}
 @keyframes beam{0%,8%{top:10%;opacity:0}11%{opacity:1}20%{top:90%}30%{top:10%;opacity:1}33%,100%{top:10%;opacity:0}}
 @keyframes cardBeam{0%,8%{top:20%;opacity:0}11%{opacity:1}20%{top:78%}30%{top:20%;opacity:1}33%,100%{top:20%;opacity:0}}
 @keyframes hit{0%,32%{opacity:0;margin-top:10px}37%,100%{opacity:1;margin-top:0}}
+/* the phone starts over the product card, then moves to its place */
+.how .kit-show{position:relative}
+.how .kit-show .phone-shot{z-index:2;animation:phoneMove 8s cubic-bezier(.6,0,.3,1) infinite;filter:drop-shadow(0 18px 28px rgba(0,0,0,.55))}
+.how .kit-show .card-beam{display:none}
+@keyframes phoneMove{0%{opacity:0;transform:translate(var(--dx,0px),var(--dy,0px)) scale(var(--ds,.62))}5%,40%{opacity:1;transform:translate(var(--dx,0px),var(--dy,0px)) scale(var(--ds,.62))}56%,92%{opacity:1;transform:none}98%,100%{opacity:0;transform:none}}
+@media (max-width:600px){.how .kit-show{margin-top:76px;--ds:.5}}
 </style>
 
 <header>
@@ -1307,4 +1313,18 @@ document.querySelectorAll(".langs button").forEach(b=>b.addEventListener("click"
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@amplitude/analytics-browser@2.11.1/lib/scripts/amplitude-min.js"></script>
 <script src="analytics.js"></script>
+<script>
+/* tell the CSS where the product card is, relative to the phone */
+(function scanPath(){
+  const box=document.querySelector(".kit-show"); if(!box) return;
+  const card=box.querySelector(".qr-card"), phone=box.querySelector(".phone-shot");
+  function place(){
+    box.style.setProperty("--dx",(card.offsetLeft+card.offsetWidth*.3-phone.offsetLeft-phone.offsetWidth/2)+"px");
+    box.style.setProperty("--dy",(card.offsetTop+card.offsetHeight/2-phone.offsetTop-phone.offsetHeight/2)+"px");
+  }
+  place(); window.addEventListener("resize",place); window.addEventListener("load",place);
+  if("ResizeObserver" in window){ const ro=new ResizeObserver(place); [box,card,phone].forEach(el=>ro.observe(el)); }
+})();
+</script>
+
 </html>
