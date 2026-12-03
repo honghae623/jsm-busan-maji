@@ -37,15 +37,17 @@ body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--body);-
 .pointer{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:34px;height:44px;z-index:2;filter:drop-shadow(0 3px 6px rgba(0,0,0,.5))}
 .hub{position:absolute;inset:0;margin:auto;width:24%;aspect-ratio:1;border-radius:50%;background:var(--ink);border:3px solid var(--nude);
   display:grid;place-items:center;text-align:center;z-index:1}
-.hub b{font-size:clamp(12px,2vw,18px);letter-spacing:.24em;padding-left:.24em;color:var(--nude)}
-.hub small{display:block;font-size:clamp(8px,1vw,10px);letter-spacing:.2em;color:var(--mute);margin-top:2px}
+.hub{font:inherit;color:var(--nude);cursor:pointer;padding:0;transition:background .2s,color .2s,transform .15s;box-shadow:0 0 0 6px rgba(20,19,18,.55)}
+.hub:hover{background:var(--nude);color:var(--ink)}
+.hub:hover small{color:var(--ink)}
+.hub:active{transform:scale(.96)}
+.hub:disabled{cursor:default;background:var(--ink);color:var(--nude);opacity:.75}
+.hub:disabled small{color:var(--mute)}
+.hub:focus-visible{outline:3px solid var(--paper);outline-offset:3px}
+.hub b{display:block;font-size:clamp(16px,2.8vw,26px);font-weight:900;letter-spacing:.16em;padding-left:.16em;color:inherit}
+.hub small{display:block;font-size:clamp(8px,1vw,10px);letter-spacing:.06em;color:var(--mute);margin-top:3px;white-space:nowrap}
 
-.spin{border:0;background:var(--nude);color:var(--ink);font:inherit;font-weight:900;font-size:clamp(18px,2.6vw,24px);letter-spacing:.12em;
-  padding:16px 56px;cursor:pointer;display:grid;gap:2px;justify-items:center;min-width:min(100%,320px)}
-.spin small{font-size:12px;font-weight:700;letter-spacing:.04em;opacity:.75}
-.spin:hover{background:var(--paper)}
-.spin:disabled{opacity:.45;cursor:default;background:var(--nude)}
-.spin:focus-visible,.reset:focus-visible{outline:3px solid var(--paper);outline-offset:3px}
+.reset:focus-visible{outline:3px solid var(--paper);outline-offset:3px}
 .odds{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;font-size:12px;color:var(--mute)}
 .odds span{border:1px solid var(--line);padding:3px 10px;font-variant-numeric:tabular-nums}
 
@@ -83,10 +85,9 @@ body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--body);-
   <div class="wheel-wrap">
     <svg class="pointer" viewBox="0 0 34 44" aria-hidden="true"><path d="M17 44 L2 8 Q17 -4 32 8 Z" fill="#ffffff" stroke="#141312" stroke-width="2"/></svg>
     <svg class="wheel" id="wheel" viewBox="-110 -110 220 220" role="img" aria-label="Coupon roulette: 5, 10, 15 or 20 percent off"></svg>
-    <div class="hub" aria-hidden="true"><div><b>MAJI</b><small>COUPON</small></div></div>
+    <button type="button" class="hub" id="spin" aria-label="Spin the roulette"><span><b>SPIN</b><small>回す · 轉 · 돌리기</small></span></button>
   </div>
 
-  <button type="button" class="spin" id="spin">SPIN<small>回す · 轉 · 转 · 돌리기</small></button>
   <div class="odds" aria-label="Prizes"><span>5% OFF</span><span>10% OFF</span><span>15% OFF</span><span>20% OFF</span></div>
 </main>
 
