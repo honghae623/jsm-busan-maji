@@ -511,6 +511,25 @@ html[lang] .hero.e h1 em{display:block;font-style:normal;font-weight:500;color:v
 .art-looks .look-desc{font-size:11px;line-height:1.45;letter-spacing:-.02em;overflow-wrap:anywhere}
 .art-looks .look-time{margin-top:4px;font-size:11px;letter-spacing:.04em}
 }
+/* phones: nothing runs off the screen */
+@media (max-width:400px){.final h2{max-width:100%;min-width:0;font-size:7.4vw!important;white-space:normal;overflow-wrap:anywhere}}
+@media (max-width:600px){html[lang="ja"] .hero.e h1{font-size:clamp(25px,7.6vw,34px);word-break:normal;line-break:strict;overflow-wrap:anywhere;min-width:0;max-width:100%}html[lang="ja"] .hero.e h1 em{white-space:normal;word-break:auto-phrase}}
+#pays{display:flex;flex-wrap:wrap;gap:6px;min-width:0;max-width:100%}
+@media (max-width:700px){
+.board{overflow-x:visible}
+.board table{display:block;min-width:0}
+.board thead{display:none}
+.board tbody{display:block}
+.board tr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:14px;row-gap:8px;align-items:center;padding:18px 16px;border-bottom:1px solid #2c2a28}
+.board tr:last-child{border-bottom:0}
+.board td{display:block;padding:0;border:0;min-width:0}
+.board td:nth-child(1){grid-area:1/1}
+.board td:nth-child(2){display:contents}
+.board .name{grid-area:1/2/2/4;font-size:20px}
+.board .desc{grid-area:2/2/3/4;word-break:keep-all;overflow-wrap:anywhere}
+.board td:nth-child(3){grid-area:3/2;font-size:13px}
+.board td:nth-child(4){grid-area:3/3;justify-self:end}
+}
 </style>
 
 <header>
