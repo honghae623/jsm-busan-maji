@@ -1134,6 +1134,7 @@ document.querySelectorAll(".langs button").forEach(b=>b.addEventListener("click"
   function group(parentSel, childSel, fx, step, base, mod){
     document.querySelectorAll(parentSel).forEach(p=>{
       p.querySelectorAll(childSel).forEach((el,i)=>{
+        if(el.closest(".step-dark, .express")) return;   // black band stays still
         const k = mod ? i % mod : i;
         el.classList.add("rv"); el.dataset.fx = fx;
         el.style.setProperty("--d", ((base||0) + k*step).toFixed(2) + "s");
