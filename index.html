@@ -484,15 +484,6 @@ html[lang] .hero.e h1 em{display:block;font-style:normal;font-weight:500;color:v
 @media (prefers-reduced-motion:reduce){.bp-spin{transition-duration:.01s}}
 .bp-wheel svg{display:block;width:100%;height:100%}
 @media (min-width:1000px){.bp-row{width:520px}.bp-row>.bp{width:650px;zoom:.8}.bp-spinbox{width:380px}.bp-row .bp-grid b{font-size:11px;letter-spacing:0}}
-/* roulette + ticket step on a full-width black band */
-.how .steps li.step-roulette{background:#141312;color:#fff;box-shadow:0 0 0 100vmax #141312;clip-path:inset(0 -100vmax)}
-.how .steps li.step-roulette h3{color:#fff}
-.how .steps li.step-roulette p,.step-roulette .pays,.step-roulette .pays-t{color:#cfc8c1}
-.how .steps li.step-roulette .bp p{color:#b98f76}
-.how .steps li.step-roulette h3 .tag.nude{color:#141312}
-.step-roulette .bp{color:#141312;box-shadow:0 0 0 3px #e7d6c8}
-.step-roulette .bp-stub::before,.step-roulette .bp-stub::after{background:#141312}
-.step-roulette .pays span.pc{color:#e7d6c8;border-color:rgba(231,214,200,.35);background:transparent}
 </style>
 
 <header>
@@ -543,7 +534,7 @@ html[lang] .hero.e h1 em{display:block;font-style:normal;font-weight:500;color:v
           <li><span class="n">1</span><div><h3><span data-i18n="s1_t"></span><span class="tag fill">FREE</span><span class="tag nude">SHADE MATCH</span></h3><p data-i18n="s1_d"></p>
             <p class="art-lead" data-i18n="art_lead"></p>
             <div class="art-looks"><figure><img src="img/artist-look-3.webp" alt="" width="600" height="801" loading="lazy"><strong class="look-name">Busan Sunset</strong></figure><figure><img src="img/artist-look-2.webp" alt="" width="600" height="801" loading="lazy"><strong class="look-name">Artist Signature</strong></figure><figure><img src="img/artist-look-1.webp?v=2" alt="" width="600" height="801" loading="lazy"><strong class="look-name">Nuder Glow</strong></figure></div></div></li>
-          <li class="step-roulette"><span class="n">3</span><div><h3><span data-i18n="s3_t"></span><span class="tag nude" data-cfg="discountTag"></span></h3><p data-i18n="s3_d"></p>
+          <li><span class="n">3</span><div><h3><span data-i18n="s3_t"></span><span class="tag nude" data-cfg="discountTag"></span></h3><p data-i18n="s3_d"></p>
             <div class="coupon-slot">
           <div class="bp-row">
           <div class="bp-spinbox"><button type="button" class="bp-wheel" id="bpSpin" aria-label="Spin the roulette"><svg id="bpWheel" viewBox="-110 -110 220 220" aria-hidden="true"></svg></button></div>
@@ -1217,9 +1208,9 @@ document.querySelectorAll(".langs button").forEach(b=>b.addEventListener("click"
     h+=`<path d="M0 0 L${pt(i*seg,R)} A${R} ${R} 0 0 1 ${pt(i*seg+seg,R)} Z" fill="${FILL[v]}"/>`;
     h+=`<g transform="translate(${pt(mid,R*.68)}) rotate(${mid})" font-family="Noto Sans, sans-serif" font-weight="900" fill="${INK}" fill-opacity=".78" text-anchor="middle"><text y="4" font-size="22">${v}<tspan font-size="11" dy="-8">%</tspan></text><text y="18" font-size="7" letter-spacing="2">OFF</text></g>`;
   });
-  h+='</g><circle r="'+R+'" fill="none" stroke="#e7d6c8" stroke-width="3.5"/>';
+  h+='</g><circle r="'+R+'" fill="none" stroke="#141312" stroke-opacity=".4" stroke-width="1.6"/>';
   h+='<circle r="25" fill="#141312"/><text y="4.5" text-anchor="middle" font-family="Noto Sans, sans-serif" font-weight="900" font-size="12.5" letter-spacing="1" fill="#fff">START</text>';
-  h+='<path d="M0 -92 L-8 -109 L8 -109 Z" fill="#fff"/>';
+  h+='<path d="M0 -92 L-8 -109 L8 -109 Z" fill="#141312"/>';
   svg.innerHTML=h;
   // for fun only: no coupon is issued here, the real spin happens at the booth
   const btn=document.getElementById("bpSpin"),disc=document.getElementById("bpDisc");let turn=0,busy=false;
