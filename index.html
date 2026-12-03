@@ -448,6 +448,16 @@ html[lang] .hero.e h1 em{display:block;font-style:normal;font-weight:500;color:v
 }
 
 
+
+.final{background:#f2eae3;color:var(--ink-t);padding-block:0}
+.final .in{height:calc((min(36vw - 14px,400px) * 4 / 3 + 192px) / 2);align-items:center;justify-content:center}
+.final h2{position:relative;z-index:1;color:rgba(20,19,18,.7);white-space:nowrap;font-size:clamp(19px,3.1vw,44px);text-align:left;width:max-content;max-width:100%;margin-inline:auto}
+.final-photo{position:absolute;right:0;bottom:0;z-index:0;height:100%;width:auto;max-width:none;mix-blend-mode:multiply;filter:brightness(1.065);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%),linear-gradient(180deg,transparent,#000 6%);mask-image:linear-gradient(90deg,transparent,#000 10%),linear-gradient(180deg,transparent,#000 6%);-webkit-mask-composite:source-in;mask-composite:intersect}
+@media (max-width:760px){.final .in{height:auto;flex-direction:column;align-items:center;padding-top:48px}.final-photo{position:static;width:100vw;height:calc((min(100vw - 36px,360px) * 4 / 3 + 96px) / 2);object-fit:cover;object-position:50% 0;margin-left:calc(50% - 50vw);-webkit-mask-image:linear-gradient(180deg,transparent,#000 10%);mask-image:linear-gradient(180deg,transparent,#000 10%)}}
+.final .in{position:relative}
+.final-logo{position:absolute;top:28px;left:max(20px,env(safe-area-inset-left,0px));z-index:1;align-items:center}
+@media (min-width:761px){.final h2{left:-48px}}
+@media (max-width:760px){.final-logo{position:static;align-self:flex-start;margin-bottom:28px}.final .in{padding-top:28px}}
 </style>
 
 <header>
@@ -659,7 +669,9 @@ html[lang] .hero.e h1 em{display:block;font-style:normal;font-weight:500;color:v
 
   <section class="final">
     <div class="wrap in">
+      <div class="logo final-logo"><img class="logo-img" src="img/logo_bk.png" alt="JUNGSAEMMOOL" width="516" height="72"><img class="logo-sub" src="img/busan-maji_bk.png" alt="BUSAN MAJI" width="553" height="46"></div>
       <h2 data-i18n="final_title"></h2>
+      <img class="final-photo" src="img/final-model.webp" alt="" width="1262" height="1130" loading="lazy">
     </div>
   </section>
 </main>
@@ -749,7 +761,7 @@ en:{
  q4:"Where can I use the coupon?",a4:"At the BUSAN MAJI counter after your makeup, during the event period.",
  ex_t:"No time? Try the 3-min Express.",ex_d:"An artist matches your foundation shade in about a minute, and you take home two samples, a prep and a foundation in your shade.<br>Scan the QR card to see the full-size products and your coupon. Passport required, one per person.",q6:"No time for the full makeup?",a6:"Choose the 3-min Express: a quick shade match plus two samples (prep and foundation) and a QR card. Samples are limited each day.",
  q5:"Which languages do the staff speak?",a5:"Our team speaks English, Japanese and Chinese, plus Korean.",
- final_title:"Land in Busan|with a fresh face.",
+ final_title:"Land in Busan with a fresh face.",
  foot_note:"Coupon terms may change. See the booth for details."
 },
 ja:{
@@ -806,7 +818,7 @@ ja:{
  q4:"クーポンはどこで使えますか?",a4:"イベント期間中、メイク後にBUSAN MAJIカウンターでご利用いただけます。",
  ex_t:"時間がない方は、3分エクスプレスを。",ex_d:"アーティストが約1分でファンデーションの色を合わせ、下地とあなたの色のファンデーション、2種のサンプルをお渡しします。<br>QRカードで正規品とクーポンを確認できます。パスポート提示、おひとり様1回。",q6:"メイクする時間がない場合は?",a6:"3分エクスプレスをどうぞ。色合わせと下地・ファンデーションのサンプル2種、QRカードをお渡しします。サンプルは1日の数量限定です。",
  q5:"スタッフは何語を話せますか?",a5:"英語・日本語・中国語・韓国語に対応しています。",
- final_title:"釜山の旅を、|新しいメイクで始めよう。",
+ final_title:"釜山の旅を、新しいメイクで始めよう。",
  foot_note:"クーポン条件は変更される場合があります。詳細はブースにて。"
 },
 "zh-TW":{
@@ -863,7 +875,7 @@ ja:{
  q4:"優惠券在哪裡使用?",a4:"活動期間化妝後,於BUSAN MAJI櫃檯購買產品時使用。",
  ex_t:"趕時間?試試3分鐘快速體驗。",ex_d:"彩妝師約1分鐘為你配對粉底色號,並送上妝前乳與適合你色號的粉底共2種試用品。<br>掃描QR卡即可查看正裝產品與優惠券。需出示護照,每人限一次。",q6:"沒時間化完整妝容怎麼辦?",a6:"可選擇3分鐘快速體驗:快速配對色號,並送上妝前乳與粉底2種試用品及QR卡。試用品每日數量有限。",
  q5:"工作人員會說哪些語言?",a5:"提供英文、日文、中文及韓文服務。",
- final_title:"帶著全新妝容,|開始釜山之旅。",
+ final_title:"帶著全新妝容,開始釜山之旅。",
  foot_note:"優惠條件可能變更,詳情請洽攤位。"
 },
 "zh-CN":{
@@ -920,7 +932,7 @@ ja:{
  q4:"优惠券在哪里使用?",a4:"活动期间化妆后,在BUSAN MAJI柜台购买产品时使用。",
  ex_t:"赶时间?试试3分钟快速体验。",ex_d:"化妆师约1分钟为你匹配粉底色号,并送上妆前乳和适合你色号的粉底共2种试用装。<br>扫描QR卡即可查看正装产品和优惠券。需出示护照,每人限一次。",q6:"没时间化完整妆容怎么办?",a6:"可以选择3分钟快速体验:快速匹配色号,并送上妆前乳和粉底2种试用装及QR卡。试用装每日数量有限。",
  q5:"工作人员会说哪些语言?",a5:"提供英语、日语、中文和韩语服务。",
- final_title:"带着全新妆容,|开启釜山之旅。",
+ final_title:"带着全新妆容,开启釜山之旅。",
  foot_note:"优惠条件可能变更,详情请咨询展位。"
 },
 ko:{
@@ -977,7 +989,7 @@ ko:{
  q4:"쿠폰은 어디서 쓰나요?",a4:"이벤트 기간 동안 메이크업 후 BUSAN MAJI 카운터에서 사용할 수 있어요.",
  ex_t:"시간이 없다면, 3분 익스프레스로.",ex_d:"아티스트가 약 1분 동안 파운데이션 호수를 맞춰 드리고, 프렙과 내 호수에 맞는 파운데이션 샘플 2종을 드려요.<br>QR 카드로 정품과 쿠폰을 확인할 수 있어요. 여권 확인, 1인 1회.",q6:"메이크업 받을 시간이 없다면요?",a6:"3분 익스프레스를 선택하세요. 호수 매칭과 프렙·파운데이션 샘플 2종, QR 카드를 드려요. 샘플은 하루 수량이 정해져 있어요.",
  q5:"스태프는 어떤 언어를 하나요?",a5:"영어, 일본어, 중국어, 한국어로 안내해요.",
- final_title:"맑은 얼굴로|부산 여행을 시작하세요",
+ final_title:"맑은 얼굴로 부산 여행을 시작하세요",
  foot_note:"쿠폰 조건은 변경될 수 있어요. 자세한 내용은 부스에서 확인하세요."
 }};
 
