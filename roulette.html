@@ -20,6 +20,10 @@
 *{box-sizing:border-box}
 html,body{height:100%}
 body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+/* black stage with a little transparency: the cushion photo shows faintly through (remove .bg to go back to plain black) */
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+.bg img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.bg::after{content:"";position:absolute;inset:0;background:rgba(20,19,18,.84)}
 .stage{position:relative;z-index:1;min-height:100%;min-height:100dvh;display:flex;flex-direction:column;align-items:center;gap:clamp(14px,2.4vh,26px);
   padding-block:clamp(16px,3vh,32px);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .lockup{display:flex;flex-direction:column;align-items:center;gap:6px}
@@ -70,6 +74,7 @@ body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--body);-
 @media (prefers-reduced-motion:reduce){.wheel.spinning{transition-duration:.01s}.card{animation:none}}
 </style>
 
+<div class="bg" aria-hidden="true"><img src="img/hero-cushion.jpg" alt="" width="505" height="640"></div>
 <main class="stage">
   <div class="lockup" aria-label="JUNGSAEMMOOL BUSAN MAJI">
     <img src="img/logo_wh.png" alt="JUNGSAEMMOOL" width="516" height="72">
