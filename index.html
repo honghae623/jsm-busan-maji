@@ -387,11 +387,15 @@ html[lang] .hero.e h1 em{display:block;font-style:normal;font-weight:500;color:v
 /* liquid motion: a glossy pulse running down the stream, and a slow sheen sliding over the drip (masked to the product shape) */
 .hero.e .flow{position:absolute;left:32.6%;width:2.1%;top:0;height:27%;border-radius:0 0 6px 6px;background:linear-gradient(180deg,rgba(255,255,255,0) 0,rgba(255,255,255,.38) 35%,rgba(255,255,255,0) 70%) 0 0/100% 140px repeat-y;mix-blend-mode:screen;opacity:.8;animation:flowDown 1.1s linear infinite,fadeIn 1s 2.2s both}
 .hero.e .sheen{position:absolute;inset:0;-webkit-mask:url(img/cushion-cutout.webp) 0 0/100% 100% no-repeat;mask:url(img/cushion-cutout.webp) 0 0/100% 100% no-repeat;background:linear-gradient(172deg,rgba(255,255,255,0) 42%,rgba(255,255,255,.42) 50%,rgba(255,255,255,0) 58%) 0 0/100% 300% no-repeat;mix-blend-mode:soft-light;animation:sheen 6s 2.4s ease-in-out infinite}
+/* where the stream lands on the cushion: soft ripples spreading over the liquid, masked to the product shape */
+.hero.e .pool{position:absolute;inset:0;-webkit-mask:url(img/cushion-cutout.webp) 0 0/100% 100% no-repeat;mask:url(img/cushion-cutout.webp) 0 0/100% 100% no-repeat;background:radial-gradient(closest-side,rgba(255,255,255,0) 50%,rgba(255,255,255,.6) 68%,rgba(255,255,255,0) 88%),radial-gradient(closest-side,rgba(255,255,255,.55),rgba(255,255,255,0) 70%);background-repeat:no-repeat;background-position:33.6% 31%,33.6% 31%;background-size:2% 1%,6% 2.4%;opacity:0;animation:ripple 2.2s 2.6s ease-out infinite}
+.hero.e .pool.p2{animation-delay:3.7s}
+@keyframes ripple{0%{background-size:2% 1%,4% 1.6%;opacity:1}60%{opacity:.6}100%{background-size:36% 14%,10% 4%;opacity:0}}
 @keyframes pourIn{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
 @keyframes flowDown{from{background-position:0 0}to{background-position:0 140px}}
 @keyframes sheen{0%{background-position:0 -100%}60%,100%{background-position:0 160%}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
-@media (prefers-reduced-motion:reduce){.hero.e .e-pic img,.hero.e .flow,.hero.e .sheen{animation:none}}
+@media (prefers-reduced-motion:reduce){.hero.e .e-pic img,.hero.e .flow,.hero.e .sheen,.hero.e .pool{animation:none}}
 @media (max-width:760px){
   .hero.e .e-grid{display:flex;flex-direction:column;padding-top:0}
   .hero.e .e-copy{max-width:none}
@@ -441,15 +445,9 @@ html[lang] .hero.e h1 em{display:block;font-style:normal;font-weight:500;color:v
         </div>
         <p class="e-when"><span data-cfg="period"></span> · <span data-cfg="hours"></span></p>
       </div>
-      <div class="e-pic" aria-hidden="true"><div class="e-art"><img src="img/cushion-cutout.webp" alt="" width="600" height="1180"><i class="flow"></i><i class="sheen"></i></div></div>
+      <div class="e-pic" aria-hidden="true"><div class="e-art"><img src="img/cushion-cutout.webp" alt="" width="600" height="1180"><i class="flow"></i><i class="pool"></i><i class="pool p2"></i><i class="sheen"></i></div></div>
     </div>
   </section>
-  <div class="ticker" aria-hidden="true">
-    <div class="track">
-      <span>WELCOME TO BUSAN</span><i>✈</i><span>ようこそ釜山へ</span><i>✈</i><span>歡迎來到釜山</span><i>✈</i><span>欢迎来到釜山</span><i>✈</i><span>부산에 오신 걸 환영해요</span><i>✈</i><span>FREE ARTIST MAKEUP</span><i>✈</i>
-      <span>WELCOME TO BUSAN</span><i>✈</i><span>ようこそ釜山へ</span><i>✈</i><span>歡迎來到釜山</span><i>✈</i><span>欢迎来到釜山</span><i>✈</i><span>부산에 오신 걸 환영해요</span><i>✈</i><span>FREE ARTIST MAKEUP</span><i>✈</i>
-    </div>
-  </div>
 
   <section class="block" id="how">
     <div class="wrap">
