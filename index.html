@@ -288,7 +288,13 @@ section.block{padding-block:88px;border-bottom:1px solid var(--line)}
 .sns-follow .xhs-ic{font-size:10.5px;font-weight:900;letter-spacing:-.02em;line-height:1}
 
 /* Final band + footer */
-.final{background:var(--nude);padding-block:72px}
+.final{background:var(--ink);color:var(--paper);padding-block:96px;position:relative;overflow:hidden;isolation:isolate}
+.final-bg{position:absolute;top:0;bottom:0;right:0;width:min(52%,660px);z-index:-1;pointer-events:none}
+.final-bg img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 38%}
+.final-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--ink) 0,rgba(20,19,18,.78) 30%,rgba(20,19,18,.48) 65%,rgba(20,19,18,.6) 100%)}
+@media (max-width:760px){.final-bg{width:100%}.final-bg::after{background:linear-gradient(180deg,rgba(20,19,18,.62) 0,rgba(20,19,18,.8) 100%)}}
+.final .btn.solid{background:var(--nude);color:var(--ink);border-color:var(--nude)}
+.final .btn.solid:hover{background:var(--paper);border-color:var(--paper)}
 .final .in{display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap}
 .final h2{white-space:pre-line;font-size:clamp(36px,6vw,80px);font-weight:900;letter-spacing:-.04em;line-height:1.04;max-width:13em}
 footer{background:var(--ink);color:#bdb6b0;padding-block:40px calc(40px + env(safe-area-inset-bottom,0px));font-size:13px}
@@ -534,6 +540,7 @@ html[lang="ja"] .final h2,html[lang^="zh"] .final h2,html[lang="ko"] .final h2{l
   </section>
 
   <section class="final">
+    <div class="final-bg" aria-hidden="true"><img src="img/final-cushion.jpg" alt="" width="500" height="950" loading="lazy"></div>
     <div class="wrap in">
       <h2 data-i18n="final_title"></h2>
       <a class="btn solid" href="#visit" data-i18n="cta_find"></a>
