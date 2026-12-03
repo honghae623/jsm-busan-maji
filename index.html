@@ -557,7 +557,7 @@ html[lang] .hero.e h1 em{display:block;font-style:normal;font-weight:500;color:v
               <div class="bp-head">BOARDING PASS <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15.5v-2l-8-5V3.6c0-.9-.7-1.6-1.5-1.6S10 2.7 10 3.6v4.9l-8 5v2l8-2.5v5.5L8 20v1.5l3.5-1 3.5 1V20l-2-1.5V13z" transform="rotate(90 12 12)"/></svg></div>
               <div class="bp-s"><small>FROM</small><b><span class="bp-code" data-bp="code">NRT</span></b></div>
               <div class="bp-s"><small>TO</small><b>PUS</b></div>
-              <div class="bp-s bp-off"><small class="upto" data-i18n="st_upto"></small><strong><span data-cfg="discount"></span>% OFF</strong><span data-i18n="st_cpn"></span></div>
+              <div class="bp-s bp-off"><small class="upto" data-i18n="st_upto"></small><strong><span data-cfg="discount" id="bpMax"></span><span id="bpWon" aria-live="polite" hidden></span>% OFF</strong><span data-i18n="st_cpn"></span></div>
               <div class="bp-bar" aria-hidden="true"></div>
             </div>
           </div>
@@ -1211,12 +1211,18 @@ document.querySelectorAll(".langs button").forEach(b=>b.addEventListener("click"
   svg.innerHTML=h;
   // for fun only: no coupon is issued here, the real spin happens at the booth
   const btn=document.getElementById("bpSpin"),disc=document.getElementById("bpDisc");let turn=0,busy=false;
+  // the ticket shows "up to N%" until the wheel stops, then the number the wheel landed on
+  function ticket(pct){
+    const max=document.getElementById("bpMax"),won=document.getElementById("bpWon"),upto=pass.querySelector(".bp-off .upto");
+    max.hidden=pct!==null;won.hidden=pct===null;won.textContent=pct===null?"":pct;upto.style.visibility=pct===null?"":"hidden";
+  }
+  const pass=document.querySelector(".bp-row .bp");
   btn.addEventListener("click",()=>{
-    if(busy)return;busy=true;
+    if(busy)return;busy=true;ticket(null);
     const idx=Math.floor(Math.random()*SEG.length),target=360-(idx*seg+seg/2)+(Math.random()-.5)*(seg-12);
     turn+=360*5+((target-(turn%360))+360)%360;
     disc.style.transform=`rotate(${turn}deg)`;
-    setTimeout(()=>{busy=false},matchMedia("(prefers-reduced-motion: reduce)").matches?50:4600);
+    setTimeout(()=>{busy=false;ticket(SEG[idx])},matchMedia("(prefers-reduced-motion: reduce)").matches?50:4600);
   });
 })();
 </script>
