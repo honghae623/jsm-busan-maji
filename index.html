@@ -242,7 +242,10 @@ section.block{padding-block:88px;border-bottom:1px solid var(--line)}
 .bp-head{margin:0 -16px 4px;background:#141312;color:#e7d6c8;font-size:10px;letter-spacing:.24em;font-weight:600;padding:9px 16px;display:flex;justify-content:space-between;align-items:center}
 .bp-head svg{width:16px;height:16px;fill:currentColor}
 .bp-s b{font-size:22px;font-weight:700;letter-spacing:.02em}
-.bp-off{margin-top:2px}
+.bp-off{margin-top:2px;position:relative}
+.bp-pop{position:absolute;left:-8px;right:-8px;top:50%;z-index:3;padding:12px 6px;border-radius:10px;background:#141312;color:#fff;text-align:center;font-size:18px;font-weight:900;line-height:1.3;word-break:keep-all;box-shadow:0 8px 24px rgba(20,19,18,.3);pointer-events:none;opacity:0;visibility:hidden;transform:translateY(-50%) scale(.7);transition:opacity .35s,transform .35s,visibility .35s}
+.bp-pop.on{opacity:1;visibility:visible;transform:translateY(-50%) scale(1)}
+@media (prefers-reduced-motion:reduce){.bp-pop{transition:none}}
 .bp-off strong{display:block;font-size:26px;font-weight:700;color:#b98f76;letter-spacing:-.01em;line-height:1.1}
 .bp-off > span{display:block;font-size:11px;color:#6f6964;margin-top:2px}
 .bp-bar{height:34px;margin-top:auto;background:repeating-linear-gradient(90deg,#141312 0 2px,transparent 2px 4px,#141312 4px 5px,transparent 5px 8px,#141312 8px 11px,transparent 11px 13px)}
@@ -1217,12 +1220,21 @@ document.querySelectorAll(".langs button").forEach(b=>b.addEventListener("click"
     max.hidden=pct!==null;won.hidden=pct===null;won.textContent=pct===null?"":pct;upto.style.visibility=pct===null?"":"hidden";
   }
   const pass=document.querySelector(".bp-row .bp");
+  // short pop-up over the % on the ticket, gone after a moment
+  const pop=document.createElement("div");pop.className="bp-pop";pop.setAttribute("role","status");pass.querySelector(".bp-off").append(pop);
+  const WIN={en:"You got {n}%!",ja:"{n}% 当選！","zh-TW":"抽中 {n}%!","zh-CN":"抽中 {n}%!",ko:"{n}% 당첨!"};let timer;
+  function popup(pct){
+    clearTimeout(timer);pop.classList.toggle("on",pct!==null);
+    if(pct===null)return;
+    pop.textContent=(WIN[document.documentElement.lang]||WIN.en).replace("{n}",pct);
+    timer=setTimeout(()=>pop.classList.remove("on"),2200);
+  }
   btn.addEventListener("click",()=>{
-    if(busy)return;busy=true;ticket(null);
+    if(busy)return;busy=true;ticket(null);popup(null);
     const idx=Math.floor(Math.random()*SEG.length),target=360-(idx*seg+seg/2)+(Math.random()-.5)*(seg-12);
     turn+=360*5+((target-(turn%360))+360)%360;
     disc.style.transform=`rotate(${turn}deg)`;
-    setTimeout(()=>{busy=false;ticket(SEG[idx])},matchMedia("(prefers-reduced-motion: reduce)").matches?50:4600);
+    setTimeout(()=>{busy=false;ticket(SEG[idx]);popup(SEG[idx])},matchMedia("(prefers-reduced-motion: reduce)").matches?50:4600);
   });
 })();
 </script>
