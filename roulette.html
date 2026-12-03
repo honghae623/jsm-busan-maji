@@ -20,7 +20,11 @@
 *{box-sizing:border-box}
 html,body{height:100%}
 body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-.stage{min-height:100%;display:flex;flex-direction:column;align-items:center;gap:clamp(14px,2.4vh,26px);
+.bg{position:fixed;top:0;bottom:0;right:0;width:min(70%,900px);z-index:0;pointer-events:none}
+.bg img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--ink) 0,rgba(20,19,18,.82) 30%,rgba(20,19,18,.5) 62%,rgba(20,19,18,.66) 100%),linear-gradient(0deg,var(--ink) 0,rgba(20,19,18,0) 40%)}
+@media (max-width:760px){.bg{width:100%}.bg::after{background:linear-gradient(180deg,rgba(20,19,18,.5) 0,rgba(20,19,18,.78) 45%,var(--ink) 85%)}}
+.stage{position:relative;z-index:1;min-height:100%;display:flex;flex-direction:column;align-items:center;gap:clamp(14px,2.4vh,26px);
   padding-block:clamp(16px,3vh,32px);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .lockup{display:flex;flex-direction:column;align-items:center;gap:6px}
 .lockup img{display:block;height:22px;width:auto}
@@ -70,6 +74,7 @@ body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--body);-
 @media (prefers-reduced-motion:reduce){.wheel.spinning{transition-duration:.01s}.card{animation:none}}
 </style>
 
+<div class="bg" aria-hidden="true"><img src="img/hero-cushion.jpg" alt="" width="505" height="640"></div>
 <main class="stage">
   <div class="lockup" aria-label="JUNGSAEMMOOL BUSAN MAJI">
     <img src="img/logo_wh.png" alt="JUNGSAEMMOOL" width="516" height="72">
@@ -106,19 +111,20 @@ body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--body);-
 /* ===== Prizes: the coupon % and how likely each is. Equal weights = equal chance. ===== */
 const PRIZES=[{pct:5,w:1},{pct:10,w:1},{pct:15,w:1},{pct:20,w:1}];
 const SEGMENTS=[5,10,15,20,5,10,15,20];            // order around the wheel, clockwise from 12 o'clock
-const STYLE={5:["#ffffff","#141312"],10:["#e7d6c8","#141312"],15:["#b98f76","#ffffff"],20:["#141312","#e7d6c8"]};
+/* one nude tone, stepped transparency: the bigger the coupon, the more solid the colour (photo shows through the light ones) */
+const STYLE={5:["#e7d6c8",.16,"#ffffff"],10:["#e7d6c8",.38,"#ffffff"],15:["#e7d6c8",.64,"#141312"],20:["#e7d6c8",.94,"#141312"]};
 const embedded=window.parent!==window;
 
 // draw the wheel
 const svg=document.getElementById("wheel"),N=SEGMENTS.length,seg=360/N,R=104;
 const pt=(a,r)=>{const t=(a-90)*Math.PI/180;return [r*Math.cos(t),r*Math.sin(t)]};
-let html=`<circle r="108" fill="#e7d6c8"/>`;
+let html=`<circle r="108" fill="#141312" fill-opacity=".55" stroke="#e7d6c8" stroke-width="4"/>`;
 SEGMENTS.forEach((v,i)=>{
-  const a0=i*seg,a1=a0+seg,[x0,y0]=pt(a0,R),[x1,y1]=pt(a1,R),[bg,fg]=STYLE[v],mid=a0+seg/2,[tx,ty]=pt(mid,R*.68);
-  html+=`<path d="M0 0 L${x0.toFixed(2)} ${y0.toFixed(2)} A${R} ${R} 0 0 1 ${x1.toFixed(2)} ${y1.toFixed(2)} Z" fill="${bg}" stroke="#141312" stroke-width="1"/>`;
+  const a0=i*seg,a1=a0+seg,[x0,y0]=pt(a0,R),[x1,y1]=pt(a1,R),[bg,op,fg]=STYLE[v],mid=a0+seg/2,[tx,ty]=pt(mid,R*.68);
+  html+=`<path d="M0 0 L${x0.toFixed(2)} ${y0.toFixed(2)} A${R} ${R} 0 0 1 ${x1.toFixed(2)} ${y1.toFixed(2)} Z" fill="${bg}" fill-opacity="${op}" stroke="#e7d6c8" stroke-opacity=".55" stroke-width=".8"/>`;
   html+=`<g transform="translate(${tx.toFixed(2)} ${ty.toFixed(2)}) rotate(${mid})"><text text-anchor="middle" y="4" font-family="Noto Sans, sans-serif" font-weight="900" font-size="22" fill="${fg}">${v}<tspan font-size="11" dy="-8">%</tspan></text><text text-anchor="middle" y="18" font-family="Noto Sans, sans-serif" font-weight="700" font-size="7" letter-spacing="2" fill="${fg}">OFF</text></g>`;
 });
-for(let i=0;i<N;i++){const [x,y]=pt(i*seg,106);html+=`<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="2.2" fill="#141312"/>`;}
+for(let i=0;i<N;i++){const [x,y]=pt(i*seg,106);html+=`<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="2.2" fill="#e7d6c8"/>`;}
 svg.innerHTML=html;
 
 function pick(){
