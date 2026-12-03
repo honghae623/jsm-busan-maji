@@ -599,18 +599,16 @@ html[lang] .hero.e h1 em{display:block;font-style:normal;font-weight:500;color:v
 .tag3d .paper{position:absolute;left:26.7%;width:42.54%;top:22.42%;height:55.15%;transform-style:preserve-3d;visibility:hidden;pointer-events:none}
 .how .tag3d .paper img{left:0;top:0;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .how .tag3d .paper .p-qr{transform:rotateY(180deg)}
-.how .tag3d+.tag-slogan{max-width:560px;margin:16px 0 14px;text-align:center;font-size:clamp(17px,4.6vw,22px);font-weight:700;letter-spacing:-.01em;line-height:1.45;color:#e7d6c8;word-break:keep-all}
 /* tag cards: small rows, thumbnail left, number and caption right */
 .how .steps li .kit.mini{gap:6px;margin-top:0;max-width:320px}
 .how .steps li .kit.mini figure{flex-direction:row;align-items:center}
 .how .steps li .kit.mini .ph{flex:0 0 92px;aspect-ratio:5/3;padding:4px}
 .how .steps li .kit.mini figcaption{flex:1;min-width:0;padding:4px 10px}
-.how .tag3d+.tag-slogan+.kit.mini{margin-inline:auto}
+.how .steps li .tag3d+.kit.mini{margin:14px auto 0}
 /* 3D tag 1.5x */
 .how .tag3d{max-width:840px}
-.how .tag3d+.tag-slogan{max-width:840px}
 .how .tag3d .hint{width:max-content;max-width:94%;text-align:center;letter-spacing:0;font-size:clamp(12px,3.4vw,15px);color:#6f6964}
-@media (max-width:600px){.how .tag3d .hint{bottom:-28px;color:#cfc8c1}.how .tag3d+.tag-slogan{margin-top:44px}}   /* hint sits under the panel */
+@media (max-width:600px){.how .tag3d .hint{bottom:-28px;color:#cfc8c1}.how .steps li .tag3d+.kit.mini{margin-top:44px}}   /* hint sits under the panel */
 </style>
 
 <header>
@@ -700,7 +698,6 @@ html[lang] .hero.e h1 em{display:block;font-style:normal;font-weight:500;color:v
           <li class="step-dark"><span class="n">4</span><div><h3><span data-i18n="s4_t"></span><span class="tag fill">GIFT</span></h3><p data-i18n-html="s4_d"></p>
             <div class="sns"><a class="fw" href="https://www.instagram.com/jsmbeauty_" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 4.6a5.2 5.2 0 1 0 0 10.4 5.2 5.2 0 0 0 0-10.4zm0 8.6a3.4 3.4 0 1 1 0-6.8 3.4 3.4 0 0 1 0 6.8zm5.4-9.9a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/></svg>Instagram @jsmbeauty_</a><a class="fw" href="https://x.com/jsmbeauty_jp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>X @jsmbeauty_jp</a><a class="fw" href="https://s.weibo.com/weibo?q=JUNGSAEMMOOL" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.098 20.323c-3.977.391-7.414-1.406-7.672-4.02-.259-2.609 2.759-5.047 6.74-5.441 3.979-.394 7.413 1.404 7.671 4.018.259 2.6-2.759 5.049-6.737 5.439l-.002.004zM9.05 17.219c-.384.616-1.208.884-1.829.602-.612-.279-.793-.991-.406-1.593.379-.595 1.176-.861 1.793-.601.622.263.82.972.442 1.592zm1.27-1.627c-.141.237-.449.353-.689.253-.236-.09-.313-.361-.177-.586.138-.227.436-.346.672-.24.239.09.315.36.18.601l.014-.028zm.176-2.719c-1.893-.493-4.033.45-4.857 2.118-.836 1.704-.026 3.591 1.886 4.21 1.983.64 4.318-.341 5.132-2.179.8-1.793-.201-3.642-2.161-4.149zm7.563-1.224c-.346-.105-.57-.18-.405-.615.375-.977.42-1.804 0-2.404-.781-1.112-2.915-1.053-5.364-.03 0 0-.766.331-.571-.271.376-1.217.315-2.224-.27-2.809-1.338-1.337-4.869.045-7.888 3.08C1.309 10.87 0 13.273 0 15.348c0 3.981 5.099 6.395 10.086 6.395 6.536 0 10.888-3.801 10.888-6.82 0-1.822-1.547-2.854-2.915-3.284v.01zm1.908-5.092c-.766-.856-1.908-1.187-2.96-.962-.436.09-.706.511-.616.932.09.42.511.691.932.602.511-.105 1.067.044 1.442.465.376.421.466.977.316 1.473-.136.406.089.856.51.992.405.119.857-.105.992-.512.33-1.021.12-2.178-.646-3.035l.03.045zm2.418-2.195c-1.576-1.757-3.905-2.419-6.054-1.968-.496.104-.812.587-.706 1.081.104.496.586.813 1.082.707 1.532-.331 3.185.15 4.296 1.383 1.112 1.246 1.429 2.943.947 4.416-.165.48.106 1.007.586 1.157.479.165.991-.104 1.157-.586.675-2.088.241-4.478-1.338-6.235l.03.045z"/></svg>Weibo 微博</a><a class="fw" href="https://www.xiaohongshu.com/user/profile/56f1fa66aed7585a9c2b7e18" target="_blank" rel="noopener"><b class="xhs" aria-hidden="true">小红书</b></a></div>
             <div class="tag3d" role="img" aria-label="3D view of the BUSAN MAJI luggage tag. Drag to turn it." tabindex="0"><div class="tag3d-turn"><img class="strap" src="img/tag3d-strap.webp?v=2" alt="" draggable="false"><div class="body"><i class="slab" style="transform:translateZ(-6px)"></i><i class="slab" style="transform:translateZ(-5px)"></i><i class="slab" style="transform:translateZ(-4px)"></i><i class="slab" style="transform:translateZ(-3px)"></i><i class="slab" style="transform:translateZ(-2px)"></i><i class="slab" style="transform:translateZ(-1px)"></i><i class="slab" style="transform:translateZ(0px)"></i><i class="slab" style="transform:translateZ(1px)"></i><i class="slab" style="transform:translateZ(2px)"></i><i class="slab" style="transform:translateZ(3px)"></i><i class="slab" style="transform:translateZ(4px)"></i><i class="slab" style="transform:translateZ(5px)"></i><i class="slab" style="transform:translateZ(6px)"></i><img class="face front" src="img/tag3d-front.webp" alt="" draggable="false"><img class="face back" src="img/tag3d-back.webp" alt="" draggable="false"></div></div><div class="paper" aria-hidden="true"><img class="p-name" src="img/tag3d-paper.webp" alt="" draggable="false"><img class="p-qr" src="img/tag3d-paper-qr.webp" alt="" draggable="false"></div><span class="hint">↔ <span data-i18n="tag_hint"></span></span></div>
-            <p class="tag-slogan" data-i18n="tag_slogan"></p>
             <div class="kit mini">
               <figure><div class="ph"><img src="img/kit-tag-front.jpg" alt="JUNGSAEMMOOL BUSAN MAJI luggage tag" width="1000" height="494" loading="lazy"></div><figcaption><span class="n">1</span><h3 data-i18n="k1_t"></h3></figcaption></figure>
               <figure><div class="ph"><img src="img/kit-tag-back.jpg" alt="Name and contact card in the tag window" width="1000" height="602" loading="lazy"></div><figcaption><span class="n">2</span><h3 data-i18n="k2_t"></h3></figcaption></figure>
@@ -906,7 +903,6 @@ en:{
  kit_eyebrow:"Your beauty tag",kit_title:"Take your look home",
  kit_sub:"Follow JUNGSAEMMOOL, tag the official account and post a review to get a JUNGSAEMMOOL luggage tag. Your product list travels with your suitcase.",
  tag_hint:"Turn it with your hand to explore the product",
- tag_slogan:"Take MAJI with you throughout your trip.",
  k1_t:"A luggage tag for your trip",k1_d:"Follow JUNGSAEMMOOL and post a review tagging the official account, #BUSANMAJI and #JUNGSAEMMOOL to get a black leather-look tag with the JUNGSAEMMOOL logo.",
  k2_t:"Write your name and contact",k2_d:"Fill in the card inside the tag window so your bag is easy to identify.",
  k3_t:"Scan the QR on the back",k3_d:"Slide out the card and scan the sticker. Your product list opens in your language, anytime.",
@@ -966,7 +962,6 @@ ja:{
  kit_eyebrow:"ビューティータグ",kit_title:"メイクを持ち帰ろう",
  kit_sub:"ジョンセンムルをフォローし、公式アカウントをタグ付けしてレビューを投稿すると、ジョンセンムルのラゲッジタグをプレゼント。アイテムリストがスーツケースと一緒に旅をします。",
  tag_hint:"手で回して商品をチェックしてください",
- tag_slogan:"旅のあいだも、MAJIと一緒に。",
  k1_t:"旅のためのラゲッジタグ",k1_d:"ジョンセンムルをフォローし、公式アカウントと#BUSANMAJI、#JUNGSAEMMOOLをタグ付けしてレビューを投稿すると、ジョンセンムルのロゴ入りブラックタグをプレゼント。",
  k2_t:"名前と連絡先を記入",k2_d:"タグの窓に入ったカードに記入すれば、荷物の目印になります。",
  k3_t:"裏面のQRをスキャン",k3_d:"カードを取り出してステッカーをスキャン。いつでも母国語でアイテムリストを確認できます。",
@@ -1026,7 +1021,6 @@ ja:{
  kit_eyebrow:"美妝行李吊牌",kit_title:"把妝容帶回家",
  kit_sub:"追蹤鄭泉水、標記官方帳號並發布評論即送鄭泉水行李吊牌。產品清單跟著你的行李箱一起旅行。",
  tag_hint:"用手轉動，查看商品",
- tag_slogan:"旅途中，讓MAJI陪伴你。",
  k1_t:"旅行專屬行李吊牌",k1_d:"追蹤鄭泉水並標記官方帳號、#BUSANMAJI和#JUNGSAEMMOOL發布評論,即可獲得印有鄭泉水標誌的黑色吊牌。",
  k2_t:"填寫姓名與聯絡方式",k2_d:"在吊牌透明窗內的卡片上填寫資料,行李更好辨認。",
  k3_t:"掃描背面的QR碼",k3_d:"抽出卡片掃描貼紙,隨時用你的語言查看產品清單。",
@@ -1086,7 +1080,6 @@ ja:{
  kit_eyebrow:"美妆行李牌",kit_title:"把妆容带回家",
  kit_sub:"关注郑泉水、标记官方账号并发布评价即送郑泉水行李牌。产品清单跟着你的行李箱一起旅行。",
  tag_hint:"用手转动，查看商品",
- tag_slogan:"旅途中，让MAJI陪伴你。",
  k1_t:"旅行专属行李牌",k1_d:"关注郑泉水并标记官方账号、#BUSANMAJI和#JUNGSAEMMOOL发布评价,即可获得印有郑泉水标志的黑色行李牌。",
  k2_t:"填写姓名和联系方式",k2_d:"在行李牌透明窗里的卡片上填写信息,行李更好辨认。",
  k3_t:"扫描背面的二维码",k3_d:"抽出卡片扫描贴纸,随时用你的语言查看产品清单。用微信扫码也可以。",
@@ -1146,7 +1139,6 @@ ko:{
  kit_eyebrow:"뷰티 러기지택",kit_title:"메이크업을 가져가세요",
  kit_sub:"정샘물 계정을 팔로우하고 공식 계정을 태그해 리뷰를 남기면 정샘물 러기지택을 드려요. 제품 리스트가 여행 가방과 함께 다녀요.",
  tag_hint:"손으로 돌려 제품을 확인하세요",
- tag_slogan:"여행하는 동안 MAJI와 함께하세요",
  k1_t:"여행을 위한 러기지택",k1_d:"정샘물 계정을 팔로우하고 공식 계정과 #BUSANMAJI, #JUNGSAEMMOOL을 태그해 리뷰를 올리면 정샘물 로고가 새겨진 블랙 택을 드려요.",
  k2_t:"이름과 연락처 적기",k2_d:"택 창에 들어 있는 카드에 적어두면 짐을 알아보기 쉬워요.",
  k3_t:"뒷면 QR 스캔",k3_d:"카드를 꺼내 스티커를 스캔하면 언제든 내 언어로 제품 리스트를 볼 수 있어요.",
