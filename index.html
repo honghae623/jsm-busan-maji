@@ -243,8 +243,8 @@ section.block{padding-block:88px;border-bottom:1px solid var(--line)}
 .bp-head svg{width:16px;height:16px;fill:currentColor}
 .bp-s b{font-size:22px;font-weight:700;letter-spacing:.02em}
 .bp-off{margin-top:2px;position:relative}
-.bp-pop{position:absolute;left:-8px;right:-8px;top:50%;z-index:3;padding:12px 6px;border-radius:10px;background:#141312;color:#fff;text-align:center;font-size:18px;font-weight:900;line-height:1.3;word-break:keep-all;box-shadow:0 8px 24px rgba(20,19,18,.3);pointer-events:none;opacity:0;visibility:hidden;transform:translateY(-50%) scale(.7);transition:opacity .35s,transform .35s,visibility .35s}
-.bp-pop.on{opacity:1;visibility:visible;transform:translateY(-50%) scale(1)}
+.bp-pop{position:absolute;left:50%;top:50%;z-index:3;width:min(440px,90%);padding:38px 16px;border-radius:18px;background:#141312;color:#fff;text-align:center;font-size:clamp(30px,7vw,48px);font-weight:900;line-height:1.25;word-break:keep-all;box-shadow:0 16px 48px rgba(20,19,18,.4);pointer-events:none;opacity:0;visibility:hidden;transform:translate(-50%,-50%) scale(.7);transition:opacity .35s,transform .35s,visibility .35s}
+.bp-pop.on{opacity:1;visibility:visible;transform:translate(-50%,-50%) scale(1)}
 @media (prefers-reduced-motion:reduce){.bp-pop{transition:none}}
 .bp-off strong{display:block;font-size:26px;font-weight:700;color:#b98f76;letter-spacing:-.01em;line-height:1.1}
 .bp-off > span{display:block;font-size:11px;color:#6f6964;margin-top:2px}
@@ -1220,8 +1220,8 @@ document.querySelectorAll(".langs button").forEach(b=>b.addEventListener("click"
     max.hidden=pct!==null;won.hidden=pct===null;won.textContent=pct===null?"":pct;upto.style.visibility=pct===null?"":"hidden";
   }
   const pass=document.querySelector(".bp-row .bp");
-  // short pop-up over the % on the ticket, gone after a moment
-  const pop=document.createElement("div");pop.className="bp-pop";pop.setAttribute("role","status");pass.querySelector(".bp-off").append(pop);
+  // short pop-up over the ticket, gone after a moment
+  const pop=document.createElement("div");pop.className="bp-pop";pop.setAttribute("role","status");pass.append(pop);
   const WIN={en:"You got {n}%!",ja:"{n}% 当選！","zh-TW":"抽中 {n}%!","zh-CN":"抽中 {n}%!",ko:"{n}% 당첨!"};let timer;
   function popup(pct){
     clearTimeout(timer);pop.classList.toggle("on",pct!==null);
