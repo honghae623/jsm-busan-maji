@@ -81,7 +81,7 @@ figcaption{font-size:12px;color:#4a4642;letter-spacing:.06em;text-align:center}
 .way span{display:block;font-size:calc(14 * var(--u));line-height:1.45;margin-top:calc(6 * var(--u))}
 .dep .way{background:var(--ink);color:var(--paper)}
 .dep .way span{color:#d6cfc8}
-.ref{background:var(--paper)}
+.ref{background:var(--ink)}
 .ref .maji{-webkit-text-stroke-color:var(--nude-deep)}
 .ref .way{background:var(--nude);color:var(--ink)}
 .ref .way span{color:var(--ink)}
@@ -112,6 +112,18 @@ figcaption{font-size:12px;color:#4a4642;letter-spacing:.06em;text-align:center}
 .tags{margin-top:calc(16 * var(--u));display:flex;flex-wrap:wrap;gap:calc(8 * var(--u))}
 .tags span{font-size:calc(14 * var(--u));font-weight:700;padding:calc(6 * var(--u)) calc(12 * var(--u));border:calc(1.2 * var(--u)) solid currentColor}
 
+
+/* landing-hero mood: cushion photo top-right fading into ink, row lockup, no vertical 맞이 */
+.std>.bg{position:absolute;top:0;right:0;width:82%;height:calc(860 * var(--u));z-index:0;pointer-events:none}
+.std>.bg img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.std>.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--ink) 0,rgba(20,19,18,.82) 30%,rgba(20,19,18,.45) 62%,rgba(20,19,18,.62) 100%),linear-gradient(0deg,var(--ink) 0,rgba(20,19,18,0) 42%)}
+.std>*:not(.bg){position:relative;z-index:1}
+.lockup{flex-direction:row;align-items:flex-end;gap:calc(14 * var(--u))}
+.top img{height:calc(28 * var(--u))}
+.top img.lk-sub{height:calc(9.5 * var(--u))}
+.ref .way{background:var(--nude);color:var(--ink)}
+.ref .qr{box-shadow:none}
+
 /* print: one standee per page at real size (open with #arrivals or #departures) */
 @page{size:600mm 1800mm;margin:0}
 html.solo{--u:1mm}
@@ -132,18 +144,17 @@ html.solo .row{gap:0}
     <!-- ARRIVALS 1F -->
     <figure id="f-arr">
       <section class="std arr" aria-label="Arrivals standee">
+        <div class="bg" aria-hidden="true"><img src="img/hero-cushion.jpg" alt="" width="505" height="640"></div>
         <div class="pad top"><span class="lockup"><img src="img/logo_wh.png" alt="JUNGSAEMMOOL" width="516" height="72"><img class="lk-sub" src="img/busan-maji_wh.png" alt="BUSAN MAJI" width="553" height="46"></span><span>PUS</span></div>
-        <div class="maji" lang="ko" aria-hidden="true">맞이</div>
-        <p class="maji-tag"><b>Ma</b>keup <b>J</b>ust <b>I</b>n time</p>
         <div class="pad">
           <p class="eyebrow">ARRIVALS · 到着 · 抵達 · 도착</p>
           <div class="hello">
             <p class="big">Welcome<br>to Busan.</p>
             <p lang="ja">ようこそ釜山へ</p>
             <p lang="zh-TW">歡迎來到釜山</p>
-            <p lang="ko">부산에 오신 걸 환영해요</p>
+            <p lang="ko">부산에 오신 여러분을 맞이합니다</p>
           </div>
-          <h2 class="head">Your first<br><em>look</em> is on us.</h2>
+          <h2 class="head"><em>Your first<br>look</em> is on us.</h2>
           <div class="langs">
             <p lang="ja">最初のメイクは、私たちにおまかせ。</p>
             <p lang="zh-TW">抵達後的第一個妝容,交給我們。</p>
@@ -177,10 +188,9 @@ html.solo .row{gap:0}
 
     <!-- DEPARTURES 2F -->
     <figure id="f-dep">
-      <section class="std dep" aria-label="Departures standee">
-        <div class="pad top"><span class="lockup"><img src="img/logo_bk.png" alt="JUNGSAEMMOOL" width="516" height="72"><img class="lk-sub" src="img/busan-maji_bk.png" alt="BUSAN MAJI" width="553" height="46"></span><span>PUS</span></div>
-        <div class="maji" lang="ko" aria-hidden="true">맞이</div>
-        <p class="maji-tag"><b>Ma</b>keup <b>J</b>ust <b>I</b>n time</p>
+      <section class="std arr" aria-label="Departures standee">
+        <div class="bg" aria-hidden="true"><img src="img/hero-cushion.jpg" alt="" width="505" height="640"></div>
+        <div class="pad top"><span class="lockup"><img src="img/logo_wh.png" alt="JUNGSAEMMOOL" width="516" height="72"><img class="lk-sub" src="img/busan-maji_wh.png" alt="BUSAN MAJI" width="553" height="46"></span><span>PUS</span></div>
         <div class="pad">
           <p class="eyebrow">LAST STOP · DEPARTURES · 出発 · 出發 · 출발</p>
           <div class="hello">
@@ -209,7 +219,7 @@ html.solo .row{gap:0}
         </div>
         <div class="spacer"></div>
         <div class="way">
-          <svg viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="53" fill="none" stroke="#e7d6c8" stroke-width="3"/><path d="M55 30v50M36 61l19 19 19-19" fill="none" stroke="#e7d6c8" stroke-width="8" stroke-linecap="square"/></svg>
+          <svg viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="53" fill="none" stroke="#141312" stroke-width="3"/><path d="M55 30v50M36 61l19 19 19-19" fill="none" stroke="#141312" stroke-width="8" stroke-linecap="square"/></svg>
           <div><b>BOOTH · ARRIVALS 1F</b><span>For your next arrival at Gimhae Int'l Airport<br>次回の到着時に · 下次抵達時 · 다음 도착 때 만나요</span></div>
         </div>
         <div class="pad scan">
@@ -223,10 +233,9 @@ html.solo .row{gap:0}
 
     <!-- TAX REFUND KIOSK -->
     <figure id="f-ref">
-      <section class="std dep ref" aria-label="Tax refund kiosk standee">
-        <div class="pad top"><span class="lockup"><img src="img/logo_bk.png" alt="JUNGSAEMMOOL" width="516" height="72"><img class="lk-sub" src="img/busan-maji_bk.png" alt="BUSAN MAJI" width="553" height="46"></span><span>PUS</span></div>
-        <div class="maji" lang="ko" aria-hidden="true">맞이</div>
-        <p class="maji-tag"><b>Ma</b>keup <b>J</b>ust <b>I</b>n time</p>
+      <section class="std arr ref" aria-label="Tax refund kiosk standee">
+        <div class="bg" aria-hidden="true"><img src="img/hero-cushion.jpg" alt="" width="505" height="640"></div>
+        <div class="pad top"><span class="lockup"><img src="img/logo_wh.png" alt="JUNGSAEMMOOL" width="516" height="72"><img class="lk-sub" src="img/busan-maji_wh.png" alt="BUSAN MAJI" width="553" height="46"></span><span>PUS</span></div>
         <div class="pad">
           <p class="eyebrow">TAX REFUND · 税金還付 · 退稅 · 退税 · 택스리펀드</p>
           <div class="hello">
