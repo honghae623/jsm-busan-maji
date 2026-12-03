@@ -463,6 +463,11 @@ html[lang] .hero.e h1 em{display:block;font-style:normal;font-weight:500;color:v
 .art-looks figure{margin:0;min-width:0}
 .art-looks img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:4px}
 .art-looks figcaption{margin-top:6px;font-size:12.5px;font-weight:700;line-height:1.35;word-break:keep-all}
+/* four stages as headed categories, no step numbers */
+.how .steps li{grid-template-columns:minmax(0,1fr);gap:0;padding-block:44px;border-top:0;border-bottom:0}
+.how .steps li>.n{display:none}
+.how .steps h3{font-size:clamp(24px,3.2vw,34px);font-weight:700;letter-spacing:-.03em;margin-bottom:14px}
+@media (max-width:560px){.how .steps li{padding-block:32px}}
 </style>
 
 <header>
