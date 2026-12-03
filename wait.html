@@ -52,12 +52,12 @@ h1{margin:22px 0 4px;font-size:26px;font-weight:700;letter-spacing:-.02em}
   <div class="now none" id="now"><small>지금 랜딩에 보이는 상태</small><div class="v"><i></i><span id="nowTxt">불러오는 중…</span></div><div class="t" id="nowT"></div></div>
 
   <div class="grid" role="group" aria-label="대기 상태 바꾸기">
-    <button type="button" id="s-now" data-state="open" data-wait="0">바로 가능<small>대기 없음</small></button>
-    <button type="button" id="s-10" data-state="busy" data-wait="10">약 10분<small>대기 있음</small></button>
-    <button type="button" id="s-20" data-state="busy" data-wait="20">약 20분<small>대기 있음</small></button>
-    <button type="button" id="s-30" data-state="busy" data-wait="30">약 30분<small>대기 있음</small></button>
-    <button type="button" id="s-full" data-state="full" data-wait="0">오늘 마감<small>접수 종료</small></button>
-    <button type="button" id="s-closed" data-state="closed" data-wait="0">운영 종료<small>영업시간 외</small></button>
+    <button type="button" id="s-now" data-state="open" data-wait="0">수속 중<small>대기 없음</small></button>
+    <button type="button" id="s-10" data-state="busy" data-wait="10">탑승 10분 전<small>대기 약 10분</small></button>
+    <button type="button" id="s-20" data-state="busy" data-wait="20">탑승 20분 전<small>대기 약 20분</small></button>
+    <button type="button" id="s-30" data-state="busy" data-wait="30">탑승 30분 전<small>대기 약 30분</small></button>
+    <button type="button" id="s-full" data-state="full" data-wait="0">탑승 마감<small>오늘 접수 종료</small></button>
+    <button type="button" id="s-closed" data-state="closed" data-wait="0">운항 종료<small>운영시간 외</small></button>
   </div>
 
   <div class="pin"><label for="pin">직원 PIN (이 기기에 기억돼요)</label><input id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="••••"></div>
@@ -72,7 +72,7 @@ h1{margin:22px 0 4px;font-size:26px;font-weight:700;letter-spacing:-.02em}
 <script>
 {
 const API="api/status", STATIC="status.json";
-const L={open:"바로 가능",busy:"대기 약 {n}분",full:"오늘 마감",closed:"운영 종료"};
+const L={open:"수속 중 · 대기 없음",busy:"탑승까지 약 {n}분",full:"오늘 탑승 마감",closed:"운항 종료"};
 const $=id=>document.getElementById(id);
 const label=s=>!s||!s.state?"표시 안 함":(s.state==="busy"?L.busy.replace("{n}",s.wait):L[s.state]||s.state);
 const ago=t=>{const m=Math.round((Date.now()-Date.parse(t))/60000);return isNaN(m)?"":m<1?"방금 바뀜":m<60?m+"분 전에 바뀜":Math.floor(m/60)+"시간 "+(m%60)+"분 전에 바뀜"+(m>=180?" · 3시간이 지나 랜딩에서는 숨겨져 있어요":"");};
