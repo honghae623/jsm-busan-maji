@@ -180,6 +180,31 @@ section.block{padding-block:88px;border-bottom:1px solid var(--line)}
 .cpn-r .d{font-size:12px;font-weight:600}
 .cpn-r .p{font-size:11px;color:#6f6964;font-variant-numeric:tabular-nums}
 @media (max-width:520px){.cpn-l{padding:14px 12px 14px 20px}.cpn-l strong{font-size:36px}.cpn-l .upto{font-size:9px}.cpn-l b{font-size:10px}.cpn-r{padding:14px 20px 14px 12px}.cpn-r .brand{font-size:7.5px;letter-spacing:.1em}.cpn-r .t{font-size:15px;white-space:nowrap}.cpn-r .d{font-size:11px}.cpn-r .p{font-size:10px}}
+
+/* skin keyword line under the hero headline */
+.hero .kw{margin-top:14px;font-size:clamp(14px,1.2vw,16px);color:var(--nude-t);font-weight:500;letter-spacing:.01em}
+/* live wait status (staff update status.json from the desk) */
+.wait{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:8px 14px;border:1px solid #4a4643;font-size:14px;color:var(--paper-t)}
+.wait[hidden]{display:none}
+.wait i{width:9px;height:9px;border-radius:50%;background:#7fd19b;box-shadow:0 0 0 4px rgba(127,209,155,.18)}
+.wait.busy i{background:#e7c07a;box-shadow:0 0 0 4px rgba(231,192,122,.18)}
+.wait.full i,.wait.closed i{background:#9e978f;box-shadow:none}
+/* payment chips */
+.pays{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px;font-size:12px}
+.pays-t{color:var(--muted);margin-right:4px}
+.pays span.pc{border:1px solid #d9d0c7;padding:3px 9px;white-space:nowrap}
+/* posting guide */
+.post-guide{margin-top:16px;background:var(--mist);padding:16px 18px;max-width:560px}
+.pg-t{font-size:13px;font-weight:700}
+.pg-cap{margin-top:6px;font-size:14px;line-height:1.6;color:#4a4642}
+.pg-btns{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+.copy-btn{font:inherit;font-size:13px;font-weight:700;padding:9px 14px;min-height:40px;border:1px solid var(--ink);background:var(--ink);color:var(--paper-t);cursor:pointer}
+.copy-btn.ghost{background:transparent;color:var(--ink-t)}
+.copy-btn:focus-visible{outline:2px solid var(--nude-deep);outline-offset:2px}
+.pg-msg{font-size:12px;color:var(--muted)}
+.posts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:12px}
+.posts a{display:block;font-size:12px;color:var(--ink-t)}
+.posts img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
 .pass-note{margin-top:10px;font-size:12px;color:var(--muted)}
 /* compact coupon inside step 3 */
 .coupon-slot{margin-top:16px;max-width:440px}
@@ -368,6 +393,7 @@ html[lang="ja"] .final h2,html[lang^="zh"] .final h2,html[lang="ko"] .final h2{l
         <div>
           <p class="hero-logo"><img src="img/logo_wh.png" alt="JUNGSAEMMOOL" width="516" height="72"><img class="sub" src="img/busan-maji_wh.png" alt="BUSAN MAJI" width="553" height="46"></p>
           <h1 data-i18n-html="hero_title"></h1>
+          <p class="kw" data-i18n="hero_kw"></p>
           <p class="maji-def"><b lang="ko">맞이 [ma-ji]</b><span data-i18n="maji_def"></span></p>
         </div>
       </div>
@@ -377,6 +403,7 @@ html[lang="ja"] .final h2,html[lang^="zh"] .final h2,html[lang="ko"] .final h2{l
         <div class="stat"><strong><span class="count">20</span>′</strong><span data-i18n="chip_time"></span></div>
         <div class="stat"><strong><small class="upto" data-i18n="st_upto"></small><span data-cfg="discount"></span>%</strong><span data-i18n="st_cpn"></span></div>
       </div>
+      <p class="wait" id="wait" hidden><i aria-hidden="true"></i><span id="waitTxt"></span></p>
       <div class="ctas">
         <a class="btn solid" href="#how" data-i18n="cta_how"></a>
         <a class="btn ghost" href="#visit" data-i18n="cta_find"></a>
@@ -407,9 +434,11 @@ html[lang="ja"] .final h2,html[lang^="zh"] .final h2,html[lang="ko"] .final h2{l
             <div class="cpn-r"><span class="brand">JUNGSAEMMOOL · BUSAN MAJI</span><span class="t">BEAUTY COUPON</span><span class="d" data-i18n="st_cpn"></span><span class="p" data-cfg="period"></span></div>
           </div>
           <p class="pass-note" data-i18n="pass_note"></p>
+          <div class="pays"><span class="pays-t" data-i18n="pay_t"></span><span id="pays"></span></div>
             </div></div></li>
           <li><span class="n">4</span><div><h3><span data-i18n="s4_t"></span><span class="tag fill">GIFT</span></h3><p data-i18n-html="s4_d"></p>
             <div class="sns"><a class="fw" href="https://www.instagram.com/jsmbeauty_" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 4.6a5.2 5.2 0 1 0 0 10.4 5.2 5.2 0 0 0 0-10.4zm0 8.6a3.4 3.4 0 1 1 0-6.8 3.4 3.4 0 0 1 0 6.8zm5.4-9.9a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/></svg>Instagram @jsmbeauty_</a><a class="fw" href="https://x.com/jsmbeauty_jp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>X @jsmbeauty_jp</a><a class="fw" href="https://s.weibo.com/weibo?q=JUNGSAEMMOOL" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.098 20.323c-3.977.391-7.414-1.406-7.672-4.02-.259-2.609 2.759-5.047 6.74-5.441 3.979-.394 7.413 1.404 7.671 4.018.259 2.6-2.759 5.049-6.737 5.439l-.002.004zM9.05 17.219c-.384.616-1.208.884-1.829.602-.612-.279-.793-.991-.406-1.593.379-.595 1.176-.861 1.793-.601.622.263.82.972.442 1.592zm1.27-1.627c-.141.237-.449.353-.689.253-.236-.09-.313-.361-.177-.586.138-.227.436-.346.672-.24.239.09.315.36.18.601l.014-.028zm.176-2.719c-1.893-.493-4.033.45-4.857 2.118-.836 1.704-.026 3.591 1.886 4.21 1.983.64 4.318-.341 5.132-2.179.8-1.793-.201-3.642-2.161-4.149zm7.563-1.224c-.346-.105-.57-.18-.405-.615.375-.977.42-1.804 0-2.404-.781-1.112-2.915-1.053-5.364-.03 0 0-.766.331-.571-.271.376-1.217.315-2.224-.27-2.809-1.338-1.337-4.869.045-7.888 3.08C1.309 10.87 0 13.273 0 15.348c0 3.981 5.099 6.395 10.086 6.395 6.536 0 10.888-3.801 10.888-6.82 0-1.822-1.547-2.854-2.915-3.284v.01zm1.908-5.092c-.766-.856-1.908-1.187-2.96-.962-.436.09-.706.511-.616.932.09.42.511.691.932.602.511-.105 1.067.044 1.442.465.376.421.466.977.316 1.473-.136.406.089.856.51.992.405.119.857-.105.992-.512.33-1.021.12-2.178-.646-3.035l.03.045zm2.418-2.195c-1.576-1.757-3.905-2.419-6.054-1.968-.496.104-.812.587-.706 1.081.104.496.586.813 1.082.707 1.532-.331 3.185.15 4.296 1.383 1.112 1.246 1.429 2.943.947 4.416-.165.48.106 1.007.586 1.157.479.165.991-.104 1.157-.586.675-2.088.241-4.478-1.338-6.235l.03.045z"/></svg>Weibo 微博</a><a class="fw" href="https://www.xiaohongshu.com/user/profile/56f1fa66aed7585a9c2b7e18" target="_blank" rel="noopener"><b class="xhs" aria-hidden="true">小红书</b></a><span class="ht">#BUSANMAJI</span><span class="ht">#JUNGSAEMMOOL</span></div>
+            <div class="post-guide"><p class="pg-t" data-i18n="cap_t"></p><p class="pg-cap" id="capTxt" data-i18n="cap_txt"></p><div class="pg-btns"><button type="button" class="copy-btn" data-copy="caption" data-i18n="copy_cap"></button><button type="button" class="copy-btn ghost" data-copy="tags" data-i18n="copy_tags"></button><span class="pg-msg" id="pgMsg" role="status"></span></div><div class="posts" id="posts" hidden></div></div>
             <div class="kit mini">
               <figure><div class="ph"><img src="img/kit-tag-front.jpg" alt="JUNGSAEMMOOL BUSAN MAJI luggage tag" width="1000" height="494" loading="lazy"></div><figcaption><span class="n">1</span><h3 data-i18n="k1_t"></h3></figcaption></figure>
               <figure><div class="ph"><img src="img/kit-tag-back.jpg" alt="Name and contact card in the tag window" width="1000" height="602" loading="lazy"></div><figcaption><span class="n">2</span><h3 data-i18n="k2_t"></h3></figcaption></figure>
@@ -471,6 +500,7 @@ html[lang="ja"] .final h2,html[lang^="zh"] .final h2,html[lang="ko"] .final h2{l
           <div><dt data-i18n="f_where"></dt><dd data-i18n="f_where_v"></dd></div>
           <div><dt data-i18n="f_period"></dt><dd data-cfg="period"></dd></div>
           <div><dt data-i18n="f_hours"></dt><dd data-cfg="hours"></dd></div>
+          <div><dt data-i18n="pay_t"></dt><dd data-cfg="payText"></dd></div>
           <div><dt data-i18n="f_bring"></dt><dd data-i18n="f_bring_v"></dd></div>
           <div><dt data-i18n="f_who"></dt><dd data-i18n-html="f_who_v"></dd></div>
           <div><dt data-i18n="f_lang"></dt><dd>English · 日本語 · 中文</dd></div>
@@ -564,11 +594,17 @@ const CONFIG = {
   discount: "20",                          // roulette coupon: highest %
   discountMin: "5",                        // roulette coupon: lowest % (prizes 5 / 10 / 15 / 20)
   period:   "2026.11.20 – 2027.01.10",     // event dates (placeholder)
-  hours:    "09:00 – 21:00"                // booth hours (placeholder)
+  hours:    "09:00 – 21:00",               // booth hours (placeholder)
+  // payment methods shown to guests. PLACEHOLDER: confirm with the counter POS before launch
+  payments: ["Visa", "Mastercard", "JCB", "UnionPay", "Alipay", "WeChat Pay", "LINE Pay"],
+  // real guest posts only (never sample or invented ones): {img:"img/post-1.jpg", url:"https://...", by:"@handle"}
+  posts: [],
+  statusUrl: "status.json"                // live wait status, updated from the staff desk
 };
 
 const T = {
 en:{
+ hero_kw:"Korean glass skin · the dewy, see-through finish",pay_t:"Payment",wait_now:"Open now · no wait",wait_min:"Wait now: about {n} min",wait_full:"Today's sign-ups are full",wait_closed:"Closed now · open {h}",cap_t:"Not sure what to write? Copy this",copy_cap:"Copy caption",copy_tags:"Copy hashtags",copied:"Copied",copy_fail:"Copy failed. Long-press the text to copy.",cap_txt:"Landed in Busan and got JUNGSAEMMOOL artist makeup right at arrivals ✨ Found my cushion shade too 📍BUSAN MAJI, Gimhae Airport Arrivals 1F #BUSANMAJI #JUNGSAEMMOOL #kbeauty #busan",
  nav_how:"How it works",nav_looks:"Looks",nav_products:"Products",nav_visit:"Visit",
  hero_eyebrow:"Arrivals · Gimhae International Airport · PUS",
  hero_title:"Right at arrivals<br><em>Free JUNGSAEMMOOL makeup</em>",
@@ -624,6 +660,7 @@ en:{
  foot_note:"Coupon terms may change. See the booth for details."
 },
 ja:{
+ hero_kw:"韓国のすっぴん風ツヤ肌・透明感ベース",pay_t:"お支払い",wait_now:"今すぐご案内できます",wait_min:"ただいま待ち時間 約{n}分",wait_full:"本日の受付は終了しました",wait_closed:"営業時間外です · {h}",cap_t:"投稿の文章に迷ったら、これをコピー",copy_cap:"文章をコピー",copy_tags:"ハッシュタグをコピー",copied:"コピーしました",copy_fail:"コピーできませんでした。文章を長押ししてコピーしてください。",cap_txt:"金海空港に着いてすぐ、ジョンセンムルのアーティストメイク✨ 自分に合うクッションの色番号も見つかった📍BUSAN MAJI 金海国際空港 到着ロビー1F #BUSANMAJI #JUNGSAEMMOOL #韓国コスメ #釜山旅行",
  nav_how:"参加方法",nav_looks:"メイク",nav_products:"使用アイテム",nav_visit:"アクセス",
  hero_eyebrow:"到着ロビー · 金海国際空港 · PUS",
  hero_title:"到着ロビーですぐ<br><em>ジョンセンムルの無料メイク</em>",
@@ -679,6 +716,7 @@ ja:{
  foot_note:"クーポン条件は変更される場合があります。詳細はブースにて。"
 },
 "zh-TW":{
+ hero_kw:"韓系清透妝・水光肌",pay_t:"付款方式",wait_now:"現在可直接體驗",wait_min:"目前等候 約{n}分鐘",wait_full:"今日名額已滿",wait_closed:"目前非營業時間 · {h}",cap_t:"不知道怎麼寫?直接複製這段",copy_cap:"複製文案",copy_tags:"複製標籤",copied:"已複製",copy_fail:"無法複製,請長按文字複製。",cap_txt:"一到金海機場就體驗鄭泉水彩妝師的妝容✨ 還找到適合我的氣墊色號📍BUSAN MAJI 金海國際機場 入境大廳1F #BUSANMAJI #JUNGSAEMMOOL #韓系清透妝 #釜山旅行",
  nav_how:"參加方式",nav_looks:"妝容",nav_products:"使用產品",nav_visit:"位置",
  hero_eyebrow:"入境大廳 · 金海國際機場 · PUS",
  hero_title:"一出入境大廳<br><em>鄭泉水免費彩妝</em>",
@@ -734,6 +772,7 @@ ja:{
  foot_note:"優惠條件可能變更,詳情請洽攤位。"
 },
 "zh-CN":{
+ hero_kw:"韩系素颜感・水光肌",pay_t:"付款方式",wait_now:"现在可直接体验",wait_min:"目前排队 约{n}分钟",wait_full:"今日名额已满",wait_closed:"目前非营业时间 · {h}",cap_t:"不知道怎么写?直接复制这段",copy_cap:"复制文案",copy_tags:"复制标签",copied:"已复制",copy_fail:"无法复制,请长按文字复制。",cap_txt:"刚到金海机场就体验了郑泉水化妆师的妆容✨ 还找到了适合我的气垫色号📍BUSAN MAJI 金海国际机场 到达大厅1F #BUSANMAJI #JUNGSAEMMOOL #韩系素颜感 #釜山旅行",
  nav_how:"参与方式",nav_looks:"妆容",nav_products:"使用产品",nav_visit:"位置",
  hero_eyebrow:"到达大厅 · 金海国际机场 · PUS",
  hero_title:"一出到达大厅<br><em>郑泉水免费化妆</em>",
@@ -789,6 +828,7 @@ ja:{
  foot_note:"优惠条件可能变更,详情请咨询展位。"
 },
 ko:{
+ hero_kw:"한국식 물광·속광 피부 표현",pay_t:"결제",wait_now:"지금 바로 가능해요",wait_min:"지금 대기 약 {n}분",wait_full:"오늘 접수가 마감됐어요",wait_closed:"지금은 운영 시간이 아니에요 · {h}",cap_t:"뭐라고 쓸지 모르겠다면, 이 문구를 복사하세요",copy_cap:"문구 복사",copy_tags:"해시태그 복사",copied:"복사했어요",copy_fail:"복사하지 못했어요. 문구를 길게 눌러 복사해 주세요.",cap_txt:"김해공항 도착하자마자 정샘물 아티스트 메이크업 받았어요✨ 내 쿠션 호수도 찾았어요📍BUSAN MAJI 김해국제공항 국제선 도착층 1F #BUSANMAJI #JUNGSAEMMOOL #정샘물 #부산여행",
  nav_how:"참여 방법",nav_looks:"메이크업",nav_products:"사용 제품",nav_visit:"위치",
  hero_eyebrow:"도착 · 김해국제공항 · PUS",
  hero_title:"입국장에서 바로<br><em>정샘물 무료 메이크업</em>",
@@ -867,6 +907,46 @@ document.querySelectorAll(".langs button").forEach(b=>b.addEventListener("click"
     : nav.startsWith("zh")?"zh-CN"
     : nav.startsWith("ko")?"ko":"en";
   setLang(T[saved]?saved:guess);
+})();
+
+
+/* ===== Journey elements: payment chips, posting guide copy, real posts, live wait status ===== */
+(function journey(){
+  const pays=document.getElementById("pays");
+  if(pays) pays.innerHTML=CONFIG.payments.map(x=>'<span class="pc">'+x.replace(/[&<>"']/g,"")+'</span>').join("");
+  document.querySelectorAll('[data-cfg="payText"]').forEach(el=>el.textContent=CONFIG.payments.join(" · "));
+  const dict=()=>T[document.documentElement.lang]||T.en;
+  const msg=document.getElementById("pgMsg");
+  document.querySelectorAll(".copy-btn").forEach(b=>b.addEventListener("click",()=>{
+    const txt=b.dataset.copy==="tags"?"#BUSANMAJI #JUNGSAEMMOOL":(document.getElementById("capTxt")||{}).textContent||"";
+    const ok=()=>{if(msg){msg.textContent=dict().copied;setTimeout(()=>{msg.textContent=""},2200);}};
+    const fail=()=>{if(msg) msg.textContent=dict().copy_fail;};
+    try{navigator.clipboard.writeText(txt).then(ok,fail);}catch(e){fail();}
+    try{window.majiTrack&&window.majiTrack("copy_hashtag",{tag:b.dataset.copy==="tags"?"both":"caption",location:"landing_step4"});}catch(e){}
+  }));
+  const posts=document.getElementById("posts");
+  if(posts&&CONFIG.posts.length){
+    const e=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    posts.innerHTML=CONFIG.posts.map(p=>'<a href="'+e(p.url)+'" target="_blank" rel="noopener"><img src="'+e(p.img)+'" alt="" loading="lazy">'+e(p.by||"")+'</a>').join("");
+    posts.hidden=false;
+  }
+  const box=document.getElementById("wait"),txt=document.getElementById("waitTxt");
+  if(!box||!window.fetch) return;
+  let last=null;
+  const render=()=>{
+    if(!last){box.hidden=true;return;}
+    const d=dict(),age=Date.now()-Date.parse(last.updated||0);
+    if(!(age<3*3600e3)){box.hidden=true;return;}          /* stale or missing time: hide rather than mislead */
+    const st=last.state||"open",n=Math.max(0,parseInt(last.wait,10)||0);
+    box.className="wait "+st;
+    txt.textContent= st==="closed"?d.wait_closed.replace("{h}",CONFIG.hours)
+      : st==="full"?d.wait_full
+      : n>0?d.wait_min.replace("{n}",n):d.wait_now;
+    box.hidden=false;
+  };
+  const load=()=>fetch(CONFIG.statusUrl+"?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{last=j;render();}).catch(()=>{last=null;render();});
+  load(); setInterval(load,60000);
+  document.querySelectorAll(".langs button").forEach(b=>b.addEventListener("click",render));
 })();
 
 /* ===== Scroll animations (PowerPoint-style builds) ===== */
