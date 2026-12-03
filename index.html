@@ -599,7 +599,7 @@ const CONFIG = {
   payments: ["Visa", "Mastercard", "JCB", "UnionPay", "Alipay", "WeChat Pay", "LINE Pay"],
   // real guest posts only (never sample or invented ones): {img:"img/post-1.jpg", url:"https://...", by:"@handle"}
   posts: [],
-  statusUrl: "status.json"                // live wait status, updated from the staff desk
+  statusUrl: ["api/status", "status.json"] // live wait status: staff page (wait.html) API first, static file as fallback
 };
 
 const T = {
@@ -944,7 +944,8 @@ document.querySelectorAll(".langs button").forEach(b=>b.addEventListener("click"
       : n>0?d.wait_min.replace("{n}",n):d.wait_now;
     box.hidden=false;
   };
-  const load=()=>fetch(CONFIG.statusUrl+"?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{last=j;render();}).catch(()=>{last=null;render();});
+  const get=u=>fetch(u+"?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null);
+  const load=async()=>{let j=null;for(const u of CONFIG.statusUrl){j=await get(u);if(j&&j.state)break;}last=j&&j.state?j:null;render();};
   load(); setInterval(load,60000);
   document.querySelectorAll(".langs button").forEach(b=>b.addEventListener("click",render));
 })();

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ko" data-page="wait">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="BUSAN MAJI staff wait status.">
+<meta name="robots" content="noindex">
+<title>MAJI Wait Status</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* Staff-only page for the booth phone/tablet: one tap sets the wait status the landing page shows. Fixed brand look. */
+:root{--ink:#141312;--paper:#fff;--nude:#e7d6c8;--deep:#b98f76;--mute:#a9a29b;--line:#3a3734;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--ink);color:var(--paper);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif}
+.wrap{max-width:560px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-left,0px)) 40px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header img{height:18px;display:block}
+header a{color:var(--mute);font-size:13px}
+h1{margin:22px 0 4px;font-size:26px;font-weight:700;letter-spacing:-.02em}
+.sub{margin:0;color:var(--mute);font-size:14px}
+.now{margin-top:22px;border:1px solid var(--line);padding:18px 18px 16px}
+.now small{color:var(--mute);font-size:13px}
+.now .v{display:flex;align-items:center;gap:12px;margin-top:6px;font-size:24px;font-weight:700}
+.now .v i{width:12px;height:12px;border-radius:50%;background:#7fd19b;flex:none}
+.now.busy .v i{background:#e7c07a}.now.full .v i,.now.closed .v i,.now.none .v i{background:#6f6964}
+.now .t{margin-top:6px;font-size:13px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:22px}
+.grid button{font:inherit;font-size:18px;font-weight:700;min-height:68px;border:1px solid var(--line);background:#1d1b19;color:var(--paper);cursor:pointer}
+.grid button small{display:block;font-size:12px;font-weight:400;color:var(--mute)}
+.grid button:hover{border-color:var(--nude)}
+.grid button[aria-pressed="true"]{background:var(--nude);color:var(--ink);border-color:var(--nude)}
+.grid button[aria-pressed="true"] small{color:#4a4642}
+.grid button:focus-visible,.pin input:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+.pin{margin-top:22px;display:grid;gap:6px}
+.pin label{font-size:13px;color:var(--mute)}
+.pin input{font:inherit;font-size:18px;padding:12px 14px;background:#1d1b19;color:var(--paper);border:1px solid var(--line);letter-spacing:.2em;width:100%}
+.msg{margin-top:14px;min-height:24px;font-size:14px}
+.msg.ok{color:#9fd9a9}.msg.err{color:#f0a39a}
+.fallback{margin-top:22px;border-top:1px solid var(--line);padding-top:16px;font-size:13px;color:var(--mute)}
+.fallback[hidden]{display:none}
+.fallback a{color:var(--nude)}
+.fallback pre{background:#1d1b19;padding:10px 12px;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--paper)}
+</style>
+
+<div class="wrap">
+  <header><img src="img/logo_wh.png" alt="JUNGSAEMMOOL" width="516" height="72"><a href="desk.html">QR 데스크로</a></header>
+  <h1>대기 상태</h1>
+  <p class="sub">누르는 즉시 랜딩페이지에 표시돼요. 상태가 바뀔 때마다 눌러 주세요.</p>
+
+  <div class="now none" id="now"><small>지금 랜딩에 보이는 상태</small><div class="v"><i></i><span id="nowTxt">불러오는 중…</span></div><div class="t" id="nowT"></div></div>
+
+  <div class="grid" role="group" aria-label="대기 상태 바꾸기">
+    <button type="button" id="s-now" data-state="open" data-wait="0">바로 가능<small>대기 없음</small></button>
+    <button type="button" id="s-10" data-state="busy" data-wait="10">약 10분<small>대기 있음</small></button>
+    <button type="button" id="s-20" data-state="busy" data-wait="20">약 20분<small>대기 있음</small></button>
+    <button type="button" id="s-30" data-state="busy" data-wait="30">약 30분<small>대기 있음</small></button>
+    <button type="button" id="s-full" data-state="full" data-wait="0">오늘 마감<small>접수 종료</small></button>
+    <button type="button" id="s-closed" data-state="closed" data-wait="0">운영 종료<small>영업시간 외</small></button>
+  </div>
+
+  <div class="pin"><label for="pin">직원 PIN (이 기기에 기억돼요)</label><input id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="••••"></div>
+  <p class="msg" id="msg" role="status"></p>
+
+  <div class="fallback" id="fallback" hidden>
+    <p><b>자동 반영이 아직 설정되지 않았어요.</b> 그동안은 아래 내용을 복사해 <a href="https://github.com/honghae623/jsm-busan-maji/edit/main/status.json" target="_blank" rel="noopener">GitHub의 status.json</a>에 붙여넣고 저장하면 약 1분 뒤 반영돼요.</p>
+    <pre id="json"></pre>
+  </div>
+</div>
+
+<script>
+{
+const API="api/status", STATIC="status.json";
+const L={open:"바로 가능",busy:"대기 약 {n}분",full:"오늘 마감",closed:"운영 종료"};
+const $=id=>document.getElementById(id);
+const label=s=>!s||!s.state?"표시 안 함":(s.state==="busy"?L.busy.replace("{n}",s.wait):L[s.state]||s.state);
+const ago=t=>{const m=Math.round((Date.now()-Date.parse(t))/60000);return isNaN(m)?"":m<1?"방금 바뀜":m<60?m+"분 전에 바뀜":Math.floor(m/60)+"시간 "+(m%60)+"분 전에 바뀜"+(m>=180?" · 3시간이 지나 랜딩에서는 숨겨져 있어요":"");};
+let apiReady=null;
+try{$("pin").value=localStorage.getItem("maji-pin")||"";}catch(e){}
+$("pin").addEventListener("change",()=>{try{localStorage.setItem("maji-pin",$("pin").value);}catch(e){}});
+
+function show(s){
+  const box=$("now");box.className="now "+(s&&s.state?s.state:"none");
+  $("nowTxt").textContent=label(s);
+  $("nowT").textContent=s&&s.updated?ago(s.updated):"";
+  document.querySelectorAll(".grid button").forEach(b=>b.setAttribute("aria-pressed",String(!!s&&b.dataset.state===s.state&&+b.dataset.wait===+(s.wait||0))));
+}
+async function load(){
+  try{
+    const r=await fetch(API+"?t="+Date.now(),{cache:"no-store"});
+    if(r.status===503){apiReady=false;}
+    else if(r.ok){apiReady=true;$("fallback").hidden=true;return show(await r.json());}
+  }catch(e){apiReady=false;}
+  $("fallback").hidden=false;
+  try{const r=await fetch(STATIC+"?t="+Date.now(),{cache:"no-store"});show(r.ok?await r.json():null);}catch(e){show(null);}
+}
+const kst=()=>new Date(Date.now()+9*3600e3).toISOString().slice(0,19)+"+09:00";
+document.querySelectorAll(".grid button").forEach(b=>b.addEventListener("click",async()=>{
+  const state=b.dataset.state,wait=+b.dataset.wait,msg=$("msg");
+  msg.className="msg";
+  if(apiReady){
+    const pin=$("pin").value.trim();
+    if(!pin){msg.className="msg err";msg.textContent="직원 PIN을 먼저 입력해 주세요.";$("pin").focus();return;}
+    msg.textContent="저장 중…";
+    try{
+      const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({state,wait,pin})});
+      const j=await r.json().catch(()=>({}));
+      if(r.ok){try{localStorage.setItem("maji-pin",pin);}catch(e){}msg.className="msg ok";msg.textContent="저장했어요. 랜딩페이지에 바로 보여요.";show(j);}
+      else{msg.className="msg err";msg.textContent=j.error==="bad_pin"?"PIN이 맞지 않아요.":j.error==="pin_not_set"?"Vercel에 STATUS_PIN이 아직 설정되지 않았어요.":"저장하지 못했어요. 잠시 후 다시 눌러 주세요.";}
+    }catch(e){msg.className="msg err";msg.textContent="인터넷 연결을 확인해 주세요.";}
+  }else{
+    const j=JSON.stringify({state,wait,updated:kst()},null,2);
+    $("json").textContent=j;$("fallback").hidden=false;
+    try{await navigator.clipboard.writeText(j);msg.className="msg ok";msg.textContent="복사했어요. GitHub의 status.json에 붙여넣어 주세요.";}
+    catch(e){msg.className="msg err";msg.textContent="자동 복사가 안 됐어요. 아래 내용을 직접 복사해 주세요.";}
+  }
+}));
+load();setInterval(load,30000);
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@amplitude/analytics-browser@2.11.1/lib/scripts/amplitude-min.js"></script>
+<script src="analytics.js"></script>
+</html>
