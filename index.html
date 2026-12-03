@@ -7,7 +7,7 @@
 <title>BUSAN MAJI | JUNGSAEMMOOL Gimhae Airport Free Makeup Pop-up</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;900&family=Noto+Sans+KR:wght@400;500;600;700;900&family=Noto+Sans+JP:wght@400;500;600;700;900&family=Noto+Sans+TC:wght@400;500;600;700;900&family=Noto+Sans+SC:wght@400;500;600;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500;600;700;900&family=Noto+Sans+KR:wght@300;400;500;600;700;900&family=Noto+Sans+JP:wght@300;400;500;600;700;900&family=Noto+Sans+TC:wght@300;400;500;600;700;900&family=Noto+Sans+SC:wght@300;400;500;600;700;900&display=swap">
 <style>
 /* Layout: monochrome editorial page (brand black/white) with one warm "skin" tone;
    airport vernacular (PUS arrivals board, boarding-pass coupon) carries the welcome idea. */
@@ -362,6 +362,43 @@ html[lang="ko"] .hero h1{word-break:keep-all}
 @media (min-width:761px){html[lang="ja"] .hero h1,html[lang^="zh"] .hero h1,html[lang="ko"] .hero h1{font-size:clamp(32px,3.9vw,54px);white-space:nowrap}}
 html[lang="ja"] .head h2,html[lang^="zh"] .head h2,html[lang="ko"] .head h2,
 html[lang="ja"] .final h2,html[lang^="zh"] .final h2,html[lang="ko"] .final h2{letter-spacing:-.03em;line-height:1.15}
+
+/* ===== Hero E: minimal ivory, light sans, cut-out cushion bleeding off the right edge (overrides the older dark hero rules) ===== */
+.hero.e{background:#f5f0ea;color:var(--ink-t);overflow:hidden;position:relative}
+.hero.e .e-grid{position:relative;padding-block:clamp(48px,7vw,104px) clamp(36px,4vw,56px)}
+.hero.e .e-copy{position:relative;z-index:1;max-width:min(640px,54vw)}
+.hero.e .e-k{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--nude-deep);font-weight:500}
+html[lang] .hero.e h1{margin-top:26px;font-size:clamp(34px,4.3vw,60px);line-height:1.3;font-weight:300;letter-spacing:-.035em;white-space:normal;word-break:keep-all;color:var(--ink-t);animation:rise .9s .1s cubic-bezier(.2,.8,.2,1) both}
+html[lang] .hero.e h1 em{display:block;font-style:normal;font-weight:500;color:var(--ink-t);animation:none}
+.hero.e .e-sub{margin-top:24px;font-size:15px;line-height:1.8;color:#6f6964;max-width:34em;font-weight:300}
+.hero.e .kw{margin-top:6px;font-size:13px;color:var(--nude-deep);font-weight:500}
+.hero.e .ctas{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-top:34px}
+.hero.e .btn.solid{background:#141312;color:#f5f0ea;border-color:#141312;letter-spacing:.2em;font-size:12px;padding:16px 28px}
+.hero.e .btn.solid:hover{background:#3a3734;border-color:#3a3734}
+.hero.e .wait{margin-top:0;border-color:#d9d0c7;color:var(--ink-t);font-size:13px}
+.hero.e .e-stats{grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #d9d0c7;border-bottom:0;margin-top:clamp(40px,6vw,72px)}
+.hero.e .e-stats .stat{padding:18px 12px 0 0;border:0}
+.hero.e .e-stats .stat strong{font-weight:300;font-size:clamp(22px,2.2vw,30px);letter-spacing:-.02em;color:var(--ink-t)}
+.hero.e .e-stats .stat>span{margin-top:6px;font-size:12px;color:#8f8882}
+.hero.e .e-when{margin-top:26px;font-size:11px;letter-spacing:.22em;color:#8f8882}
+.hero.e .e-pic{position:absolute;right:calc(-1 * max(5vw,16px) - 40px);top:-30px;width:min(44vw,620px);z-index:0;pointer-events:none;animation:bgIn 1.4s .1s ease both}
+.hero.e .e-art{position:relative;filter:drop-shadow(0 34px 50px rgba(120,95,70,.22))}
+.hero.e .e-pic img{display:block;width:100%;height:auto;animation:pourIn 2.4s .2s cubic-bezier(.3,.7,.2,1) both}
+/* liquid motion: a glossy pulse running down the stream, and a slow sheen sliding over the drip (masked to the product shape) */
+.hero.e .flow{position:absolute;left:32.6%;width:2.1%;top:0;height:27%;border-radius:0 0 6px 6px;background:linear-gradient(180deg,rgba(255,255,255,0) 0,rgba(255,255,255,.38) 35%,rgba(255,255,255,0) 70%) 0 0/100% 140px repeat-y;mix-blend-mode:screen;opacity:.8;animation:flowDown 1.1s linear infinite,fadeIn 1s 2.2s both}
+.hero.e .sheen{position:absolute;inset:0;-webkit-mask:url(img/cushion-cutout.webp) 0 0/100% 100% no-repeat;mask:url(img/cushion-cutout.webp) 0 0/100% 100% no-repeat;background:linear-gradient(172deg,rgba(255,255,255,0) 42%,rgba(255,255,255,.42) 50%,rgba(255,255,255,0) 58%) 0 0/100% 300% no-repeat;mix-blend-mode:soft-light;animation:sheen 6s 2.4s ease-in-out infinite}
+@keyframes pourIn{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes flowDown{from{background-position:0 0}to{background-position:0 140px}}
+@keyframes sheen{0%{background-position:0 -100%}60%,100%{background-position:0 160%}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.hero.e .e-pic img,.hero.e .flow,.hero.e .sheen{animation:none}}
+@media (max-width:760px){
+  .hero.e .e-grid{display:flex;flex-direction:column;padding-top:0}
+  .hero.e .e-copy{max-width:none}
+  .hero.e .e-pic{position:relative;order:-1;right:auto;top:auto;width:auto;height:240px;margin:0 calc(-1 * max(5vw,16px)) 8px;overflow:hidden}
+  .hero.e .e-art{position:absolute;right:-50px;top:-150px;width:300px}
+  .hero.e .e-stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:14px}
+}
 </style>
 
 <header>
@@ -385,29 +422,26 @@ html[lang="ja"] .final h2,html[lang^="zh"] .final h2,html[lang="ko"] .final h2{l
 </header>
 
 <main id="top">
-  <section class="hero">
-    <div class="hero-bg" aria-hidden="true"><img src="img/hero-cushion.jpg" alt="" width="505" height="640"></div>
-    <div class="wrap">
-      <div class="hero-meta"><span data-i18n="chip_where"></span><span data-cfg="period"></span></div>
-      <div class="hero-grid">
-        <div>
-          <p class="hero-logo"><img src="img/logo_wh.png" alt="JUNGSAEMMOOL" width="516" height="72"><img class="sub" src="img/busan-maji_wh.png" alt="BUSAN MAJI" width="553" height="46"></p>
-          <h1 data-i18n-html="hero_title"></h1>
-          <p class="kw" data-i18n="hero_kw"></p>
-          <p class="maji-def"><b lang="ko">맞이 [ma-ji]</b><span data-i18n="maji_def"></span></p>
+  <section class="hero e">
+    <div class="wrap e-grid">
+      <div class="e-copy">
+        <p class="e-k" data-i18n="chip_where"></p>
+        <h1 data-i18n-html="hero_title"></h1>
+        <p class="e-sub" data-i18n="hero_sub2"></p>
+        <p class="kw" data-i18n="hero_kw"></p>
+        <div class="ctas">
+          <a class="btn solid" href="#visit" data-i18n="cta_find2"></a>
+          <p class="wait" id="wait" hidden><i aria-hidden="true"></i><span id="waitTxt"></span></p>
         </div>
+        <div class="stats e-stats">
+          <div class="stat"><strong>Free</strong><span data-i18n="s1_t"></span></div>
+          <div class="stat"><strong>20 min</strong><span data-i18n="st_nobook"></span></div>
+          <div class="stat"><strong>Shade</strong><span data-i18n="st_shade"></span></div>
+          <div class="stat"><strong>~<span data-cfg="discount"></span>%</strong><span data-i18n="st_cpn"></span></div>
+        </div>
+        <p class="e-when"><span data-cfg="period"></span> · <span data-cfg="hours"></span></p>
       </div>
-      <div class="stats">
-        <div class="stat hot"><strong>FREE</strong><span data-i18n="s1_t"></span></div>
-        <div class="stat hot"><strong>FREE</strong><span data-i18n="s2_t"></span></div>
-        <div class="stat"><strong><span class="count">20</span>′</strong><span data-i18n="chip_time"></span></div>
-        <div class="stat"><strong><small class="upto" data-i18n="st_upto"></small><span data-cfg="discount"></span>%</strong><span data-i18n="st_cpn"></span></div>
-      </div>
-      <p class="wait" id="wait" hidden><i aria-hidden="true"></i><span id="waitTxt"></span></p>
-      <div class="ctas">
-        <a class="btn solid" href="#how" data-i18n="cta_how"></a>
-        <a class="btn ghost" href="#visit" data-i18n="cta_find"></a>
-      </div>
+      <div class="e-pic" aria-hidden="true"><div class="e-art"><img src="img/cushion-cutout.webp" alt="" width="600" height="1180"><i class="flow"></i><i class="sheen"></i></div></div>
     </div>
   </section>
   <div class="ticker" aria-hidden="true">
@@ -604,6 +638,7 @@ const CONFIG = {
 
 const T = {
 en:{
+ hero_sub2:"No booking, about 20 minutes. Your first look and your cushion shade, matched to your skin tone.",st_nobook:"No booking",st_shade:"Cushion shade match",cta_find2:"Find the booth",
  hero_kw:"Korean glass skin · the dewy, see-through finish",pay_t:"Payment",wait_now:"Open now · no wait",wait_min:"Wait now: about {n} min",wait_full:"Today's sign-ups are full",wait_closed:"Closed now · open {h}",cap_t:"Not sure what to write? Copy this",copy_cap:"Copy caption",copy_tags:"Copy hashtags",copied:"Copied",copy_fail:"Copy failed. Long-press the text to copy.",cap_txt:"Landed in Busan and got JUNGSAEMMOOL artist makeup right at arrivals ✨ Found my cushion shade too 📍BUSAN MAJI, Gimhae Airport Arrivals 1F #BUSANMAJI #JUNGSAEMMOOL #kbeauty #busan",
  nav_how:"How it works",nav_looks:"Looks",nav_products:"Products",nav_visit:"Visit",
  hero_eyebrow:"Arrivals · Gimhae International Airport · PUS",
@@ -660,6 +695,7 @@ en:{
  foot_note:"Coupon terms may change. See the booth for details."
 },
 ja:{
+ hero_sub2:"予約不要で約20分。肌のトーンに合わせて、最初のメイクとクッションの色番号を見つけます。",st_nobook:"予約不要",st_shade:"クッション色番号マッチ",cta_find2:"ブースの場所を見る",
  hero_kw:"韓国のすっぴん風ツヤ肌・透明感ベース",pay_t:"お支払い",wait_now:"今すぐご案内できます",wait_min:"ただいま待ち時間 約{n}分",wait_full:"本日の受付は終了しました",wait_closed:"営業時間外です · {h}",cap_t:"投稿の文章に迷ったら、これをコピー",copy_cap:"文章をコピー",copy_tags:"ハッシュタグをコピー",copied:"コピーしました",copy_fail:"コピーできませんでした。文章を長押ししてコピーしてください。",cap_txt:"金海空港に着いてすぐ、ジョンセンムルのアーティストメイク✨ 自分に合うクッションの色番号も見つかった📍BUSAN MAJI 金海国際空港 到着ロビー1F #BUSANMAJI #JUNGSAEMMOOL #韓国コスメ #釜山旅行",
  nav_how:"参加方法",nav_looks:"メイク",nav_products:"使用アイテム",nav_visit:"アクセス",
  hero_eyebrow:"到着ロビー · 金海国際空港 · PUS",
@@ -716,6 +752,7 @@ ja:{
  foot_note:"クーポン条件は変更される場合があります。詳細はブースにて。"
 },
 "zh-TW":{
+ hero_sub2:"免預約,約20分鐘。依照你的膚色,完成第一個妝容並找到氣墊色號。",st_nobook:"免預約",st_shade:"氣墊色號配對",cta_find2:"查看攤位位置",
  hero_kw:"韓系清透妝・水光肌",pay_t:"付款方式",wait_now:"現在可直接體驗",wait_min:"目前等候 約{n}分鐘",wait_full:"今日名額已滿",wait_closed:"目前非營業時間 · {h}",cap_t:"不知道怎麼寫?直接複製這段",copy_cap:"複製文案",copy_tags:"複製標籤",copied:"已複製",copy_fail:"無法複製,請長按文字複製。",cap_txt:"一到金海機場就體驗鄭泉水彩妝師的妝容✨ 還找到適合我的氣墊色號📍BUSAN MAJI 金海國際機場 入境大廳1F #BUSANMAJI #JUNGSAEMMOOL #韓系清透妝 #釜山旅行",
  nav_how:"參加方式",nav_looks:"妝容",nav_products:"使用產品",nav_visit:"位置",
  hero_eyebrow:"入境大廳 · 金海國際機場 · PUS",
@@ -772,6 +809,7 @@ ja:{
  foot_note:"優惠條件可能變更,詳情請洽攤位。"
 },
 "zh-CN":{
+ hero_sub2:"免预约,约20分钟。根据你的肤色,完成第一个妆容并找到气垫色号。",st_nobook:"免预约",st_shade:"气垫色号匹配",cta_find2:"查看展位位置",
  hero_kw:"韩系素颜感・水光肌",pay_t:"付款方式",wait_now:"现在可直接体验",wait_min:"目前排队 约{n}分钟",wait_full:"今日名额已满",wait_closed:"目前非营业时间 · {h}",cap_t:"不知道怎么写?直接复制这段",copy_cap:"复制文案",copy_tags:"复制标签",copied:"已复制",copy_fail:"无法复制,请长按文字复制。",cap_txt:"刚到金海机场就体验了郑泉水化妆师的妆容✨ 还找到了适合我的气垫色号📍BUSAN MAJI 金海国际机场 到达大厅1F #BUSANMAJI #JUNGSAEMMOOL #韩系素颜感 #釜山旅行",
  nav_how:"参与方式",nav_looks:"妆容",nav_products:"使用产品",nav_visit:"位置",
  hero_eyebrow:"到达大厅 · 金海国际机场 · PUS",
@@ -828,6 +866,7 @@ ja:{
  foot_note:"优惠条件可能变更,详情请咨询展位。"
 },
 ko:{
+ hero_sub2:"예약 없이 20분. 내 피부 톤에 맞는 첫 메이크업과 쿠션 호수를 찾아드려요.",st_nobook:"예약 없이",st_shade:"쿠션 호수 매칭",cta_find2:"부스 위치 보기",
  hero_kw:"한국식 물광·속광 피부 표현",pay_t:"결제",wait_now:"지금 바로 가능해요",wait_min:"지금 대기 약 {n}분",wait_full:"오늘 접수가 마감됐어요",wait_closed:"지금은 운영 시간이 아니에요 · {h}",cap_t:"뭐라고 쓸지 모르겠다면, 이 문구를 복사하세요",copy_cap:"문구 복사",copy_tags:"해시태그 복사",copied:"복사했어요",copy_fail:"복사하지 못했어요. 문구를 길게 눌러 복사해 주세요.",cap_txt:"김해공항 도착하자마자 정샘물 아티스트 메이크업 받았어요✨ 내 쿠션 호수도 찾았어요📍BUSAN MAJI 김해국제공항 국제선 도착층 1F #BUSANMAJI #JUNGSAEMMOOL #정샘물 #부산여행",
  nav_how:"참여 방법",nav_looks:"메이크업",nav_products:"사용 제품",nav_visit:"위치",
  hero_eyebrow:"도착 · 김해국제공항 · PUS",
