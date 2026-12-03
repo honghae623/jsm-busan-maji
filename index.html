@@ -1395,17 +1395,17 @@ document.querySelectorAll(".langs button").forEach(b=>b.addEventListener("click"
   function play(){
     ready(); paper.style.visibility="visible";
     const at=(x,y,z,r,s,rz)=>"translate3d("+x+"%,"+y+"%,"+z+"px) rotateY("+r+"deg) rotateZ("+rz+"deg) scale("+s+")";
-    const T=10000;
+    const T=8800;
     fly=paper.animate([
-      /* in from the left, front for 2.5s, back for 2.5s, then slips slowly in sideways */
-      {offset:0,       transform:at(-110,-6,60,-180,.8,-12), easing:"ease-out"},
-      {offset:900/T,   transform:at(-50,0,40,0,1.15,0)},
-      {offset:3400/T,  transform:at(-50,0,40,0,1.15,0), easing:"ease-in-out"},
-      {offset:4100/T,  transform:at(-50,0,40,180,1.15,0)},
-      {offset:6600/T,  transform:at(-50,0,40,180,1.15,0), easing:"ease-in-out"},
-      {offset:7400/T,  transform:at(-56,0,10,360,.97,0), easing:"cubic-bezier(.45,0,.35,1)"},
-      {offset:9700/T, transform:at(2,0,8,360,1,0), easing:"ease-out"},
-      {offset:1,       transform:at(0,0,8,360,1,0)}
+      /* in from the left, back for 2s, front for 2s, then slips slowly in sideways */
+      {offset:0,      transform:at(-110,-6,60,0,.8,-12), easing:"ease-out"},
+      {offset:900/T,  transform:at(-50,0,40,180,1.15,0)},
+      {offset:2900/T, transform:at(-50,0,40,180,1.15,0), easing:"ease-in-out"},
+      {offset:3600/T, transform:at(-50,0,40,360,1.15,0)},
+      {offset:5600/T, transform:at(-50,0,40,360,1.15,0), easing:"ease-in-out"},
+      {offset:6200/T, transform:at(-56,0,10,360,.97,0), easing:"cubic-bezier(.45,0,.35,1)"},
+      {offset:8500/T, transform:at(2,0,8,360,1,0), easing:"ease-out"},
+      {offset:1,      transform:at(0,0,8,360,1,0)}
     ],{duration:T,fill:"forwards"});
     fly.onfinish=()=>{
       filled(); fly.cancel(); fly=null; paper.style.visibility="";
