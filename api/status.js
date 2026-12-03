@@ -33,7 +33,11 @@ function kstNow() {
 
 module.exports = async (req, res) => {
   res.setHeader("Cache-Control", "no-store");
-  if (!store()) return res.status(503).json({ error: "not_configured" });
+  if (!store()) {
+    // names only (never values), so setup problems can be diagnosed from the outside
+    const seen = Object.keys(process.env).filter(k => /REDIS|KV_|UPSTASH|STATUS_PIN/.test(k)).sort();
+    return res.status(503).json({ error: "not_configured", seen });
+  }
 
   try {
     if (req.method === "GET") {
