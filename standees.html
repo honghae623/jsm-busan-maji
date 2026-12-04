@@ -264,6 +264,18 @@ figcaption{font-size:12px;color:#4a4642;letter-spacing:.06em;text-align:center}
 .lk img{width:calc(118 * var(--u))}
 .stats{margin-top:calc(44 * var(--u))}
 
+/* PUS removed; one line-height system: headlines 1.2, small copy 1.45, even steps inside each look */
+.hello p.big,.head,.stats strong,.way b,.scan b{line-height:1.2}
+.hello p.big{letter-spacing:-.03em}
+.head{letter-spacing:-.03em}
+.lk-d,.stats span,.way span,.scan p,.foot,.lk b{line-height:1.45}
+.lk-x>*{margin-top:calc(6 * var(--u))}
+.lk-x>*:first-child{margin-top:0}
+.stats span{margin-top:calc(8 * var(--u))}
+.way span{margin-top:calc(6 * var(--u))}
+.scan p{margin-top:calc(8 * var(--u))}
+.foot{row-gap:calc(6 * var(--u))}
+
 /* print: one standee per page at real size (open with #arrivals or #departures) */
 @page{size:600mm 1800mm;margin:0}
 html.solo{--u:1mm}
@@ -284,7 +296,7 @@ html.solo .row{gap:0}
     <!-- ARRIVALS 1F -->
     <figure id="f-arr">
       <section class="std arr" aria-label="Arrivals standee">
-        <div class="pad top"><span class="lockup"><img src="img/logo_wh.png" alt="JUNGSAEMMOOL" width="516" height="72"><img class="lk-sub" src="img/busan-maji_wh.png" alt="BUSAN MAJI" width="553" height="46"></span><span>PUS</span></div>
+        <div class="pad top"><span class="lockup"><img src="img/logo_wh.png" alt="JUNGSAEMMOOL" width="516" height="72"><img class="lk-sub" src="img/busan-maji_wh.png" alt="BUSAN MAJI" width="553" height="46"></span></div>
         <div class="pad">
           <div class="hello">
             <p class="big one">Welcome to Busan.</p>
@@ -318,7 +330,7 @@ html.solo .row{gap:0}
     <!-- DEPARTURES 2F -->
     <figure id="f-dep">
       <section class="std arr" aria-label="Departures standee">
-        <div class="pad top"><span class="lockup"><img src="img/logo_wh.png" alt="JUNGSAEMMOOL" width="516" height="72"><img class="lk-sub" src="img/busan-maji_wh.png" alt="BUSAN MAJI" width="553" height="46"></span><span>PUS</span></div>
+        <div class="pad top"><span class="lockup"><img src="img/logo_wh.png" alt="JUNGSAEMMOOL" width="516" height="72"><img class="lk-sub" src="img/busan-maji_wh.png" alt="BUSAN MAJI" width="553" height="46"></span></div>
         <div class="pad">
           <div class="hello">
             <p class="big">See you<br>again, Busan.</p>
@@ -352,7 +364,7 @@ html.solo .row{gap:0}
     <!-- TAX REFUND KIOSK -->
     <figure id="f-ref">
       <section class="std arr ref" aria-label="Tax refund kiosk standee">
-        <div class="pad top"><span class="lockup"><img src="img/logo_wh.png" alt="JUNGSAEMMOOL" width="516" height="72"><img class="lk-sub" src="img/busan-maji_wh.png" alt="BUSAN MAJI" width="553" height="46"></span><span>PUS</span></div>
+        <div class="pad top"><span class="lockup"><img src="img/logo_wh.png" alt="JUNGSAEMMOOL" width="516" height="72"><img class="lk-sub" src="img/busan-maji_wh.png" alt="BUSAN MAJI" width="553" height="46"></span></div>
         <div class="pad">
           <div class="hello">
             <p class="big">Tax refund<br>done?</p>
