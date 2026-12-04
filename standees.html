@@ -284,6 +284,8 @@ figcaption{font-size:12px;color:#4a4642;letter-spacing:.06em;text-align:center}
 .std .date{margin:calc(40 * var(--u)) 0 0;display:flex;flex-direction:column;align-items:center;gap:calc(6 * var(--u));text-align:center}
 .std .date b{font-size:calc(40 * var(--u));line-height:1.2;font-weight:700;letter-spacing:.02em;color:#fff}
 .std .date i{font-style:normal;font-size:calc(22 * var(--u));line-height:1.2;font-weight:500;letter-spacing:.12em;color:var(--nude)}
+/* footer handle removed: breathing room under the QR */
+.scan{height:auto;padding-top:calc(40 * var(--u));padding-bottom:calc(56 * var(--u))}
 /* print: one standee per page at real size (open with #arrivals or #departures) */
 @page{size:600mm 1800mm;margin:0}
 html.solo{--u:1mm}
@@ -331,7 +333,6 @@ html.solo .row{gap:0}
           <div class="qr" id="qr-arr" role="img" aria-label="QR code to the BUSAN MAJI page"></div>
           <div><b>Scan for details<br>in your language</b><p>EN · 日本語 · 繁中 · 简中 · 한국어<br>Looks, products, map, FAQ</p></div>
         </div>
-        <div class="pad foot"><span>@jsmbeauty_ · #BUSANMAJI</span></div>
       </section>
       <figcaption>도착층 1F · 입국장 출구 앞</figcaption>
     </figure>
@@ -366,7 +367,6 @@ html.solo .row{gap:0}
           <div class="qr" id="qr-dep" role="img" aria-label="QR code to the BUSAN MAJI page"></div>
           <div><b>Scan while<br>you wait in line</b><p>並んでいる間にスキャン · 排隊時掃一掃<br>排队时扫一扫 · 줄 서는 동안 스캔</p><p>Products, shop and our accounts for your next trip</p></div>
         </div>
-        <div class="pad foot"><span>@jsmbeauty_ · #BUSANMAJI</span></div>
       </section>
       <figcaption>출국층 2F · 출국장 입구 보안검색 대기줄 옆</figcaption>
     </figure>
@@ -401,7 +401,6 @@ html.solo .row{gap:0}
           <div class="qr" id="qr-ref" role="img" aria-label="QR code to the BUSAN MAJI page"></div>
           <div><b>Scan while your<br>refund is processed</b><p>還付手続きの間にスキャン · 辦理退稅時掃一掃<br>办理退税时扫一扫 · 환급 기다리는 동안 스캔</p></div>
         </div>
-        <div class="pad foot"><span>@jsmbeauty_ · #BUSANMAJI</span></div>
       </section>
       <figcaption>택스리펀드 키오스크 옆</figcaption>
     </figure>
