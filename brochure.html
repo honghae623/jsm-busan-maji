@@ -226,9 +226,15 @@ h2 em{font-style:normal;color:var(--nude-deep)}
 /* default view: the tri-fold standing slightly folded (zigzag); #flat shows the unfolded proof, #print is unchanged */
 html.mockup{--u:min(calc(100vw / 340),3.2px)}
 html.mockup body{background:var(--proof);min-height:100vh}
-html.mockup .proof{padding:calc(24 * var(--u)) 0 calc(24 * var(--u));gap:calc(22 * var(--u))}
+html.mockup .proof{padding:calc(24 * var(--u)) 0 calc(24 * var(--u));gap:calc(7 * var(--u))}
 html.mockup .proof-head{display:none}
-html.mockup .cap{width:calc(297 * var(--u));max-width:100%;margin:0;text-align:right;font-size:0}
+html.mockup .cap{width:calc(297 * var(--u));max-width:100%;margin:0;text-align:left;font-size:0}
+/* labels sit above each side, top left */
+html.mockup p.cap:nth-of-type(1){order:1}
+html.mockup .sheet[aria-label="Outside"]{order:2}
+html.mockup p.cap:nth-of-type(2){order:3;margin-top:calc(14 * var(--u))}
+html.mockup .sheet[aria-label="Inside"]{order:4}
+html.mockup .panel{box-shadow:0 calc(2.5 * var(--u)) calc(7 * var(--u)) rgba(20,19,18,.11)}
 html.mockup .cap::after{font-size:calc(5 * var(--u));font-weight:700;color:var(--ink)}
 html.mockup p.cap:nth-of-type(1)::after{content:"<앞면>"}
 html.mockup p.cap:nth-of-type(2)::after{content:"<뒷면>"}
