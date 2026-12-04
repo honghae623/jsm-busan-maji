@@ -702,6 +702,9 @@ html[lang] .hero.e h1 em{display:block;font-style:normal;font-weight:500;color:v
 .faq details p{white-space:pre-line}   /* "|" = line break in FAQ answers */
 @media (max-width:760px){.faq details p{font-size:min(16px,calc((100vw - 55px) * .0395))}}   /* mobile: one size for every answer, small enough that each line fits on one row */
 @media (max-width:760px){.hero.e .e-when+.e-k{margin-top:2px}}   /* mobile: place line closer to the date */
+@media (max-width:600px){html[lang="ja"] footer [data-i18n=foot_note]{font-size:min(13px,calc((100vw - 55px) / 29.5));white-space:nowrap}}   /* mobile, Japanese: coupon note on one line */
+@media (max-width:600px){html[lang="ja"] [data-i18n=f_where_v]{font-size:min(16px,calc((100vw - 60px) / 21.2));white-space:nowrap}html[lang="ko"] .how .steps li>div>h3 [data-i18n=s4_t]{font-size:min(24px,calc((100vw - 55px) / 19.2));white-space:nowrap}}   /* mobile: JA venue + KO step-4 title on one line */
+@media (max-width:600px){.final h2{width:9.36em!important;max-width:none!important;white-space:nowrap!important}html[lang="ja"] .final h2>*{font-size:.9em}}   /* mobile: every language starts the closing line where the Korean one does */
 </style>
 
 <header>
@@ -996,7 +999,7 @@ en:{
  q4:"Where can I use the coupon?",a4:"At the BUSAN MAJI counter after your makeup, during the event period.",
  ex_t:"No time? Try the 3-min Express.",ex_d:"An artist matches your foundation shade in about a minute, and you take home two samples, a prep and a foundation in your shade.<br>Scan the QR card to see the full-size products and your coupon. Passport required, one per person.",q6:"No time for the full makeup?",a6:"Choose the 3-min Express: a quick shade match plus two samples (prep and foundation) and a QR card. Samples are limited each day.",
  q5:"Which languages do the staff speak?",a5:"Our team speaks English, Japanese and Chinese, plus Korean.",
- final_title:"Land in Busan with a fresh face.",
+ final_title:"Land in Busan |with a fresh face.",
  foot_note:"Coupon terms may change. See the booth for details."
 },
 ja:{
@@ -1056,7 +1059,7 @@ ja:{
  q4:"クーポンはどこで使えますか?",a4:"イベント期間中、メイク後にBUSAN MAJIカウンターでご利用いただけます。",
  ex_t:"時間がない方は、3分エクスプレスを。",ex_d:"アーティストが約1分でファンデーションの色を合わせ、下地とあなたの色のファンデーション、2種のサンプルをお渡しします。<br>QRカードで正規品とクーポンを確認できます。パスポート提示、おひとり様1回。",q6:"メイクする時間がない場合は?",a6:"3分エクスプレスをどうぞ。色合わせと下地・ファンデーションのサンプル2種、QRカードをお渡しします。サンプルは1日の数量限定です。",
  q5:"スタッフは何語を話せますか?",a5:"英語・日本語・中国語・韓国語に対応しています。",
- final_title:"釜山の旅を、新しいメイクで始めよう。",
+ final_title:"釜山の旅を、|新しいメイクで始めよう。",
  foot_note:"クーポン条件は変更される場合があります。詳細はブースにて。"
 },
 "zh-TW":{
@@ -1116,7 +1119,7 @@ ja:{
  q4:"優惠券在哪裡使用?",a4:"活動期間化妝後,於BUSAN MAJI櫃檯購買產品時使用。",
  ex_t:"趕時間?試試3分鐘快速體驗。",ex_d:"彩妝師約1分鐘為你配對粉底色號,並送上妝前乳與適合你色號的粉底共2種試用品。<br>掃描QR卡即可查看正裝產品與優惠券。需出示護照,每人限一次。",q6:"沒時間化完整妝容怎麼辦?",a6:"可選擇3分鐘快速體驗:快速配對色號,並送上妝前乳與粉底2種試用品及QR卡。試用品每日數量有限。",
  q5:"工作人員會說哪些語言?",a5:"提供英文、日文、中文及韓文服務。",
- final_title:"帶著全新妝容,開始釜山之旅。",
+ final_title:"帶著全新妝容,|開始釜山之旅。",
  foot_note:"優惠條件可能變更,詳情請洽攤位。"
 },
 "zh-CN":{
@@ -1176,7 +1179,7 @@ ja:{
  q4:"优惠券在哪里使用?",a4:"活动期间化妆后,在BUSAN MAJI柜台购买产品时使用。",
  ex_t:"赶时间?试试3分钟快速体验。",ex_d:"化妆师约1分钟为你匹配粉底色号,并送上妆前乳和适合你色号的粉底共2种试用装。<br>扫描QR卡即可查看正装产品和优惠券。需出示护照,每人限一次。",q6:"没时间化完整妆容怎么办?",a6:"可以选择3分钟快速体验:快速匹配色号,并送上妆前乳和粉底2种试用装及QR卡。试用装每日数量有限。",
  q5:"工作人员会说哪些语言?",a5:"提供英语、日语、中文和韩语服务。",
- final_title:"带着全新妆容,开启釜山之旅。",
+ final_title:"带着全新妆容,|开启釜山之旅。",
  foot_note:"优惠条件可能变更,详情请咨询展位。"
 },
 ko:{
