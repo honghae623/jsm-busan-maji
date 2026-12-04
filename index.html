@@ -693,6 +693,12 @@ html[lang] .hero.e h1 em{display:block;font-style:normal;font-weight:500;color:v
 .hero.e .e-stats{grid-template-columns:repeat(3,auto);justify-content:space-between;column-gap:16px}.hero.e .e-stats .stat{padding-right:0}   /* items flush with both ends of the rule */
 @media (min-width:761px){.hero.e .e-stats{width:100%;max-width:min(400px,calc(min(100vw,1180px) - max(5vw,16px) - min(38vw,540px) - 70px))}}
 @media (max-width:760px){html[lang="ko"] body,html[lang="ko"] body *,html[lang="en"] body,html[lang="en"] body *{word-break:keep-all!important;overflow-wrap:break-word!important}}   /* mobile: never split a word */
+@media (max-width:760px){.hero.e .e-stats .stat:nth-child(2){position:relative;left:-14px}}   /* mobile: middle stat a little left */
+@media (max-width:600px){.bp-grid{grid-template-columns:repeat(4,auto);justify-content:space-between;gap:8px}.bp-grid b{font-size:10.5px;letter-spacing:0}}   /* mobile boarding pass: columns sized to their text, never overlap */
+@media (max-width:760px){.sns-follow{flex-direction:column;justify-content:center;text-align:center}.sns-follow ul{flex-wrap:nowrap;justify-content:center;gap:6px}.sns-follow a{width:40px;height:40px}.sns-follow svg{width:17px;height:17px}.sns-follow .xhs-ic{font-size:9px}}   /* mobile: channel icons on one line, centred */
+@media (max-width:360px){.sns-follow ul{gap:4px}.sns-follow a{width:36px;height:36px}}
+@media (max-width:600px){footer .in{row-gap:4px}footer .in span{line-height:1.3}footer .foot-logo{margin-bottom:2px}}   /* mobile footer: tighter, even line spacing */
+.faq [data-i18n="a1"]{white-space:pre-line}   /* "|" line break in the free-makeup answer */
 </style>
 
 <header>
@@ -1221,7 +1227,7 @@ ko:{
  f_lang:"응대 언어",
  map_note:"입국장 출구로 나와 왼쪽으로 가면 3번 게이트 앞 홀에 부스가 있어요. 경전철은 1번 게이트 밖이에요.",
  faq_title:"자주 묻는 질문",sns_title:"정샘물 공식 채널",
- q1:"메이크업이 정말 무료인가요?",a1:"네. 메이크업과 제품 카드는 무료예요. 제품을 구매할 때만 비용이 들고, 그때 쿠폰을 쓸 수 있어요.",
+ q1:"메이크업이 정말 무료인가요?",a1:"네. 메이크업은 물론 제품 카드도 무료예요.|제품을 구매할 때에는 비용이 들지만 쿠폰이 지급돼요.",
  q2:"민감한 피부도 참여할 수 있나요?",a2:"네. 시작 전에 아티스트에게 말해주세요. 성분을 함께 확인하고 패치 테스트도 할 수 있어요.",
  q3:"예약이 필요한가요?",a3:"아니요. 현장 선착순이에요. 도착 항공편이 몰리는 저녁에는 조금 기다릴 수 있어요.",
  q4:"쿠폰은 어디서 쓰나요?",a4:"이벤트 기간 동안 메이크업 후 BUSAN MAJI 카운터에서 사용할 수 있어요.",
