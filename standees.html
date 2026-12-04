@@ -192,6 +192,18 @@ figcaption{font-size:12px;color:#4a4642;letter-spacing:.06em;text-align:center}
 .way b{font-size:calc(34 * var(--u));white-space:nowrap}
 .scan b{font-size:calc(28 * var(--u))}
 
+/* mesh-fabric print: 85% ink so the backdrop shows through; everything centred */
+.std.arr,.std .way,.ref .way{background:rgba(20,19,18,.85)!important}
+.std .pad:not(.top):not(.scan),.std .foot{text-align:center}
+.hello,.langs{margin-inline:auto;justify-items:center}
+.hello p.big.one{white-space:nowrap}
+.hello{height:calc(250 * var(--u));align-content:start}
+.eyebrow{text-align:center}
+.stats div,.stats div+div{padding-left:calc(8 * var(--u));padding-right:calc(8 * var(--u));text-align:center}
+.way{justify-content:center;text-align:left}
+.scan{justify-content:center;grid-template-columns:calc(190 * var(--u)) auto}
+.foot{justify-content:center;column-gap:calc(28 * var(--u))}
+
 /* print: one standee per page at real size (open with #arrivals or #departures) */
 @page{size:600mm 1800mm;margin:0}
 html.solo{--u:1mm}
@@ -216,7 +228,7 @@ html.solo .row{gap:0}
         <div class="pad">
           <p class="eyebrow">ARRIVALS · 到着 · 抵達 · 도착</p>
           <div class="hello">
-            <p class="big">Welcome<br>to Busan.</p>
+            <p class="big one">Welcome to Busan.</p>
             <p lang="ja">ようこそ釜山へ</p>
             <p lang="zh-TW">歡迎來到釜山</p>
             <p lang="ko">부산에 오신 여러분을 맞이합니다</p>
