@@ -594,6 +594,7 @@ html[lang] .hero.e h1 em{display:block;font-style:normal;font-weight:500;color:v
 @media (max-width:600px){.how .kit-show{margin-top:76px;--ds:.5}}
 /* QR scan plays a bit faster (8s -> 6s) */
 .how .kit-show :is(.qr-card,.phone-shot,.scan-cam,.qr,.frame,.beam,.card-beam,.hit){animation-duration:6s}
+@media (max-width:600px){.how .kit-show :is(.qr-card,.phone-shot,.scan-cam,.qr,.frame,.beam,.card-beam,.hit){animation-duration:3s}}   /* mobile: scan plays twice as fast */
 /* PC: card + phone centred on the page like the looks and the roulette */
 @media (min-width:601px){.how .kit-show{width:min(1040px,100cqw);margin-left:calc((100cqw - min(1040px,100cqw)) / 2)}}
 /* looks stacked vertically: photo on the left, description on the right */
