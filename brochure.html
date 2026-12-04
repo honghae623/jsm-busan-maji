@@ -223,6 +223,24 @@ h2 em{font-style:normal;color:var(--nude-deep)}
 
 .looks figure:last-child figcaption{border-bottom:0}
 
+/* #mockup: the tri-fold standing slightly folded (zigzag), for presentation; the flat proof and print are unchanged */
+html.mockup{--u:min(calc(100vw / 340),3.2px)}
+html.mockup body{background:linear-gradient(#8c949b 0,#8c949b 55%,#a4abb1 100%);min-height:100vh}
+html.mockup .proof{padding:calc(24 * var(--u)) 0 calc(60 * var(--u));gap:calc(80 * var(--u))}
+html.mockup .proof-head,html.mockup .cap{display:none}
+html.mockup .sheet{overflow:visible;box-shadow:none;perspective:calc(1100 * var(--u));transform-style:preserve-3d}
+html.mockup .panel{-webkit-box-reflect:below 1px linear-gradient(transparent 78%,rgba(255,255,255,.22))}
+html.mockup .panel::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:5}
+/* 22deg folds: side panels are shifted so their edges meet the middle panel's edges */
+html.mockup .panel:nth-child(1){transform-origin:100% 50%;transform:translate3d(calc(3.6 * var(--u)),0,calc(-18.5 * var(--u))) rotateY(22deg)}
+html.mockup .panel:nth-child(2){transform:rotateY(-22deg)}
+html.mockup .panel:nth-child(3){transform-origin:0 50%;transform:translate3d(calc(-3.6 * var(--u)),0,calc(18.5 * var(--u))) rotateY(22deg)}
+html.mockup .panel:nth-child(1)::after{background:linear-gradient(90deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.14))}
+html.mockup .panel:nth-child(2)::after{background:linear-gradient(90deg,rgba(0,0,0,.22),rgba(0,0,0,.02) 45%,rgba(255,255,255,.06))}
+html.mockup .panel:nth-child(3)::after{background:linear-gradient(90deg,rgba(0,0,0,.12),rgba(0,0,0,0) 30%)}
+
+.timeline+.handles{margin-top:auto}
+
 /* print */
 @page{size:297mm 210mm;margin:0}
 html.print{--u:1mm}
@@ -250,6 +268,7 @@ html.print .sheet{box-shadow:none;break-after:page}
         <li><b>Arrivals hall 1F, next to Gate 3</b><p>Free artist makeup, about 20 min</p></li>
         <li><b>Up to Departures 2F</b><p>Check in with a fresh face</p></li>
       </ol>
+      <div class="handles"><span>@jsmbeauty_</span><span>X @jsmbeauty_jp</span><span>#BUSANMAJI</span></div>
     </div>
 
     <div class="panel white">
@@ -294,7 +313,6 @@ html.print .sheet{box-shadow:none;break-after:page}
         <div class="qr" id="qr" role="img" aria-label="QR code to the BUSAN MAJI page"></div>
         <div><b>Looks, products,<br>map and FAQ</b><p>EN · Japanese · Chinese · Korean</p></div>
       </div>
-      <div class="handles"><span>@jsmbeauty_</span><span>X @jsmbeauty_jp</span><span>#BUSANMAJI</span></div>
     </div>
 
     <div class="panel dark cover">
@@ -380,7 +398,7 @@ html.print .sheet{box-shadow:none;break-after:page}
 const URL_QR="https://jsm-busan-maji.vercel.app/?utm_source=hotel&utm_medium=offline&utm_campaign=busanmaji_onsite&utm_content=brochure";
 try{const q=qrcode(0,"M");q.addData(URL_QR);q.make();const box=document.getElementById("qr");box.innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true});const p=box.querySelector("path");if(p)p.setAttribute("fill","#141312");}catch(e){}
 /* #print renders both sides at real size (1 mm = 1 unit), one per page */
-function mode(){document.documentElement.classList.toggle("print",location.hash==="#print");}
+function mode(){const c=document.documentElement.classList;c.toggle("print",location.hash==="#print");c.toggle("mockup",location.hash==="#mockup");}
 mode();window.addEventListener("hashchange",mode);
 </script>
 </html>
