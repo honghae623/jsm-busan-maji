@@ -2,10 +2,23 @@
 <html lang="en" data-page="roulette">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=768,viewport-fit=cover">
 <meta name="description" content="BUSAN MAJI coupon roulette for the booth tablet: 5, 10, 15 or 20% off.">
 <meta name="robots" content="noindex">
 <title>MAJI Roulette</title>
+<script>
+/* fixed tablet size, 768 x 1024 (iPad portrait). Phones and tablets lay the page out 768px wide (viewport above).
+   On a wide screen (PC) the page stops loading here and shows itself inside a 768 x 1024 frame instead. */
+(function(){
+  if(window.top!==window||innerWidth<=820)return;
+  window.stop();
+  var t=document.title.replace(/[<>&"]/g,"");
+  document.documentElement.innerHTML='<head><meta charset="utf-8"><title>'+t+'</title><style>html,body{margin:0;height:100%;background:#2b2927;overflow:hidden}iframe{position:absolute;left:50%;top:50%;width:768px;height:1024px;border:0;border-radius:18px;background:#141312;box-shadow:0 20px 60px rgba(0,0,0,.45);transform:translate(-50%,-50%) scale(var(--s,1))}</style></head><body><iframe title="'+t+'"></iframe></body>';
+  document.querySelector("iframe").src=location.href;
+  function fit(){document.documentElement.style.setProperty("--s",Math.min(1,(innerHeight-40)/1024,(innerWidth-40)/768))}
+  fit();addEventListener("resize",fit);
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700;900&family=Noto+Sans+KR:wght@400;700;900&family=Noto+Sans+JP:wght@400;700;900&family=Noto+Sans+TC:wght@400;700;900&family=Noto+Sans+SC:wght@400;700;900&display=swap">
