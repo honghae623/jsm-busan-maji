@@ -583,6 +583,17 @@ html[lang] .hero.e h1 em{display:block;font-style:normal;font-weight:500;color:v
 .how .art-looks .look-desc{margin-top:6px;font-size:13px}
 .how .art-looks .look-time{margin-top:8px;font-size:12px}
 }
+/* PC: looks as cards side by side */
+@media (min-width:601px){
+#how>.wrap{container-type:inline-size}
+.how .art-looks{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;width:min(1040px,100cqw);max-width:none;margin-left:calc((100cqw - min(1040px,100cqw)) / 2)}
+.how .art-looks figure{display:block;background:#f6f1eb;border-radius:10px;padding:16px 16px 24px;text-align:center}
+.how .art-looks figure>:not(img){margin-top:0}
+.how .art-looks .look-no{margin-top:18px;font-size:17px}
+.how .art-looks .look-name{margin-top:6px;font-size:20px}
+.how .art-looks .look-desc{margin-top:8px;font-size:15px;max-width:22em;margin-inline:auto}
+.how .art-looks .look-time{margin-top:12px;font-size:13px}
+}
 /* 3D luggage tag (drag to turn) */
 .how .tag3d{position:relative;width:100%;max-width:560px;aspect-ratio:1258/540;margin:22px 0 6px;background:#f4f0ec;border-radius:6px;perspective:1300px;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .how .tag3d.drag{cursor:grabbing}
