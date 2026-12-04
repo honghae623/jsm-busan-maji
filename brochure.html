@@ -137,6 +137,66 @@ h2 em{font-style:normal;color:var(--nude-deep)}
 .scan p{font-size:calc(2.4 * var(--u));color:#4a4642;margin-top:calc(1 * var(--u))}
 .handles{margin-top:calc(3.4 * var(--u));display:flex;justify-content:space-between;flex-wrap:wrap;gap:calc(1 * var(--u));font-size:calc(2.4 * var(--u));font-weight:700}
 
+/* ===== landing-page mood: ink hero with the cushion drip, light headlines, tracked meta, black bands ===== */
+.sheet h2{font-weight:300;letter-spacing:-.035em;line-height:1.18;margin-top:calc(2.6 * var(--u))}
+.sheet h2 em,.sheet.sheet h2 em{color:inherit;font-weight:500}
+.eb{font-weight:500;letter-spacing:.26em}
+
+.cover .top{position:relative;z-index:1;align-items:flex-start}
+.cover .lockup img{height:calc(4.4 * var(--u))}
+.cover .lockup img.lk-sub{height:calc(1.7 * var(--u))}
+.drip{position:absolute;top:0;right:calc(3 * var(--u));width:calc(65 * var(--u));filter:drop-shadow(0 calc(5 * var(--u)) calc(9 * var(--u)) rgba(0,0,0,.55))}
+.drip img{display:block;width:100%;height:auto}
+.cover .tagline{margin-top:calc(77 * var(--u))}
+.cover h1{font-weight:300;font-size:calc(8.2 * var(--u));line-height:1.28;letter-spacing:-.035em;margin-top:calc(3.4 * var(--u))}
+.cover h1 em{color:inherit;font-weight:500}
+.cover .ml{font-size:calc(2.4 * var(--u));gap:0;color:#bdb6b0}
+.cstats{margin-top:auto;display:grid;grid-template-columns:repeat(3,1fr);border-top:calc(.3 * var(--u)) solid #3a3734;padding-top:calc(3.4 * var(--u))}
+.cstats strong{display:block;font-weight:300;font-size:calc(5.6 * var(--u));line-height:1.1;letter-spacing:-.02em;white-space:nowrap}
+.cstats span{display:block;font-size:calc(2.2 * var(--u));color:#9e978f;margin-top:calc(1 * var(--u))}
+.cwhen{font-size:calc(2.1 * var(--u));letter-spacing:.18em;color:#8f8882;margin-top:calc(3.6 * var(--u))!important;line-height:1.8}
+.cwhen b{display:block;color:var(--nude);font-weight:500}
+
+.timeline{border-left-width:calc(.25 * var(--u))}
+.timeline b,.steps b,.scan b,.gift b{font-weight:600}
+.tip{background:var(--ink);color:#cfc8c1}
+.tip b{color:var(--paper);font-weight:500}
+
+.map{background:var(--mist);padding:calc(2 * var(--u))}
+.facts{border-top:calc(.25 * var(--u)) solid var(--ink);padding-top:calc(3.4 * var(--u))}
+
+.steps{gap:0}
+.steps li{border-top:calc(.25 * var(--u)) solid var(--line);padding-block:calc(3.4 * var(--u))}
+
+/* looks: artist photos on the black band, same order as the landing page */
+.looks{display:grid;gap:calc(3 * var(--u));margin-top:calc(6 * var(--u))}
+.looks figure{display:grid;grid-template-columns:calc(27 * var(--u)) minmax(0,1fr);gap:calc(4 * var(--u));align-items:end}
+.looks img{display:block;width:100%;height:calc(34 * var(--u));object-fit:cover}
+.looks figcaption{border-bottom:calc(.25 * var(--u)) solid #3a3734;align-self:stretch;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:calc(2 * var(--u))}
+.looks small{font-size:calc(2.2 * var(--u));letter-spacing:.2em;color:var(--nude)}
+.looks b{font-size:calc(4 * var(--u));font-weight:500;line-height:1.25;margin-top:calc(1 * var(--u))}
+.looks span{font-size:calc(2.4 * var(--u));color:#bdb6b0;line-height:1.45;margin-top:calc(1 * var(--u))}
+.looks i{font-style:normal;font-size:calc(2.1 * var(--u));letter-spacing:.2em;color:#8f8882;margin-top:calc(1.8 * var(--u))}
+.express{border:0;border-top:calc(.25 * var(--u)) solid #3a3734;padding:calc(4 * var(--u)) 0 0}
+.express .pill{background:var(--nude);color:var(--ink);letter-spacing:.2em}
+.express b{font-weight:500}
+.express p{color:#cfc8c1}
+.express small{color:#8f8882}
+
+/* coupon as the landing page's boarding pass */
+.pass{grid-template-columns:calc(7 * var(--u)) minmax(0,1fr) calc(22 * var(--u));background:#f6f0e8;color:var(--ink);border-radius:calc(2.4 * var(--u));overflow:hidden}
+.pass .side{background:var(--ink);color:var(--nude);writing-mode:vertical-rl;transform:rotate(180deg);display:flex;align-items:center;justify-content:center;font-size:calc(2 * var(--u));letter-spacing:.3em}
+.pass .m small{color:#8f8882}
+.pass .m strong{font-weight:700;font-size:calc(5.6 * var(--u))}
+.pass .m span{color:#4a4642}
+.pass .s{background:transparent;border-left:calc(.35 * var(--u)) dashed rgba(20,19,18,.3)}
+.pass .s strong{font-weight:700;color:var(--nude-deep);font-size:calc(8 * var(--u))}
+
+.prods{grid-template-columns:1fr 1fr;gap:calc(4 * var(--u)) calc(3 * var(--u));margin-top:calc(5 * var(--u))}
+.prods figure{grid-template-columns:minmax(0,1fr);gap:calc(1.6 * var(--u));align-content:start}
+.prods img{width:100%;height:auto;aspect-ratio:1}
+.prods figcaption{font-size:calc(2.5 * var(--u));font-weight:500}
+
 /* print */
 @page{size:297mm 210mm;margin:0}
 html.print{--u:1mm}
@@ -210,7 +270,7 @@ html.print .sheet{box-shadow:none;break-after:page}
 
     <div class="panel dark cover">
       <div class="top"><span class="lockup"><img src="img/logo_wh.png" alt="JUNGSAEMMOOL" width="516" height="72"><img class="lk-sub" src="img/busan-maji_wh.png" alt="BUSAN MAJI" width="553" height="46"></span><span>PUS</span></div>
-      <figure class="hero-prod"><img src="img/nuder-cushion.jpg" alt="JUNGSAEMMOOL Essential Skin Nuder Cushion" width="640" height="640"><figcaption><b>JUNGSAEMMOOL</b>Essential Skin Nuder Cushion</figcaption></figure>
+      <div class="drip" aria-hidden="true"><img src="img/cushion-new.webp?v=3" alt="" width="921" height="1125"></div>
       <p class="tagline"><b class="mj" lang="ko">맞이</b> BUSAN MAJI · <b>Ma</b>keup <b>J</b>ust <b>I</b>n time</p>
       <h1>Your Busan look<br>is <em>on us.</em></h1>
       <div class="ml">
@@ -219,7 +279,8 @@ html.print .sheet{box-shadow:none;break-after:page}
         <p lang="zh-CN">郑泉水化妆师免费为你化妆。</p>
         <p lang="ko">정샘물 아티스트 메이크업, 무료.</p>
       </div>
-      <div class="where"><strong>FREE</strong><span>Gimhae International Airport<br>International Arrivals Hall 1F<br>2026.11.20 – 2027.01.10</span></div>
+      <div class="cstats"><div><strong>Free</strong><span>Artist makeup</span></div><div><strong>20 min</strong><span>No booking</span></div><div><strong>~20%</strong><span>Roulette coupon</span></div></div>
+      <p class="cwhen">2026.11.20 – 2027.01.10 · 09:00 – 21:00<b>GIMHAE INT'L AIRPORT · ARRIVALS 1F</b></p>
     </div>
   </section>
   <p class="cap">바깥면 · 왼쪽부터 접는 날개 / 뒷면(위치) / 표지</p>
@@ -242,13 +303,13 @@ html.print .sheet{box-shadow:none;break-after:page}
       </dl>
     </div>
 
-    <div class="panel mist">
+    <div class="panel dark">
       <p class="eb">Choose your look · メイクを選ぶ</p>
       <h2>Three looks<br>for <em>your trip.</em></h2>
-      <div class="board">
-        <div><code>JS 01</code><p><b>Nuder Glow</b><span>Flight-tired skin, made sheer and clear like bare skin.</span></p><i>15 MIN</i></div>
-        <div><code>JS 02</code><p><b>Busan Sunset</b><span>Warm coral cheeks and lips inspired by Gwangalli at sunset.</span></p><i>20 MIN</i></div>
-        <div><code>JS 03</code><p><b>Artist Signature</b><span>Defined eyes and a polished base. JUNGSAEMMOOL's signature makeup.</span></p><i>25 MIN</i></div>
+      <div class="looks">
+        <figure><img src="img/artist-look-2.webp" alt="" width="600" height="801"><figcaption><small>JS 01</small><b>Artist Signature</b><span>Defined eyes and a polished base. JUNGSAEMMOOL's signature makeup.</span><i>25 MIN</i></figcaption></figure>
+        <figure><img src="img/artist-look-3.webp" alt="" width="600" height="801"><figcaption><small>JS 02</small><b>Busan Sunset</b><span>Warm coral cheeks and lips inspired by Gwangalli at sunset.</span><i>20 MIN</i></figcaption></figure>
+        <figure><img src="img/artist-look-1.webp" alt="" width="600" height="801"><figcaption><small>JS 03</small><b>Nuder Glow</b><span>Flight-tired skin, made sheer and clear like bare skin.</span><i>15 MIN</i></figcaption></figure>
       </div>
       <div class="express">
         <span class="pill">EXPRESS · 3 MIN</span>
@@ -262,6 +323,7 @@ html.print .sheet{box-shadow:none;break-after:page}
       <p class="eb">Beauty Pass · 美妝通行證 · 뷰티 패스</p>
       <h2>Take the look<br><em>home.</em></h2>
       <div class="pass">
+        <div class="side" aria-hidden="true">BEAUTY PASS</div>
         <div class="m"><small>JUNGSAEMMOOL · BUSAN MAJI</small><strong>YOU ✈ PUS</strong><span>Spin the roulette after your makeup: 5, 10, 15 or 20% off. One per person, during the event.</span></div>
         <div class="s"><small>UP TO</small><strong>20%</strong><small>OFF</small></div>
       </div>
