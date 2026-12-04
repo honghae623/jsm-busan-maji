@@ -124,6 +124,37 @@ figcaption{font-size:12px;color:#4a4642;letter-spacing:.06em;text-align:center}
 .ref .way{background:var(--nude);color:var(--ink)}
 .ref .qr{box-shadow:none}
 
+
+/* landing final-section mood: warm beige paper, closing model photo blended top-right, ink type */
+:root{--beige:#f2eae3}
+.std.arr{background:var(--beige);color:var(--ink)}
+.std>.bg{width:74%;height:auto;aspect-ratio:1262/1130;mix-blend-mode:multiply;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%),linear-gradient(180deg,#000 66%,transparent);mask-image:linear-gradient(90deg,transparent,#000 22%),linear-gradient(180deg,#000 66%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
+.std>.bg img{object-position:50% 0;filter:brightness(1.065)}
+.std>.bg::after{content:none}
+.arr .top span{color:#6f6964}
+.top img.lk-sub{opacity:.8}
+.arr .eyebrow{color:var(--nude-deep)}
+.arr .hello p.big{color:var(--ink)}
+.arr .hello p{color:rgba(20,19,18,.7)}
+.arr .head{color:rgba(20,19,18,.82)}
+.arr .head em{color:var(--nude-deep)}
+.arr .langs{color:#4a4642}
+.arr .stats,.arr .stats div+div{border-color:rgba(20,19,18,.2)}
+.arr .stats div:first-child strong{color:var(--nude-deep)}
+.arr .stats span{color:#6f6964}
+.arr .stats .ex{color:var(--nude-deep)}
+.arr .steps small{color:#6f6964}
+.arr .way{background:var(--ink);color:var(--paper)}
+.arr .way span{color:#d6cfc8}
+.arr .way svg circle,.arr .way svg path{stroke:var(--paper)}
+.ref .way{background:var(--nude);color:var(--ink)}
+.ref .way span{color:#4a4642}
+.ref .way svg circle,.ref .way svg path{stroke:var(--ink)}
+.arr .scan p{color:#6f6964}
+.arr .qr{box-shadow:inset 0 0 0 calc(1.2 * var(--u)) rgba(20,19,18,.15)}
+.arr .foot{border-color:rgba(20,19,18,.2)}
+.arr .foot span:last-child{color:var(--nude-deep)}
+
 /* print: one standee per page at real size (open with #arrivals or #departures) */
 @page{size:600mm 1800mm;margin:0}
 html.solo{--u:1mm}
@@ -144,8 +175,8 @@ html.solo .row{gap:0}
     <!-- ARRIVALS 1F -->
     <figure id="f-arr">
       <section class="std arr" aria-label="Arrivals standee">
-        <div class="bg" aria-hidden="true"><img src="img/hero-cushion.jpg" alt="" width="505" height="640"></div>
-        <div class="pad top"><span class="lockup"><img src="img/logo_wh.png" alt="JUNGSAEMMOOL" width="516" height="72"><img class="lk-sub" src="img/busan-maji_wh.png" alt="BUSAN MAJI" width="553" height="46"></span><span>PUS</span></div>
+        <div class="bg" aria-hidden="true"><img src="img/final-model.webp" alt="" width="1262" height="1130"></div>
+        <div class="pad top"><span class="lockup"><img src="img/logo_bk.png" alt="JUNGSAEMMOOL" width="516" height="72"><img class="lk-sub" src="img/busan-maji_bk.png" alt="BUSAN MAJI" width="553" height="46"></span><span>PUS</span></div>
         <div class="pad">
           <p class="eyebrow">ARRIVALS · 到着 · 抵達 · 도착</p>
           <div class="hello">
@@ -189,8 +220,8 @@ html.solo .row{gap:0}
     <!-- DEPARTURES 2F -->
     <figure id="f-dep">
       <section class="std arr" aria-label="Departures standee">
-        <div class="bg" aria-hidden="true"><img src="img/hero-cushion.jpg" alt="" width="505" height="640"></div>
-        <div class="pad top"><span class="lockup"><img src="img/logo_wh.png" alt="JUNGSAEMMOOL" width="516" height="72"><img class="lk-sub" src="img/busan-maji_wh.png" alt="BUSAN MAJI" width="553" height="46"></span><span>PUS</span></div>
+        <div class="bg" aria-hidden="true"><img src="img/final-model.webp" alt="" width="1262" height="1130"></div>
+        <div class="pad top"><span class="lockup"><img src="img/logo_bk.png" alt="JUNGSAEMMOOL" width="516" height="72"><img class="lk-sub" src="img/busan-maji_bk.png" alt="BUSAN MAJI" width="553" height="46"></span><span>PUS</span></div>
         <div class="pad">
           <p class="eyebrow">LAST STOP · DEPARTURES · 出発 · 出發 · 출발</p>
           <div class="hello">
@@ -234,8 +265,8 @@ html.solo .row{gap:0}
     <!-- TAX REFUND KIOSK -->
     <figure id="f-ref">
       <section class="std arr ref" aria-label="Tax refund kiosk standee">
-        <div class="bg" aria-hidden="true"><img src="img/hero-cushion.jpg" alt="" width="505" height="640"></div>
-        <div class="pad top"><span class="lockup"><img src="img/logo_wh.png" alt="JUNGSAEMMOOL" width="516" height="72"><img class="lk-sub" src="img/busan-maji_wh.png" alt="BUSAN MAJI" width="553" height="46"></span><span>PUS</span></div>
+        <div class="bg" aria-hidden="true"><img src="img/final-model.webp" alt="" width="1262" height="1130"></div>
+        <div class="pad top"><span class="lockup"><img src="img/logo_bk.png" alt="JUNGSAEMMOOL" width="516" height="72"><img class="lk-sub" src="img/busan-maji_bk.png" alt="BUSAN MAJI" width="553" height="46"></span><span>PUS</span></div>
         <div class="pad">
           <p class="eyebrow">TAX REFUND · 税金還付 · 退稅 · 退税 · 택스리펀드</p>
           <div class="hello">
