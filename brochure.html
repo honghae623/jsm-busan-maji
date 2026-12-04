@@ -213,6 +213,14 @@ h2 em{font-style:normal;color:var(--nude-deep)}
 .sheet .timeline b{font-size:calc(4.6 * var(--u));line-height:1.35}
 .sheet .timeline p{font-size:calc(3.4 * var(--u));margin-top:calc(1.2 * var(--u))}
 
+/* short Japanese / Traditional / Simplified Chinese lines under each heading */
+.sheet .ml{font-size:calc(2.7 * var(--u));gap:calc(.4 * var(--u));margin-top:calc(2.4 * var(--u))}
+.sheet .ml [lang="ja"]{font-family:"Noto Sans JP",sans-serif}
+.sheet .ml [lang="zh-TW"]{font-family:"Noto Sans TC",sans-serif}
+.sheet .ml [lang="zh-CN"]{font-family:"Noto Sans SC",sans-serif}
+.looks{margin-top:calc(4 * var(--u))}
+.looks img{height:calc(31 * var(--u))}
+
 /* print */
 @page{size:297mm 210mm;margin:0}
 html.print{--u:1mm}
@@ -230,6 +238,11 @@ html.print .sheet{box-shadow:none;break-after:page}
     <div class="panel mist">
       <p class="eb">Flying home from PUS?</p>
       <h2>Before your flight,<br>stop at <em>Arrivals 1F.</em></h2>
+      <div class="ml">
+        <p lang="ja">帰国前に、到着ロビー1Fへ。</p>
+        <p lang="zh-TW">回國前,先到入境大廳1F。</p>
+        <p lang="zh-CN">回国前,先到到达大厅1F。</p>
+      </div>
       <ol class="timeline">
         <li><b>Arrive 30 min earlier</b></li>
         <li><b>Arrivals hall 1F, next to Gate 3</b><p>Free artist makeup, about 20 min</p></li>
@@ -240,6 +253,11 @@ html.print .sheet{box-shadow:none;break-after:page}
     <div class="panel white">
       <p class="eb">Visit</p>
       <h2>Gimhae Int'l Airport,<br><em>Arrivals 1F</em></h2>
+      <div class="ml">
+        <p lang="ja">金海国際空港 国際線 到着ロビー1F</p>
+        <p lang="zh-TW">金海國際機場 國際線入境大廳1F</p>
+        <p lang="zh-CN">金海国际机场 国际线到达大厅1F</p>
+      </div>
       <div class="map">
         <svg viewBox="0 0 400 268" role="img" aria-label="Arrivals hall 1F with the BUSAN MAJI booth next to Gate 3">
           <path d="M14 18 H386 V196 H14 Z" fill="#ffffff" stroke="#141312" stroke-width="1.5"/>
@@ -281,6 +299,11 @@ html.print .sheet{box-shadow:none;break-after:page}
       <div class="top"><span class="lockup"><img src="img/logo_wh.png" alt="JUNGSAEMMOOL" width="516" height="72"><img class="lk-sub" src="img/busan-maji_wh.png" alt="BUSAN MAJI" width="553" height="46"></span></div>
       <div class="drip" aria-hidden="true"><img src="img/cushion-new.webp?v=3" alt="" width="921" height="1125"></div>
       <h1>Your Busan look<br>is <em>on us.</em></h1>
+      <div class="ml">
+        <p lang="ja">ジョンセンムルのアーティストメイクが無料。</p>
+        <p lang="zh-TW">鄭泉水彩妝師免費為你化妝。</p>
+        <p lang="zh-CN">郑泉水化妆师免费为你化妆。</p>
+      </div>
       <div class="cstats"><div><strong>Free</strong><span>Artist makeup</span></div><div><strong>20 min</strong><span>No booking</span></div><div><strong>~20%</strong><span>Roulette coupon</span></div></div>
       <p class="cwhen">2026.11.20 – 2027.01.10 · 09:00 – 21:00<b>GIMHAE INT'L AIRPORT · ARRIVALS 1F</b></p>
     </div>
@@ -292,6 +315,11 @@ html.print .sheet{box-shadow:none;break-after:page}
     <div class="panel white">
       <p class="eb">How it works</p>
       <h2>Four steps,<br><em>about 20 minutes.</em></h2>
+      <div class="ml">
+        <p lang="ja">パスポート提示で、無料メイク約20分。</p>
+        <p lang="zh-TW">出示護照,免費彩妝約20分鐘。</p>
+        <p lang="zh-CN">出示护照,免费彩妆约20分钟。</p>
+      </div>
       <ol class="steps">
         <li><span class="n">1</span><div><b>Artist makeup · FREE</b><p>Show your passport. An artist checks your skin and does your look.</p></div></li>
         <li><span class="n">2</span><div><b>Your product list · FREE</b><p>A QR card lists every product and shade used, in your language.</p></div></li>
@@ -303,6 +331,11 @@ html.print .sheet{box-shadow:none;break-after:page}
     <div class="panel dark">
       <p class="eb">Choose your look</p>
       <h2>Three looks<br>for <em>your trip.</em></h2>
+      <div class="ml">
+        <p lang="ja">旅に合わせて選べる3つのルック。</p>
+        <p lang="zh-TW">三款妝容,配合你的旅程。</p>
+        <p lang="zh-CN">三款妆容,配合你的旅程。</p>
+      </div>
       <div class="looks">
         <figure><img src="img/artist-look-2.webp" alt="" width="600" height="801"><figcaption><small>JS 01</small><b>Artist Signature</b><span>Defined eyes and a polished base. JUNGSAEMMOOL's signature makeup.</span><i>25 MIN</i></figcaption></figure>
         <figure><img src="img/artist-look-3.webp" alt="" width="600" height="801"><figcaption><small>JS 02</small><b>Busan Sunset</b><span>Warm coral cheeks and lips inspired by Gwangalli at sunset.</span><i>20 MIN</i></figcaption></figure>
@@ -319,6 +352,11 @@ html.print .sheet{box-shadow:none;break-after:page}
     <div class="panel white">
       <p class="eb">Beauty Pass</p>
       <h2>Take the look<br><em>home.</em></h2>
+      <div class="ml">
+        <p lang="ja">メイク後のルーレットで最大20%OFF。</p>
+        <p lang="zh-TW">化妝後轉輪盤,最高享8折優惠。</p>
+        <p lang="zh-CN">化妆后转轮盘,最高享8折优惠。</p>
+      </div>
       <div class="pass">
         <div class="side" aria-hidden="true">BEAUTY PASS</div>
         <div class="m"><small>JUNGSAEMMOOL · BUSAN MAJI</small><strong>YOU ✈ PUS</strong><span>Spin the roulette after your makeup and get up to 20% off.</span></div>
