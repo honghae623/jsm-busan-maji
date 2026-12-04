@@ -156,6 +156,14 @@ figcaption{font-size:12px;color:#4a4642;letter-spacing:.06em;text-align:center}
 .std .way b{color:var(--paper)}
 .std .way svg circle,.std .way svg path{stroke:var(--nude)}
 
+
+/* steps removed: spread the remaining blocks evenly down the banner */
+.hello{margin-top:calc(34 * var(--u))}
+.head{margin-top:calc(170 * var(--u))}
+.langs{margin-top:calc(34 * var(--u))}
+.stats{margin-top:calc(150 * var(--u))}
+.spacer{min-height:calc(90 * var(--u))}
+
 /* print: one standee per page at real size (open with #arrivals or #departures) */
 @page{size:600mm 1800mm;margin:0}
 html.solo{--u:1mm}
