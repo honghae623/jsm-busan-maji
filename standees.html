@@ -114,9 +114,8 @@ figcaption{font-size:12px;color:#4a4642;letter-spacing:.06em;text-align:center}
 
 
 /* landing-hero mood: cushion photo top-right fading into ink, row lockup, no vertical 맞이 */
-.std>.bg{position:absolute;top:0;right:0;width:82%;height:calc(860 * var(--u));z-index:0;pointer-events:none}
-.std>.bg img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
-.std>.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--ink) 0,rgba(20,19,18,.82) 30%,rgba(20,19,18,.45) 62%,rgba(20,19,18,.62) 100%),linear-gradient(0deg,var(--ink) 0,rgba(20,19,18,0) 42%)}
+.std>.bg{position:absolute;top:0;right:calc(-18 * var(--u));width:calc(300 * var(--u));aspect-ratio:921/1125;z-index:0;pointer-events:none;filter:drop-shadow(0 calc(30 * var(--u)) calc(60 * var(--u)) rgba(0,0,0,.55))}
+.std>.bg img{display:block;width:100%;height:auto}
 .std>*:not(.bg){position:relative;z-index:1}
 .lockup{flex-direction:row;align-items:flex-end;gap:calc(14 * var(--u))}
 .top img{height:calc(28 * var(--u))}
@@ -125,35 +124,30 @@ figcaption{font-size:12px;color:#4a4642;letter-spacing:.06em;text-align:center}
 .ref .qr{box-shadow:none}
 
 
-/* landing final-section mood: warm beige paper, closing model photo blended top-right, ink type */
-:root{--beige:#f2eae3}
-.std.arr{background:var(--beige);color:var(--ink)}
-.std>.bg{width:74%;height:auto;aspect-ratio:1262/1130;mix-blend-mode:multiply;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%),linear-gradient(180deg,#000 66%,transparent);mask-image:linear-gradient(90deg,transparent,#000 22%),linear-gradient(180deg,#000 66%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
-.std>.bg img{object-position:50% 0;filter:brightness(1.065)}
-.std>.bg::after{content:none}
-.arr .top span{color:#6f6964}
-.top img.lk-sub{opacity:.8}
-.arr .eyebrow{color:var(--nude-deep)}
-.arr .hello p.big{color:var(--ink)}
-.arr .hello p{color:rgba(20,19,18,.7)}
-.arr .head{color:rgba(20,19,18,.82)}
-.arr .head em{color:var(--nude-deep)}
-.arr .langs{color:#4a4642}
-.arr .stats,.arr .stats div+div{border-color:rgba(20,19,18,.2)}
-.arr .stats div:first-child strong{color:var(--nude-deep)}
-.arr .stats span{color:#6f6964}
-.arr .stats .ex{color:var(--nude-deep)}
-.arr .steps small{color:#6f6964}
-.arr .way{background:var(--ink);color:var(--paper)}
-.arr .way span{color:#d6cfc8}
-.arr .way svg circle,.arr .way svg path{stroke:var(--paper)}
-.ref .way{background:var(--nude);color:var(--ink)}
-.ref .way span{color:#4a4642}
-.ref .way svg circle,.ref .way svg path{stroke:var(--ink)}
-.arr .scan p{color:#6f6964}
-.arr .qr{box-shadow:inset 0 0 0 calc(1.2 * var(--u)) rgba(20,19,18,.15)}
-.arr .foot{border-color:rgba(20,19,18,.2)}
-.arr .foot span:last-child{color:var(--nude-deep)}
+
+/* landing hero (e) mood: ink, cushion cut-out top-right, light 300 headline with 500 emphasis, thin-rule stats */
+.top span{color:#8f8882}
+.eyebrow{font-size:calc(12 * var(--u));letter-spacing:.3em;font-weight:500}
+.hello{max-width:calc(270 * var(--u));word-break:keep-all}
+.eyebrow{white-space:nowrap;font-size:calc(10.5 * var(--u));letter-spacing:.2em}
+.head{margin-top:calc(118 * var(--u))}
+.scan{height:calc(236 * var(--u))}
+.hello p{font-size:calc(19 * var(--u));font-weight:300;color:#d6cfc8}
+.hello p.big{font-size:calc(44 * var(--u));font-weight:300;letter-spacing:-.035em;line-height:1.2;color:var(--paper)}
+.head{font-weight:300;letter-spacing:-.035em;line-height:1.2;font-size:calc(60 * var(--u))}
+.arr .head em,.dep .head em{font-weight:500;color:var(--paper)}
+.langs{font-weight:300}
+.arr .stats{border-bottom:0;border-top-color:#3a3734}
+.stats div+div{border-left:0}
+.stats strong{font-weight:300;letter-spacing:-.02em}
+.arr .stats div:first-child strong{color:var(--paper)}
+.stats strong small{font-weight:500;color:var(--nude)}
+.arr .stats span{color:#9e978f}
+.stats .ex{color:var(--nude)}
+.steps .n{font-weight:300;color:var(--nude)}
+.steps b{font-weight:500}
+.foot{font-weight:500;letter-spacing:.22em;font-size:calc(11 * var(--u));color:#8f8882}
+.arr .foot span:last-child{color:var(--nude)}
 
 /* print: one standee per page at real size (open with #arrivals or #departures) */
 @page{size:600mm 1800mm;margin:0}
@@ -175,8 +169,8 @@ html.solo .row{gap:0}
     <!-- ARRIVALS 1F -->
     <figure id="f-arr">
       <section class="std arr" aria-label="Arrivals standee">
-        <div class="bg" aria-hidden="true"><img src="img/final-model.webp" alt="" width="1262" height="1130"></div>
-        <div class="pad top"><span class="lockup"><img src="img/logo_bk.png" alt="JUNGSAEMMOOL" width="516" height="72"><img class="lk-sub" src="img/busan-maji_bk.png" alt="BUSAN MAJI" width="553" height="46"></span><span>PUS</span></div>
+        <div class="bg" aria-hidden="true"><img src="img/cushion-new.webp" alt="" width="921" height="1125"></div>
+        <div class="pad top"><span class="lockup"><img src="img/logo_wh.png" alt="JUNGSAEMMOOL" width="516" height="72"><img class="lk-sub" src="img/busan-maji_wh.png" alt="BUSAN MAJI" width="553" height="46"></span><span>PUS</span></div>
         <div class="pad">
           <p class="eyebrow">ARRIVALS · 到着 · 抵達 · 도착</p>
           <div class="hello">
@@ -220,8 +214,8 @@ html.solo .row{gap:0}
     <!-- DEPARTURES 2F -->
     <figure id="f-dep">
       <section class="std arr" aria-label="Departures standee">
-        <div class="bg" aria-hidden="true"><img src="img/final-model.webp" alt="" width="1262" height="1130"></div>
-        <div class="pad top"><span class="lockup"><img src="img/logo_bk.png" alt="JUNGSAEMMOOL" width="516" height="72"><img class="lk-sub" src="img/busan-maji_bk.png" alt="BUSAN MAJI" width="553" height="46"></span><span>PUS</span></div>
+        <div class="bg" aria-hidden="true"><img src="img/cushion-new.webp" alt="" width="921" height="1125"></div>
+        <div class="pad top"><span class="lockup"><img src="img/logo_wh.png" alt="JUNGSAEMMOOL" width="516" height="72"><img class="lk-sub" src="img/busan-maji_wh.png" alt="BUSAN MAJI" width="553" height="46"></span><span>PUS</span></div>
         <div class="pad">
           <p class="eyebrow">LAST STOP · DEPARTURES · 出発 · 出發 · 출발</p>
           <div class="hello">
@@ -265,8 +259,8 @@ html.solo .row{gap:0}
     <!-- TAX REFUND KIOSK -->
     <figure id="f-ref">
       <section class="std arr ref" aria-label="Tax refund kiosk standee">
-        <div class="bg" aria-hidden="true"><img src="img/final-model.webp" alt="" width="1262" height="1130"></div>
-        <div class="pad top"><span class="lockup"><img src="img/logo_bk.png" alt="JUNGSAEMMOOL" width="516" height="72"><img class="lk-sub" src="img/busan-maji_bk.png" alt="BUSAN MAJI" width="553" height="46"></span><span>PUS</span></div>
+        <div class="bg" aria-hidden="true"><img src="img/cushion-new.webp" alt="" width="921" height="1125"></div>
+        <div class="pad top"><span class="lockup"><img src="img/logo_wh.png" alt="JUNGSAEMMOOL" width="516" height="72"><img class="lk-sub" src="img/busan-maji_wh.png" alt="BUSAN MAJI" width="553" height="46"></span><span>PUS</span></div>
         <div class="pad">
           <p class="eyebrow">TAX REFUND · 税金還付 · 退稅 · 退税 · 택스리펀드</p>
           <div class="hello">
