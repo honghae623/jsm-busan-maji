@@ -100,8 +100,8 @@ async function load(){
     const r=await fetch(API+"?t="+Date.now(),{cache:"no-store"});
     if(r.status===503){apiReady=false;}
     else if(r.ok){apiReady=true;$("fallback").hidden=true;return show(await r.json());}
-  }catch(e){apiReady=false;}
-  $("fallback").hidden=false;
+  }catch(e){}   /* a network blip is not "not set up": keep trying the server on save */
+  $("fallback").hidden=apiReady!==false;   /* manual GitHub copy only when the server says it is not set up */
   try{const r=await fetch(STATIC+"?t="+Date.now(),{cache:"no-store"});show(r.ok?await r.json():null);}catch(e){show(null);}
 }
 const kst=()=>new Date(Date.now()+9*3600e3).toISOString().slice(0,19)+"+09:00";
@@ -115,13 +115,17 @@ document.querySelectorAll("[data-astep]").forEach(b=>b.addEventListener("click",
 $("people").addEventListener("input",est);
 async function save(body){
   const msg=$("msg");msg.className="msg";
-  if(apiReady){
+  /* always try the server first: only fall back to the manual GitHub copy when the server says it is not set up
+     (before, a slow or failed first load left apiReady empty and the save silently went to the manual copy) */
+  if(apiReady!==false){
     const pin=$("pin").value.trim();
     if(!pin){msg.className="msg err";msg.textContent="직원 PIN을 먼저 입력해 주세요.";$("pin").focus();return;}
     msg.textContent="저장 중…";
     try{
       const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.assign({pin},body))});
       const j=await r.json().catch(()=>({}));
+      if(r.status===503&&j.error==="not_configured"){apiReady=false;return save(body);}
+      apiReady=true;$("fallback").hidden=true;
       if(r.ok){try{localStorage.setItem("maji-pin",pin);}catch(e){}msg.className="msg ok";msg.textContent="저장했어요. 랜딩페이지에 바로 보여요.";show(j);}
       else{msg.className="msg err";msg.textContent=j.error==="bad_pin"?"PIN이 맞지 않아요.":j.error==="pin_not_set"?"Vercel에 STATUS_PIN이 아직 설정되지 않았어요.":j.error==="bad_people"?"대기 인원을 입력해 주세요.":"저장하지 못했어요. 잠시 후 다시 눌러 주세요.";}
     }catch(e){msg.className="msg err";msg.textContent="인터넷 연결을 확인해 주세요.";}
