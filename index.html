@@ -249,18 +249,6 @@ section.block{padding-block:88px;border-bottom:1px solid var(--line)}
 .bp-off strong{display:block;font-size:26px;font-weight:700;color:#b98f76;letter-spacing:-.01em;line-height:1.1}
 .bp-off > span{display:block;font-size:11px;color:#6f6964;margin-top:2px}
 .bp-bar{height:34px;margin-top:auto;background:repeating-linear-gradient(90deg,#141312 0 2px,transparent 2px 4px,#141312 4px 5px,transparent 5px 8px,#141312 8px 11px,transparent 11px 13px)}
-@media (max-width:620px){
-  .bp{grid-template-columns:30px minmax(0,1fr)}
-  .bp-main{border-right:0;border-bottom:2px dashed rgba(20,19,18,.25);padding:14px 16px 12px}
-  .bp-title{padding-right:46px}
-  .bp-title strong{font-size:24px;letter-spacing:.16em;padding-left:.16em}
-  .bp-title em{letter-spacing:.16em}
-  .bp-stamp{width:52px;height:52px;right:8px;top:8px}
-  .bp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .bp-stub{grid-column:1 / -1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:10px}
-  .bp-head{grid-column:1 / -1}
-  .bp-bar{grid-column:1 / -1;height:26px}
-  .bp-stub::before,.bp-stub::after{display:none}
 }
 .pass-note{margin-top:10px;font-size:12px;color:var(--muted)}
 /* compact coupon inside step 3 */
@@ -487,6 +475,14 @@ html[lang] .hero.e h1 em{display:block;font-style:normal;font-weight:500;color:v
 @media (prefers-reduced-motion:reduce){.bp-spin{transition-duration:.01s}}
 .bp-wheel svg{display:block;width:100%;height:100%}
 @media (min-width:1000px){.bp-row{width:520px}.bp-row>.bp{width:650px;zoom:.8}.bp-spinbox{width:380px}.bp-row .bp-grid b{font-size:11px;letter-spacing:0}}
+/* PC: roulette + boarding pass bigger and centred on the page (same width as the look cards) */
+@media (min-width:601px){
+.how .coupon-slot{width:min(1040px,100cqw);max-width:none;margin-left:calc((100cqw - min(1040px,100cqw)) / 2)}
+.how .bp-row{width:100%;align-items:center;gap:28px}
+.how .bp-spinbox{width:min(440px,80%)}
+.how .bp-row>.bp{width:min(880px,100%);zoom:1}
+.how .bp-row .bp-grid b{font-size:13px;letter-spacing:.02em}
+}
 /* product card + luggage tag steps on one full-width black band */
 .how .steps li.step-dark{background:#141312;color:#fff;box-shadow:0 0 0 100vmax #141312;clip-path:inset(0 -100vmax)}
 .how .steps li.step-dark+li.step-dark{margin-top:-1px}
@@ -1231,6 +1227,21 @@ document.querySelectorAll(".langs button").forEach(b=>b.addEventListener("click"
     els.forEach(e=>e.classList.add("swap"));
     setTimeout(()=>{codes.forEach(c=>c.textContent=A[i][0]);if(city)city.textContent=A[i][1];els.forEach(e=>e.classList.remove("swap"));},350);
   },1800);
+})();
+
+
+/* small screens: keep the boarding-pass shape and shrink it to fit (no mobile re-layout) */
+(function fitPass(){
+  const pass=document.querySelector(".bp-row .bp"),row=document.querySelector(".bp-row");
+  if(!pass||!row) return;
+  const DW=760;
+  const fit=()=>{
+    const w=row.clientWidth;
+    if(w&&w<DW){pass.style.width=DW+"px";pass.style.zoom=(w/DW).toFixed(4);}
+    else{pass.style.width="";pass.style.zoom="";}
+  };
+  fit();
+  if(window.ResizeObserver) new ResizeObserver(fit).observe(row); else addEventListener("resize",fit);
 })();
 
 /* ===== Scroll animations (PowerPoint-style builds) ===== */
