@@ -54,11 +54,12 @@ h1{margin:22px 0 4px;font-size:26px;font-weight:700;letter-spacing:-.02em}
 <div class="wrap">
   <header><img src="img/logo_wh.png" alt="JUNGSAEMMOOL" width="516" height="72"><a href="desk.html">QR 데스크로</a></header>
   <h1>대기 상태</h1>
-  <p class="sub">대기 인원만 입력하고 저장하면, 예상 대기시간(1명당 약 20분)은 자동으로 계산돼 랜딩페이지에 바로 보여요.</p>
+  <p class="sub">대기 인원만 입력하고 저장하면, 예상 대기시간이 자동으로 계산돼 랜딩페이지에 바로 보여요. (메이크업 1회 약 20분, 근무 아티스트 수만큼 동시에 진행)</p>
 
   <div class="now none" id="now"><small>지금 랜딩에 보이는 상태</small><div class="v"><i></i><span id="nowTxt">불러오는 중…</span></div><div class="t" id="nowT"></div></div>
 
   <div class="people"><label for="people">대기 인원 (명)</label><div><button type="button" data-step="-1" aria-label="한 명 빼기">−</button><input id="people" type="number" min="0" max="99" inputmode="numeric" placeholder="--"><button type="button" data-step="1" aria-label="한 명 더하기">+</button></div><p id="est">예상 대기 --</p></div>
+  <div class="people artists"><label for="artists">근무 중인 아티스트 (명)</label><div><button type="button" data-astep="-1" aria-label="아티스트 한 명 빼기">−</button><input id="artists" type="number" min="1" max="10" inputmode="numeric" value="4"><button type="button" data-astep="1" aria-label="아티스트 한 명 더하기">+</button></div><p>교대로 인원이 바뀔 때만 바꿔 주세요. 이 기기에 기억돼요.</p></div>
   <button type="button" class="save" id="save">저장하기</button>
 
   <div class="grid" role="group" aria-label="대기 상태 바꾸기">
@@ -78,7 +79,7 @@ h1{margin:22px 0 4px;font-size:26px;font-weight:700;letter-spacing:-.02em}
 <script>
 {
 const API="api/status", STATIC="status.json";
-const MIN_PER_PERSON=20;   /* one makeup takes about 20 minutes */
+const MIN_PER_PERSON=20, DEFAULT_ARTISTS=4;   /* one makeup takes about 20 minutes; artists work at the same time */
 const L={open:"대기 없음",busy:"예상 대기 약 {n}분",full:"오늘 접수 마감",closed:"운영시간 외"};
 const $=id=>document.getElementById(id);
 const label=s=>!s||!s.state?"표시 안 함":(s.state==="busy"?L.busy.replace("{n}",s.wait):L[s.state]||s.state);
@@ -104,7 +105,13 @@ async function load(){
   try{const r=await fetch(STATIC+"?t="+Date.now(),{cache:"no-store"});show(r.ok?await r.json():null);}catch(e){show(null);}
 }
 const kst=()=>new Date(Date.now()+9*3600e3).toISOString().slice(0,19)+"+09:00";
-const est=()=>{const raw=$("people").value.trim(),n=parseInt(raw,10);$("est").textContent=raw===""||!(n>=0)?"예상 대기 --":n===0?"예상 대기 없음":"예상 대기 약 "+Math.min(n,99)*MIN_PER_PERSON+"분 ("+Math.min(n,99)+"명 × "+MIN_PER_PERSON+"분)";};
+const artists=()=>Math.max(1,Math.min(10,parseInt($("artists").value,10)||DEFAULT_ARTISTS));
+const calc=n=>Math.ceil(n/artists())*MIN_PER_PERSON;
+const est=()=>{const raw=$("people").value.trim(),n=parseInt(raw,10);$("est").textContent=raw===""||!(n>=0)?"예상 대기 --":n===0?"예상 대기 없음":"예상 대기 약 "+calc(Math.min(n,99))+"분 ("+Math.min(n,99)+"명 · 아티스트 "+artists()+"명 · 1회 "+MIN_PER_PERSON+"분)";};
+try{const a=localStorage.getItem("maji-artists");if(a)$("artists").value=a;}catch(e){}
+const keepArtists=()=>{$("artists").value=artists();try{localStorage.setItem("maji-artists",$("artists").value);}catch(e){}est();};
+$("artists").addEventListener("change",keepArtists);
+document.querySelectorAll("[data-astep]").forEach(b=>b.addEventListener("click",()=>{$("artists").value=artists()+ +b.dataset.astep;keepArtists();}));
 $("people").addEventListener("input",est);
 async function save(body){
   const msg=$("msg");msg.className="msg";
@@ -120,7 +127,7 @@ async function save(body){
     }catch(e){msg.className="msg err";msg.textContent="인터넷 연결을 확인해 주세요.";}
   }else{
     const closing=body.state==="full"||body.state==="closed",p=closing?null:body.people;
-    const v={state:closing?body.state:p>0?"busy":"open",wait:closing?0:p*MIN_PER_PERSON,people:p,updated:kst()};
+    const v={state:closing?body.state:p>0?"busy":"open",wait:closing?0:calc(p),people:p,artists:closing?undefined:artists(),updated:kst()};
     const j=JSON.stringify(v,null,2);
     $("json").textContent=j;$("fallback").hidden=false;
     try{await navigator.clipboard.writeText(j);msg.className="msg ok";msg.textContent="복사했어요. GitHub의 status.json에 붙여넣어 주세요.";}
@@ -130,7 +137,7 @@ async function save(body){
 $("save").addEventListener("click",()=>{
   const raw=$("people").value.trim(),n=parseInt(raw,10);
   if(raw===""||!(n>=0)){$("msg").className="msg err";$("msg").textContent="대기 인원을 입력해 주세요. 없으면 0이에요.";$("people").focus();return;}
-  save({people:Math.min(n,99)});
+  save({people:Math.min(n,99),artists:artists()});
 });
 document.querySelectorAll(".grid button").forEach(b=>b.addEventListener("click",()=>save({state:b.dataset.state})));
 document.querySelectorAll("[data-step]").forEach(b=>b.addEventListener("click",()=>{ const i=$("people"); i.value=Math.max(0,Math.min(99,(parseInt(i.value,10)||0)+ +b.dataset.step)); est(); }));

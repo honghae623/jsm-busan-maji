@@ -1,6 +1,6 @@
 // BUSAN MAJI live wait status.
 // GET  /api/status            -> {state, wait, people, updated}   (public, read by the landing page)
-// POST /api/status {people, pin}            -> saves it; wait = people x MIN_PER_PERSON (staff status page)
+// POST /api/status {people, artists, pin}   -> saves it; wait = ceil(people / artists) x MIN_PER_PERSON (staff status page)
 // POST /api/status {state:"full"|"closed", pin} -> closes for today / outside hours
 //
 // Storage: an Upstash Redis database connected to this Vercel project
@@ -10,8 +10,10 @@
 
 const KEY = "busanmaji:status";
 const STATES = ["open", "busy", "full", "closed"];
-// one makeup takes about 20 minutes, so each person in the queue adds 20 minutes
+// one makeup takes about 20 minutes; several artists work at once (4 by default),
+// so every full round of `artists` people in the queue adds 20 minutes
 const MIN_PER_PERSON = 20;
+const DEFAULT_ARTISTS = 4;
 
 function store() {
   const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
@@ -60,9 +62,11 @@ module.exports = async (req, res) => {
       const n = parseInt(body.people, 10);
       if (!closing && !(n >= 0)) return res.status(400).json({ error: "bad_people" });
       const people = closing ? null : Math.min(n, 99);
+      const a = parseInt(body.artists, 10);
+      const artists = a >= 1 ? Math.min(a, 10) : DEFAULT_ARTISTS;
       const state = closing ? body.state : people > 0 ? "busy" : "open";
-      const wait = closing ? 0 : people * MIN_PER_PERSON;
-      const value = { state, wait, people, updated: kstNow() };
+      const wait = closing ? 0 : Math.ceil(people / artists) * MIN_PER_PERSON;
+      const value = { state, wait, people, artists, updated: kstNow() };
       await redis(["SET", KEY, JSON.stringify(value)]);
       return res.status(200).json(value);
     }
