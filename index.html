@@ -376,6 +376,8 @@ footer .in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 footer b{color:var(--paper-t);letter-spacing:.3em;font-size:14px}
 /* mobile: coupon note shrinks a touch so it stays on one line */
 @media (max-width:600px){footer [data-i18n=foot_note]{font-size:min(13px,calc((100vw - 40px) / 27.5))}}
+/* mobile footer: tighter rows, shorter band */
+@media (max-width:600px){footer{padding-block:16px calc(16px + env(safe-area-inset-bottom,0px))}footer .in{row-gap:8px}}
 
 /* ===== Motion ===== */
 /* Hero: one entrance sequence on load */
