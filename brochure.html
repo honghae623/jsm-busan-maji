@@ -145,7 +145,7 @@ h2 em{font-style:normal;color:var(--nude-deep)}
 .cover .top{position:relative;z-index:1;align-items:flex-start;justify-content:flex-start;margin-left:calc(-5 * var(--u))}
 .cover .lockup img{height:calc(4.4 * var(--u))}
 .cover .lockup img.lk-sub{height:calc(1.7 * var(--u))}
-.drip{position:absolute;top:0;right:calc(3 * var(--u));width:calc(65 * var(--u));filter:drop-shadow(0 calc(5 * var(--u)) calc(9 * var(--u)) rgba(0,0,0,.55))}
+.drip{position:absolute;top:calc(22 * var(--u));right:calc(18 * var(--u));width:calc(63 * var(--u));filter:drop-shadow(0 calc(5 * var(--u)) calc(9 * var(--u)) rgba(0,0,0,.55))}
 .drip img{display:block;width:100%;height:auto}
 .cover .drip+h1{margin-top:calc(80 * var(--u))}
 .cover h1{font-weight:300;font-size:calc(8.2 * var(--u));line-height:1.28;letter-spacing:-.035em;margin-top:calc(3.4 * var(--u))}
@@ -246,6 +246,9 @@ html.mockup .panel:nth-child(3){transform-origin:0 50%;transform:translate3d(cal
 
 .timeline+.handles{margin-top:auto}
 
+/* the landing page's QR product card, under the products */
+.qrcard{display:block;width:100%;height:auto;margin-top:auto;border-radius:calc(2 * var(--u))}
+
 /* print */
 @page{size:297mm 210mm;margin:0}
 html.print{--u:1mm}
@@ -322,7 +325,7 @@ html.print .sheet{box-shadow:none;break-after:page}
 
     <div class="panel dark cover">
       <div class="top"><span class="lockup"><img src="img/logo_wh.png" alt="JUNGSAEMMOOL" width="516" height="72"><img class="lk-sub" src="img/busan-maji_wh.png" alt="BUSAN MAJI" width="553" height="46"></span></div>
-      <div class="drip" aria-hidden="true"><img src="img/cushion-new.webp?v=3" alt="" width="921" height="1125"></div>
+      <div class="drip" aria-hidden="true"><img src="img/cushion-drip.webp" alt="" width="947" height="1122"></div>
       <h1>Your Busan look<br>is <em>on us.</em></h1>
       <div class="ml">
         <p lang="ja">ジョンセンムルのアーティストメイクが無料。</p>
@@ -382,17 +385,13 @@ html.print .sheet{box-shadow:none;break-after:page}
         <p lang="zh-TW">化妝後轉輪盤,最高享8折優惠。</p>
         <p lang="zh-CN">化妆后转轮盘,最高享8折优惠。</p>
       </div>
-      <div class="pass">
-        <div class="side" aria-hidden="true">BEAUTY PASS</div>
-        <div class="m"><small>JUNGSAEMMOOL · BUSAN MAJI</small><strong>YOU ✈ PUS</strong><span>Spin the roulette after your makeup and get up to 20% off.</span></div>
-        <div class="s"><small>UP TO</small><strong>20%</strong><small>OFF</small></div>
-      </div>
       <div class="prods">
         <figure><img src="img/nuder-cushion.jpg" alt="" width="640" height="640"><figcaption>Essential Skin Nuder Cushion<span>₩48,000</span></figcaption></figure>
         <figure><img src="img/hydro-base-prep.jpg" alt="" width="640" height="640"><figcaption>Essential Water Hydro Base Prep<span>₩37,000</span></figcaption></figure>
         <figure><img src="img/glow-toneup-sun.jpg" alt="" width="640" height="640"><figcaption>Masterclass Glow Tone-up Sun<span>₩38,000</span></figcaption></figure>
         <figure><img src="img/glowy-tint.jpg" alt="" width="640" height="640"><figcaption>Lip-pression Glowy Tint<span>₩25,000</span></figcaption></figure>
       </div>
+      <img class="qrcard" src="img/kit-qr-card.webp" alt="Makeup kit card with a QR code to your makeup list" width="882" height="490">
     </div>
   </section>
   <p class="cap">안쪽면 · 참여 방법 / 메이크업 고르기 + 익스프레스 / 쿠폰 · 제품 · 러기지택</p>
