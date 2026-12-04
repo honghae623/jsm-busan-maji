@@ -1,6 +1,6 @@
 // BUSAN MAJI live wait status.
-// GET  /api/status            -> {state, wait, updated}   (public, read by the landing page)
-// POST /api/status {state, wait, pin} -> saves it          (staff status page)
+// GET  /api/status            -> {state, wait, people, updated}   (public, read by the landing page)
+// POST /api/status {state, wait, people, pin} -> saves it          (staff status page)
 //
 // Storage: an Upstash Redis database connected to this Vercel project
 // (Vercel dashboard > Storage > Upstash Redis > Connect). Vercel then sets
@@ -55,7 +55,9 @@ module.exports = async (req, res) => {
       const state = STATES.includes(body.state) ? body.state : null;
       const wait = Math.max(0, Math.min(180, parseInt(body.wait, 10) || 0));
       if (!state) return res.status(400).json({ error: "bad_state" });
-      const value = { state, wait, updated: kstNow() };
+      const n = parseInt(body.people, 10);
+      const people = n >= 0 ? Math.min(n, 99) : null;
+      const value = { state, wait, people, updated: kstNow() };
       await redis(["SET", KEY, JSON.stringify(value)]);
       return res.status(200).json(value);
     }

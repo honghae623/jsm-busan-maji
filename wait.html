@@ -33,6 +33,10 @@ h1{margin:22px 0 4px;font-size:26px;font-weight:700;letter-spacing:-.02em}
 .grid button[aria-pressed="true"]{background:var(--nude);color:var(--ink);border-color:var(--nude)}
 .grid button[aria-pressed="true"] small{color:#4a4642}
 .grid button:focus-visible,.pin input:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+.people{margin-top:22px}.people label,.people p{display:block;margin:0 0 6px;font-size:13px;color:var(--mute)}.people p{margin:6px 0 0}
+.people div{display:grid;grid-template-columns:64px 1fr 64px;gap:10px}
+.people button,.people input{font:inherit;font-size:24px;font-weight:700;min-height:60px;width:100%;border:1px solid var(--line);background:#1d1b19;color:var(--paper);text-align:center}
+.people button{cursor:pointer}
 .pin{margin-top:22px;display:grid;gap:6px}
 .pin label{font-size:13px;color:var(--mute)}
 .pin input{font:inherit;font-size:18px;padding:12px 14px;background:#1d1b19;color:var(--paper);border:1px solid var(--line);letter-spacing:.2em;width:100%}
@@ -50,6 +54,8 @@ h1{margin:22px 0 4px;font-size:26px;font-weight:700;letter-spacing:-.02em}
   <p class="sub">누르는 즉시 랜딩페이지에 표시돼요. 상태가 바뀔 때마다 눌러 주세요.</p>
 
   <div class="now none" id="now"><small>지금 랜딩에 보이는 상태</small><div class="v"><i></i><span id="nowTxt">불러오는 중…</span></div><div class="t" id="nowT"></div></div>
+
+  <div class="people"><label for="people">대기 인원 (명)</label><div><button type="button" data-step="-1" aria-label="한 명 빼기">−</button><input id="people" type="number" min="0" max="99" inputmode="numeric" placeholder="--"><button type="button" data-step="1" aria-label="한 명 더하기">+</button></div><p>인원을 맞춘 뒤 아래 상태를 눌러야 저장돼요.</p></div>
 
   <div class="grid" role="group" aria-label="대기 상태 바꾸기">
     <button type="button" id="s-now" data-state="open" data-wait="0">수속 중<small>대기 없음</small></button>
@@ -82,7 +88,7 @@ $("pin").addEventListener("change",()=>{try{localStorage.setItem("maji-pin",$("p
 
 function show(s){
   const box=$("now");box.className="now "+(s&&s.state?s.state:"none");
-  $("nowTxt").textContent=label(s);
+  $("nowTxt").textContent=label(s)+(s&&s.people!=null&&(s.state==="open"||s.state==="busy")?" · "+s.people+"명":"");
   $("nowT").textContent=s&&s.updated?ago(s.updated):"";
   document.querySelectorAll(".grid button").forEach(b=>b.setAttribute("aria-pressed",String(!!s&&b.dataset.state===s.state&&+b.dataset.wait===+(s.wait||0))));
 }
@@ -98,24 +104,28 @@ async function load(){
 const kst=()=>new Date(Date.now()+9*3600e3).toISOString().slice(0,19)+"+09:00";
 document.querySelectorAll(".grid button").forEach(b=>b.addEventListener("click",async()=>{
   const state=b.dataset.state,wait=+b.dataset.wait,msg=$("msg");
+  const live=state==="open"||state==="busy",raw=$("people").value.trim();
+  const people=!live?null:wait===0?0:raw===""?null:Math.max(0,Math.min(99,parseInt(raw,10)||0));
+  if(state==="open") $("people").value=0;
   msg.className="msg";
   if(apiReady){
     const pin=$("pin").value.trim();
     if(!pin){msg.className="msg err";msg.textContent="직원 PIN을 먼저 입력해 주세요.";$("pin").focus();return;}
     msg.textContent="저장 중…";
     try{
-      const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({state,wait,pin})});
+      const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({state,wait,people,pin})});
       const j=await r.json().catch(()=>({}));
       if(r.ok){try{localStorage.setItem("maji-pin",pin);}catch(e){}msg.className="msg ok";msg.textContent="저장했어요. 랜딩페이지에 바로 보여요.";show(j);}
       else{msg.className="msg err";msg.textContent=j.error==="bad_pin"?"PIN이 맞지 않아요.":j.error==="pin_not_set"?"Vercel에 STATUS_PIN이 아직 설정되지 않았어요.":"저장하지 못했어요. 잠시 후 다시 눌러 주세요.";}
     }catch(e){msg.className="msg err";msg.textContent="인터넷 연결을 확인해 주세요.";}
   }else{
-    const j=JSON.stringify({state,wait,updated:kst()},null,2);
+    const j=JSON.stringify({state,wait,people,updated:kst()},null,2);
     $("json").textContent=j;$("fallback").hidden=false;
     try{await navigator.clipboard.writeText(j);msg.className="msg ok";msg.textContent="복사했어요. GitHub의 status.json에 붙여넣어 주세요.";}
     catch(e){msg.className="msg err";msg.textContent="자동 복사가 안 됐어요. 아래 내용을 직접 복사해 주세요.";}
   }
 }));
+document.querySelectorAll("[data-step]").forEach(b=>b.addEventListener("click",()=>{ const i=$("people"); i.value=Math.max(0,Math.min(99,(parseInt(i.value,10)||0)+ +b.dataset.step)); }));
 load();setInterval(load,30000);
 }
 </script>
