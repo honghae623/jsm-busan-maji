@@ -54,7 +54,7 @@ h1{margin:22px 0 4px;font-size:26px;font-weight:700;letter-spacing:-.02em}
 <div class="wrap">
   <header><img src="img/logo_wh.png" alt="JUNGSAEMMOOL" width="516" height="72"><a href="desk.html">QR 데스크로</a></header>
   <h1>대기 상태</h1>
-  <p class="sub">대기 인원만 입력하고 저장하면, 예상 대기시간이 자동으로 계산돼 랜딩페이지에 바로 보여요. (메이크업 1회 약 20분, 근무 아티스트 수만큼 동시에 진행)</p>
+  <p class="sub">대기 인원만 입력하고 저장하면, 예상 대기시간이 자동으로 계산돼 랜딩페이지에 바로 보여요. (메이크업 1회 약 10분, 근무 아티스트 수만큼 동시에 진행)</p>
 
   <div class="now none" id="now"><small>지금 랜딩에 보이는 상태</small><div class="v"><i></i><span id="nowTxt">불러오는 중…</span></div><div class="t" id="nowT"></div></div>
 
@@ -79,7 +79,7 @@ h1{margin:22px 0 4px;font-size:26px;font-weight:700;letter-spacing:-.02em}
 <script>
 {
 const API="api/status", STATIC="status.json";
-const MIN_PER_PERSON=20, DEFAULT_ARTISTS=4;   /* one makeup takes about 20 minutes; artists work at the same time */
+const MIN_PER_PERSON=10, DEFAULT_ARTISTS=4;   /* one makeup slot is counted as about 10 minutes; artists work at the same time */
 const L={open:"대기 없음",busy:"예상 대기 약 {n}분",full:"오늘 접수 마감",closed:"운영시간 외"};
 const $=id=>document.getElementById(id);
 const label=s=>!s||!s.state?"표시 안 함":(s.state==="busy"?L.busy.replace("{n}",s.wait):L[s.state]||s.state);

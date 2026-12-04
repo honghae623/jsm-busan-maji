@@ -10,9 +10,9 @@
 
 const KEY = "busanmaji:status";
 const STATES = ["open", "busy", "full", "closed"];
-// one makeup takes about 20 minutes; several artists work at once (4 by default),
-// so every full round of `artists` people in the queue adds 20 minutes
-const MIN_PER_PERSON = 20;
+// one makeup slot is counted as about 10 minutes; several artists work at once (4 by default),
+// so every full round of `artists` people in the queue adds 10 minutes
+const MIN_PER_PERSON = 10;
 const DEFAULT_ARTISTS = 4;
 
 function store() {
