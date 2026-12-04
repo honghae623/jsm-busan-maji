@@ -252,7 +252,7 @@ section.block{padding-block:88px;border-bottom:1px solid var(--line)}
 }
 .pass-note{margin-top:10px;font-size:12px;color:var(--muted)}
 /* notes under the roulette and under the boarding pass: right-aligned, same muted colour */
-.steps .roul-note{align-self:stretch;margin:4px 0 0;text-align:right;color:var(--muted)}
+.steps .roul-note{align-self:stretch;width:auto;margin:-10px 0 0;text-align:right;color:var(--muted)}
 .steps .bp-row+.pass-note{text-align:right;margin-top:14px;color:var(--muted)}
 @media (max-width:600px){.steps .roul-note,.steps .bp-row+.pass-note{font-size:11px}}
 /* compact coupon inside step 3 */
@@ -486,6 +486,7 @@ html[lang] .hero.e h1 em{display:block;font-style:normal;font-weight:500;color:v
 .how .bp-spinbox{width:min(440px,80%)}
 .how .bp-row>.bp{width:min(880px,100%);zoom:1}
 .how .bp-row+.pass-note{width:min(880px,100%);margin-inline:auto}
+.how .bp-row>.roul-note{align-self:center;width:min(880px,100%)}
 .how .bp-row .bp-grid b{font-size:13px;letter-spacing:.02em}
 }
 /* product card + luggage tag steps on one full-width black band */
@@ -677,7 +678,7 @@ html[lang] .hero.e h1 em{display:block;font-style:normal;font-weight:500;color:v
           <li><span class="n">3</span><div><h3><span data-i18n="s3_t"></span><span class="tag nude" data-cfg="discountTag"></span></h3><p data-i18n="s3_d"></p>
             <div class="coupon-slot">
           <div class="bp-row">
-          <div class="bp-spinbox"><button type="button" class="bp-wheel" id="bpSpin" aria-label="Spin the roulette"><svg id="bpWheel" viewBox="-110 -110 220 220" aria-hidden="true"></svg></button><p class="roul-note" data-i18n="roul_note"></p></div>
+          <div class="bp-spinbox"><button type="button" class="bp-wheel" id="bpSpin" aria-label="Spin the roulette"><svg id="bpWheel" viewBox="-110 -110 220 220" aria-hidden="true"></svg></button></div><p class="roul-note" data-i18n="roul_note"></p>
           <div class="bp" aria-label="Boarding pass coupon">
             <div class="bp-side" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span>BOARDING PASS</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15.5v-2l-8-5V3.6c0-.9-.7-1.6-1.5-1.6S10 2.7 10 3.6v4.9l-8 5v2l8-2.5v5.5L8 20v1.5l3.5-1 3.5 1V20l-2-1.5V13z" transform="rotate(90 12 12)"/></svg></div>
             <div class="bp-main">
