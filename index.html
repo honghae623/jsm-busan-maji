@@ -569,6 +569,10 @@ html[lang] .hero.e h1 em{display:block;font-style:normal;font-weight:500;color:v
 .how .kit-show .card-beam{display:none}
 @keyframes phoneMove{0%{opacity:0;transform:translate(var(--dx,0px),var(--dy,0px)) scale(var(--ds,.62))}5%,40%{opacity:1;transform:translate(var(--dx,0px),var(--dy,0px)) scale(var(--ds,.62))}56%,100%{opacity:1;transform:none}}
 @media (max-width:600px){.how .kit-show{margin-top:76px;--ds:.5}}
+/* QR scan plays a bit faster (8s -> 6s) */
+.how .kit-show :is(.qr-card,.phone-shot,.scan-cam,.qr,.frame,.beam,.card-beam,.hit){animation-duration:6s}
+/* PC: card + phone centred on the page like the looks and the roulette */
+@media (min-width:601px){.how .kit-show{width:min(1040px,100cqw);margin-left:calc((100cqw - min(1040px,100cqw)) / 2)}}
 /* looks stacked vertically: photo on the left, description on the right */
 .how .art-looks{grid-template-columns:minmax(0,1fr);gap:14px}
 .how .art-looks figure{display:grid;grid-template-columns:220px minmax(0,1fr);grid-template-rows:1fr auto auto auto auto 1fr;column-gap:22px}
