@@ -204,6 +204,31 @@ figcaption{font-size:12px;color:#4a4642;letter-spacing:.06em;text-align:center}
 .scan{justify-content:center;grid-template-columns:calc(190 * var(--u)) auto}
 .foot{justify-content:center;column-gap:calc(28 * var(--u))}
 
+/* artist looks in the middle (same three as the landing) */
+.looks{margin-top:calc(48 * var(--u));display:grid;grid-template-columns:repeat(3,calc(150 * var(--u)));justify-content:center;column-gap:calc(18 * var(--u))}
+.lk{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
+.lk img{display:block;width:100%;aspect-ratio:4/5;height:auto;object-fit:cover;object-position:50% 18%;border-radius:calc(4 * var(--u))}
+.lk-no{margin-top:calc(12 * var(--u));font-size:calc(13 * var(--u));font-weight:700;letter-spacing:.14em;color:var(--nude)}
+.lk b{margin-top:calc(4 * var(--u));font-size:calc(17 * var(--u));font-weight:500;color:var(--paper);white-space:nowrap}
+.lk-t{margin-top:calc(4 * var(--u));font-size:calc(12 * var(--u));font-weight:700;letter-spacing:.14em;color:#9e978f}
+/* make room */
+.hello{height:calc(218 * var(--u))}
+.hello p.big{font-size:calc(52 * var(--u))}
+.hello p{font-size:calc(22 * var(--u))}
+.head{font-size:calc(66 * var(--u));margin-top:calc(56 * var(--u))}
+.langs{font-size:calc(19.5 * var(--u));margin-top:calc(24 * var(--u))}
+.stats{margin-top:calc(48 * var(--u))}
+.spacer{min-height:0}
+.scan{height:calc(215 * var(--u))}
+
+/* fit pass 2 */
+.looks{margin-top:calc(36 * var(--u));grid-template-columns:repeat(3,calc(140 * var(--u)))}
+.stats{margin-top:calc(36 * var(--u))}
+.stats div,.stats div+div{padding-top:calc(16 * var(--u));padding-bottom:0}
+.stats span{font-size:calc(14 * var(--u));margin-top:calc(8 * var(--u))}
+.way{height:calc(140 * var(--u))}
+.scan{height:calc(262 * var(--u))}
+
 /* print: one standee per page at real size (open with #arrivals or #departures) */
 @page{size:600mm 1800mm;margin:0}
 html.solo{--u:1mm}
@@ -239,6 +264,11 @@ html.solo .row{gap:0}
             <p lang="zh-TW">抵達後的第一個妝容,交給我們。</p>
             <p lang="zh-CN">落地后的第一个妆容,交给我们。</p>
             <p lang="ko">첫 메이크업은 저희가 할게요.</p>
+          </div>
+          <div class="looks">
+            <div class="lk"><img src="img/artist-look-2.webp" alt="" width="600" height="801"><span class="lk-no">JS 01</span><b>Artist Signature</b><span class="lk-t">25 MIN</span></div>
+            <div class="lk"><img src="img/artist-look-3.webp" alt="" width="600" height="801"><span class="lk-no">JS 02</span><b>Busan Sunset</b><span class="lk-t">20 MIN</span></div>
+            <div class="lk"><img src="img/artist-look-1.webp" alt="" width="600" height="801"><span class="lk-no">JS 03</span><b>Nuder Glow</b><span class="lk-t">15 MIN</span></div>
           </div>
           <div class="stats">
             <div><strong>FREE</strong><span>Artist makeup<br>無料 · 免費 · 무료</span></div>
@@ -279,6 +309,11 @@ html.solo .row{gap:0}
             <p lang="zh-CN">下次来釜山,一落地就拥有清透妆容。</p>
             <p lang="ko">다음 부산 여행은 도착하자마자 맑은 얼굴로.</p>
           </div>
+          <div class="looks">
+            <div class="lk"><img src="img/artist-look-2.webp" alt="" width="600" height="801"><span class="lk-no">JS 01</span><b>Artist Signature</b><span class="lk-t">25 MIN</span></div>
+            <div class="lk"><img src="img/artist-look-3.webp" alt="" width="600" height="801"><span class="lk-no">JS 02</span><b>Busan Sunset</b><span class="lk-t">20 MIN</span></div>
+            <div class="lk"><img src="img/artist-look-1.webp" alt="" width="600" height="801"><span class="lk-no">JS 03</span><b>Nuder Glow</b><span class="lk-t">15 MIN</span></div>
+          </div>
           <div class="stats">
             <div><strong>FREE</strong><span>Artist makeup<br>無料 · 免費 · 무료</span></div>
             <div><strong>1F</strong><span>Arrivals hall<br>到着ロビー · 入境大廳 · 도착층</span></div>
@@ -317,6 +352,11 @@ html.solo .row{gap:0}
             <p lang="zh-TW">下次來釜山,第一個妝容免費交給我們。</p>
             <p lang="zh-CN">下次来釜山,第一个妆容免费交给我们。</p>
             <p lang="ko">다음 부산 여행, 첫 메이크업은 무료로 해드려요.</p>
+          </div>
+          <div class="looks">
+            <div class="lk"><img src="img/artist-look-2.webp" alt="" width="600" height="801"><span class="lk-no">JS 01</span><b>Artist Signature</b><span class="lk-t">25 MIN</span></div>
+            <div class="lk"><img src="img/artist-look-3.webp" alt="" width="600" height="801"><span class="lk-no">JS 02</span><b>Busan Sunset</b><span class="lk-t">20 MIN</span></div>
+            <div class="lk"><img src="img/artist-look-1.webp" alt="" width="600" height="801"><span class="lk-no">JS 03</span><b>Nuder Glow</b><span class="lk-t">15 MIN</span></div>
           </div>
           <div class="stats">
             <div><strong>FREE</strong><span>Artist makeup<br>無料 · 免費 · 무료</span></div>
