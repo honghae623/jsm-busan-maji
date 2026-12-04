@@ -1248,6 +1248,13 @@ document.querySelectorAll(".langs button").forEach(b=>b.addEventListener("click"
 
 
 /* small screens: keep the boarding-pass shape and shrink it to fit (no mobile re-layout) */
+/* map: on PC open the Naver Map share link (place pinned); mobile keeps the address search, which pins in the app */
+(function mapLink(){
+  const a=document.querySelector(".map-link"); if(!a) return;
+  const MOBILE=a.getAttribute("href"), PC="https://naver.me/GNRjwFwb", mq=matchMedia("(min-width:601px)");
+  const set=()=>a.setAttribute("href",mq.matches?PC:MOBILE);
+  set(); mq.addEventListener?mq.addEventListener("change",set):mq.addListener(set);
+})();
 (function fitPass(){
   const pass=document.querySelector(".bp-row .bp"),row=document.querySelector(".bp-row");
   if(!pass||!row) return;
