@@ -280,11 +280,10 @@ figcaption{font-size:12px;color:#4a4642;letter-spacing:.06em;text-align:center}
 .hello{margin-top:calc(92 * var(--u));height:calc(132 * var(--u))}
 .head{margin-top:calc(52 * var(--u))}
 
-/* date big at the top */
-.std .top .date{margin:calc(26 * var(--u)) 0 0;display:flex;flex-direction:column;align-items:center;gap:calc(6 * var(--u));text-align:center}
-.std .top .date b{font-size:calc(40 * var(--u));line-height:1.2;font-weight:700;letter-spacing:.02em;color:#fff}
-.std .top .date i{font-style:normal;font-size:calc(22 * var(--u));line-height:1.2;font-weight:500;letter-spacing:.12em;color:var(--nude)}
-.hello{margin-top:calc(56 * var(--u))}
+/* date big, under the looks */
+.std .date{margin:calc(40 * var(--u)) 0 0;display:flex;flex-direction:column;align-items:center;gap:calc(6 * var(--u));text-align:center}
+.std .date b{font-size:calc(40 * var(--u));line-height:1.2;font-weight:700;letter-spacing:.02em;color:#fff}
+.std .date i{font-style:normal;font-size:calc(22 * var(--u));line-height:1.2;font-weight:500;letter-spacing:.12em;color:var(--nude)}
 /* print: one standee per page at real size (open with #arrivals or #departures) */
 @page{size:600mm 1800mm;margin:0}
 html.solo{--u:1mm}
@@ -305,7 +304,7 @@ html.solo .row{gap:0}
     <!-- ARRIVALS 1F -->
     <figure id="f-arr">
       <section class="std arr" aria-label="Arrivals standee">
-        <div class="pad top"><span class="lockup"><img src="img/logo_wh.png" alt="JUNGSAEMMOOL" width="516" height="72"><img class="lk-sub" src="img/busan-maji_wh.png" alt="BUSAN MAJI" width="553" height="46"></span><p class="date"><b>2026.11.20 – 2027.01.10</b><i>09:00 – 21:00</i></p></div>
+        <div class="pad top"><span class="lockup"><img src="img/logo_wh.png" alt="JUNGSAEMMOOL" width="516" height="72"><img class="lk-sub" src="img/busan-maji_wh.png" alt="BUSAN MAJI" width="553" height="46"></span></div>
         <div class="pad">
           <div class="hello">
             <p class="big one">Welcome to Busan.</p>
@@ -316,6 +315,7 @@ html.solo .row{gap:0}
             <div class="lk"><img src="img/artist-look-3.webp" alt="" width="600" height="801"><div class="lk-x"><span class="lk-no">JS 02</span><b>Busan Sunset</b><span class="lk-d">Warm coral cheeks and lips, Gwangalli at sunset.</span><span class="lk-t">20 MIN</span></div></div>
             <div class="lk"><img src="img/artist-look-1.webp" alt="" width="600" height="801"><div class="lk-x"><span class="lk-no">JS 03</span><b>Nuder Glow</b><span class="lk-d">Flight-tired skin, sheer and clear like bare skin.</span><span class="lk-t">15 MIN</span></div></div>
           </div>
+          <p class="date"><b>2026.11.20 – 2027.01.10</b><i>09:00 – 21:00</i></p>
           <div class="stats">
             <div><strong>FREE</strong><span>Artist makeup<br>無料 · 免費 · 무료</span></div>
             <div><strong>20′</strong><span>About 20 min · 약 20분<br><b class="ex">No time? 3-min Express + 2 samples</b></span></div>
@@ -339,7 +339,7 @@ html.solo .row{gap:0}
     <!-- DEPARTURES 2F -->
     <figure id="f-dep">
       <section class="std arr" aria-label="Departures standee">
-        <div class="pad top"><span class="lockup"><img src="img/logo_wh.png" alt="JUNGSAEMMOOL" width="516" height="72"><img class="lk-sub" src="img/busan-maji_wh.png" alt="BUSAN MAJI" width="553" height="46"></span><p class="date"><b>2026.11.20 – 2027.01.10</b><i>09:00 – 21:00</i></p></div>
+        <div class="pad top"><span class="lockup"><img src="img/logo_wh.png" alt="JUNGSAEMMOOL" width="516" height="72"><img class="lk-sub" src="img/busan-maji_wh.png" alt="BUSAN MAJI" width="553" height="46"></span></div>
         <div class="pad">
           <div class="hello">
             <p class="big">See you<br>again, Busan.</p>
@@ -350,6 +350,7 @@ html.solo .row{gap:0}
             <div class="lk"><img src="img/artist-look-3.webp" alt="" width="600" height="801"><div class="lk-x"><span class="lk-no">JS 02</span><b>Busan Sunset</b><span class="lk-d">Warm coral cheeks and lips, Gwangalli at sunset.</span><span class="lk-t">20 MIN</span></div></div>
             <div class="lk"><img src="img/artist-look-1.webp" alt="" width="600" height="801"><div class="lk-x"><span class="lk-no">JS 03</span><b>Nuder Glow</b><span class="lk-d">Flight-tired skin, sheer and clear like bare skin.</span><span class="lk-t">15 MIN</span></div></div>
           </div>
+          <p class="date"><b>2026.11.20 – 2027.01.10</b><i>09:00 – 21:00</i></p>
           <div class="stats">
             <div><strong>FREE</strong><span>Artist makeup<br>無料 · 免費 · 무료</span></div>
             <div><strong>1F</strong><span>Arrivals hall<br>到着ロビー · 入境大廳 · 도착층</span></div>
@@ -373,7 +374,7 @@ html.solo .row{gap:0}
     <!-- TAX REFUND KIOSK -->
     <figure id="f-ref">
       <section class="std arr ref" aria-label="Tax refund kiosk standee">
-        <div class="pad top"><span class="lockup"><img src="img/logo_wh.png" alt="JUNGSAEMMOOL" width="516" height="72"><img class="lk-sub" src="img/busan-maji_wh.png" alt="BUSAN MAJI" width="553" height="46"></span><p class="date"><b>2026.11.20 – 2027.01.10</b><i>09:00 – 21:00</i></p></div>
+        <div class="pad top"><span class="lockup"><img src="img/logo_wh.png" alt="JUNGSAEMMOOL" width="516" height="72"><img class="lk-sub" src="img/busan-maji_wh.png" alt="BUSAN MAJI" width="553" height="46"></span></div>
         <div class="pad">
           <div class="hello">
             <p class="big">Tax refund<br>done?</p>
@@ -384,6 +385,7 @@ html.solo .row{gap:0}
             <div class="lk"><img src="img/artist-look-3.webp" alt="" width="600" height="801"><div class="lk-x"><span class="lk-no">JS 02</span><b>Busan Sunset</b><span class="lk-d">Warm coral cheeks and lips, Gwangalli at sunset.</span><span class="lk-t">20 MIN</span></div></div>
             <div class="lk"><img src="img/artist-look-1.webp" alt="" width="600" height="801"><div class="lk-x"><span class="lk-no">JS 03</span><b>Nuder Glow</b><span class="lk-d">Flight-tired skin, sheer and clear like bare skin.</span><span class="lk-t">15 MIN</span></div></div>
           </div>
+          <p class="date"><b>2026.11.20 – 2027.01.10</b><i>09:00 – 21:00</i></p>
           <div class="stats">
             <div><strong>FREE</strong><span>Artist makeup<br>無料 · 免費 · 무료</span></div>
             <div><strong>1F</strong><span>Arrivals hall<br>到着ロビー · 入境大廳 · 도착층</span></div>
