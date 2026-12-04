@@ -630,6 +630,8 @@ html[lang] .hero.e h1 em{display:block;font-style:normal;font-weight:500;color:v
 .how .tag3d{background:none;margin:calc(22px + 9%) 0 calc(6px + 9%)}
 .how .tag3d::before{content:"";position:absolute;inset:-20% 0;background:#f4f0ec;border-radius:6px}
 .how .tag3d .hint{bottom:calc(-20% + 12px);color:#6f6964}
+/* PC: 3D tag panel bigger (840 -> 1040px) and centred on the page like the sections above */
+@media (min-width:601px){.how .tag3d{max-width:none;width:min(1040px,100cqw);margin-left:calc((100cqw - min(1040px,100cqw)) / 2);margin-right:0}}
 </style>
 
 <header>
