@@ -251,6 +251,10 @@ section.block{padding-block:88px;border-bottom:1px solid var(--line)}
 .bp-bar{height:34px;margin-top:auto;background:repeating-linear-gradient(90deg,#141312 0 2px,transparent 2px 4px,#141312 4px 5px,transparent 5px 8px,#141312 8px 11px,transparent 11px 13px)}
 }
 .pass-note{margin-top:10px;font-size:12px;color:var(--muted)}
+/* notes under the roulette and under the boarding pass: right-aligned, same muted colour */
+.steps .roul-note{align-self:stretch;margin:4px 0 0;text-align:right;color:var(--muted)}
+.steps .bp-row+.pass-note{text-align:right;margin-top:14px;color:var(--muted)}
+@media (max-width:600px){.steps .roul-note,.steps .bp-row+.pass-note{font-size:11px}}
 /* compact coupon inside step 3 */
 .coupon-slot{margin-top:16px;max-width:720px}
 .pass.mini{grid-template-columns:1fr 104px}
@@ -481,6 +485,7 @@ html[lang] .hero.e h1 em{display:block;font-style:normal;font-weight:500;color:v
 .how .bp-row{width:100%;align-items:center;gap:28px}
 .how .bp-spinbox{width:min(440px,80%)}
 .how .bp-row>.bp{width:min(880px,100%);zoom:1}
+.how .bp-row+.pass-note{width:min(880px,100%);margin-inline:auto}
 .how .bp-row .bp-grid b{font-size:13px;letter-spacing:.02em}
 }
 /* product card + luggage tag steps on one full-width black band */
@@ -672,7 +677,7 @@ html[lang] .hero.e h1 em{display:block;font-style:normal;font-weight:500;color:v
           <li><span class="n">3</span><div><h3><span data-i18n="s3_t"></span><span class="tag nude" data-cfg="discountTag"></span></h3><p data-i18n="s3_d"></p>
             <div class="coupon-slot">
           <div class="bp-row">
-          <div class="bp-spinbox"><button type="button" class="bp-wheel" id="bpSpin" aria-label="Spin the roulette"><svg id="bpWheel" viewBox="-110 -110 220 220" aria-hidden="true"></svg></button></div>
+          <div class="bp-spinbox"><button type="button" class="bp-wheel" id="bpSpin" aria-label="Spin the roulette"><svg id="bpWheel" viewBox="-110 -110 220 220" aria-hidden="true"></svg></button><p class="roul-note" data-i18n="roul_note"></p></div>
           <div class="bp" aria-label="Boarding pass coupon">
             <div class="bp-side" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span>BOARDING PASS</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15.5v-2l-8-5V3.6c0-.9-.7-1.6-1.5-1.6S10 2.7 10 3.6v4.9l-8 5v2l8-2.5v5.5L8 20v1.5l3.5-1 3.5 1V20l-2-1.5V13z" transform="rotate(90 12 12)"/></svg></div>
             <div class="bp-main">
@@ -872,7 +877,7 @@ en:{
  s3_t:"Spin for 5–20% off",s3_d:"After your makeup, spin the roulette at the booth for a discount coupon. Use it when you pay at the BUSAN MAJI counter.",
  pass_from:"From",pass_from_v:"Anywhere",pass_to:"To",pass_gate:"Gate",pass_gate_v:"Arrivals 1F",pass_seat:"Seat",pass_seat_v:"Artist chair",pass_class:"Class",
  pass_off:"",
- pass_note:"Spin the roulette after your makeup. One spin and one coupon per person, valid during the event period. The coupon comes off the Korean store price.", st_cpn:"Roulette coupon",st_upto:"UP TO",
+ roul_note:"One roulette spin per person after your makeup",pass_note:"One coupon per person. Valid only at the MAJI booth during the event period", st_cpn:"Roulette coupon",st_upto:"UP TO",
  looks_eyebrow:"Today's arrivals board",looks_title:"Choose your look",looks_sub:"Pick one, or let the artist choose what suits your skin and your trip.",
  col_look:"Look",col_time:"Time",col_status:"Status",status:"Boarding",
  look1:"Flight-tired skin, made sheer and clear like bare skin.",
@@ -931,7 +936,7 @@ ja:{
  s3_t:"ルーレットで最大20%オフ",s3_d:"メイク後にブースでルーレットを回すと、割引クーポンが当たります。BUSAN MAJIカウンターでのお会計時にご利用ください。",
  pass_from:"出発",pass_from_v:"あなたの街",pass_to:"到着",pass_gate:"ゲート",pass_gate_v:"到着ロビー1F",pass_seat:"座席",pass_seat_v:"アーティストチェア",pass_class:"クラス",
  pass_off:"",
- pass_note:"メイク後にルーレットを1回。クーポンはお一人様1枚、イベント期間中有効。韓国の店頭価格からさらに割引。", st_cpn:"ルーレットクーポン",st_upto:"最大",
+ roul_note:"メイク後、お一人様1回ルーレットに挑戦できます",pass_note:"クーポンはお一人様1枚、イベント期間中MAJIブースでのみご利用いただけます", st_cpn:"ルーレットクーポン",st_upto:"最大",
  looks_eyebrow:"本日の到着案内板",looks_title:"メイクを選ぶ",looks_sub:"お好きなメイクを選ぶか、肌と旅に合わせてアーティストにお任せください。",
  col_look:"メイク",col_time:"所要時間",col_status:"状況",status:"案内中",
  look1:"長いフライトで疲れた肌を、素肌のように薄く澄んだ肌に。",
@@ -990,7 +995,7 @@ ja:{
  s3_t:"轉盤抽最高20%折扣",s3_d:"化妝後在攤位轉動輪盤,可抽中折扣優惠券。請於BUSAN MAJI櫃檯結帳時使用。",
  pass_from:"出發",pass_from_v:"你的城市",pass_to:"抵達",pass_gate:"登機門",pass_gate_v:"入境大廳1F",pass_seat:"座位",pass_seat_v:"彩妝師座椅",pass_class:"艙等",
  pass_off:"",
- pass_note:"化妝後轉一次輪盤。每人限一張優惠券,活動期間有效。在韓國當地價格上再折扣。", st_cpn:"轉盤優惠券",st_upto:"最高",
+ roul_note:"化妝後每人可轉一次輪盤",pass_note:"每人限一張,活動期間內僅限 MAJI 攤位使用", st_cpn:"轉盤優惠券",st_upto:"最高",
  looks_eyebrow:"今日入境看板",looks_title:"選擇你的妝容",looks_sub:"自己挑選,或交給彩妝師依膚況與行程決定。",
  col_look:"妝容",col_time:"時間",col_status:"狀態",status:"服務中",
  look1:"長途飛行後疲憊的肌膚,如素肌般輕薄透亮。",
@@ -1049,7 +1054,7 @@ ja:{
  s3_t:"转盘抽最高20%折扣",s3_d:"化妆后在展位转动转盘,可抽中折扣优惠券。请在BUSAN MAJI柜台结账时使用。",
  pass_from:"出发",pass_from_v:"你的城市",pass_to:"到达",pass_gate:"登机口",pass_gate_v:"到达大厅1F",pass_seat:"座位",pass_seat_v:"化妆师座椅",pass_class:"舱位",
  pass_off:"",
- pass_note:"化妆后转一次转盘。每人限一张优惠券,活动期间有效。在韩国当地价格上再打折。", st_cpn:"转盘优惠券",st_upto:"最高",
+ roul_note:"化妆后每人可转一次转盘",pass_note:"每人限一张,活动期间内仅限 MAJI 展位使用", st_cpn:"转盘优惠券",st_upto:"最高",
  looks_eyebrow:"今日到达看板",looks_title:"选择你的妆容",looks_sub:"自己挑选,或交给化妆师根据肤质和行程决定。",
  col_look:"妆容",col_time:"时间",col_status:"状态",status:"服务中",
  look1:"长途飞行后疲惫的肌肤,如素肌般轻薄透亮。",
@@ -1108,7 +1113,7 @@ ko:{
  s3_t:"룰렛 돌리고 최대 20% 할인",s3_d:"메이크업 후 부스에서 룰렛을 돌리면 할인 쿠폰을 받아요. BUSAN MAJI 카운터에서 결제 시 사용하세요.",
  pass_from:"출발",pass_from_v:"당신의 도시",pass_to:"도착",pass_gate:"게이트",pass_gate_v:"도착층 1F",pass_seat:"좌석",pass_seat_v:"아티스트 체어",pass_class:"클래스",
  pass_off:"",
- pass_note:"메이크업 후 룰렛 1회. 쿠폰은 1인 1매, 이벤트 기간 내 사용 가능. 한국 현지가에서 한 번 더 할인돼요.", st_cpn:"룰렛 쿠폰",st_upto:"최대",
+ roul_note:"메이크업 후 1인 1회 룰렛 가능",pass_note:"1인 1매, 이벤트 기간 내 MAJI부스에서만 사용 가능", st_cpn:"룰렛 쿠폰",st_upto:"최대",
  looks_eyebrow:"오늘의 도착 안내판",looks_title:"메이크업 고르기",looks_sub:"직접 고르거나, 피부와 여행에 맞게 아티스트에게 맡겨주세요.",
  col_look:"메이크업",col_time:"소요 시간",col_status:"상태",status:"진행 중",
  look1:"긴 비행으로 지친 피부를 맨살처럼 얇고 맑게.",
