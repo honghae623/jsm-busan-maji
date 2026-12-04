@@ -671,6 +671,7 @@ html[lang] .hero.e h1 em{display:block;font-style:normal;font-weight:500;color:v
 .fids-band>.wrap{max-width:none;width:100%;margin:0;padding:0}
 .fids-band .fids{max-width:none;border-width:1px 0;border-radius:0;padding:16px max(5vw,16px) 18px}
 @media (min-width:761px){.fids-band .fids-top,.fids-band .fids-grid{max-width:900px;margin-inline:auto}}
+.fids-band{padding-top:0}.fids-band .fids{border-top:0}   /* board sits at the very top, above the hero */
 </style>
 
 <header>
@@ -693,6 +694,17 @@ html[lang] .hero.e h1 em{display:block;font-style:normal;font-weight:500;color:v
 </header>
 
 <main id="top">
+  <div class="fids-band"><div class="wrap">
+          <div class="fids" id="wait" role="status">
+            <div class="fids-top"><span>JS · MAKEUP CHECK-IN</span><span>GATE 3</span></div>
+            <div class="fids-grid">
+              <div><small data-i18n="wb_people"></small><p class="flap"><span id="wbPeople"></span><u data-i18n="wb_unit_p"></u></p></div>
+              <div><small data-i18n="wb_time"></small><p class="flap"><span id="wbMin"></span><u data-i18n="wb_unit_m"></u></p></div>
+              <div><small data-i18n="wb_status"></small><p class="fids-st"><i aria-hidden="true"></i><span id="waitTxt"></span></p></div>
+            </div>
+          </div>
+  </div></div>
+
   <section class="hero e">
     <div class="wrap e-grid">
       <div class="e-copy">
@@ -709,17 +721,6 @@ html[lang] .hero.e h1 em{display:block;font-style:normal;font-weight:500;color:v
       <div class="e-pic" aria-hidden="true"><div class="e-art"><img src="img/cushion-new.webp?v=2" alt="" width="921" height="1125"></div></div>
     </div>
   </section>
-
-  <div class="fids-band"><div class="wrap">
-          <div class="fids" id="wait" role="status">
-            <div class="fids-top"><span>JS · MAKEUP CHECK-IN</span><span>GATE 3</span></div>
-            <div class="fids-grid">
-              <div><small data-i18n="wb_people"></small><p class="flap"><span id="wbPeople"></span><u data-i18n="wb_unit_p"></u></p></div>
-              <div><small data-i18n="wb_time"></small><p class="flap"><span id="wbMin"></span><u data-i18n="wb_unit_m"></u></p></div>
-              <div><small data-i18n="wb_status"></small><p class="fids-st"><i aria-hidden="true"></i><span id="waitTxt"></span></p></div>
-            </div>
-          </div>
-  </div></div>
 
   <section class="block" id="how">
     <div class="wrap">
