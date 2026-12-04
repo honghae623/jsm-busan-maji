@@ -194,7 +194,7 @@ h2 em{font-style:normal;color:var(--nude-deep)}
 
 .prods{grid-template-columns:1fr 1fr;gap:calc(4 * var(--u)) calc(3 * var(--u));margin-top:calc(5 * var(--u))}
 .prods figure{grid-template-columns:minmax(0,1fr);gap:calc(1.6 * var(--u));align-content:start}
-.prods img{width:100%;height:auto;aspect-ratio:1}
+.prods img{width:100%;height:auto;aspect-ratio:1/.86;object-fit:cover}
 .prods figcaption{font-size:calc(2.5 * var(--u));font-weight:500}
 
 /* luggage tag: flat front view, under step 4 */
@@ -246,8 +246,11 @@ html.mockup .panel:nth-child(3){transform-origin:0 50%;transform:translate3d(cal
 
 .timeline+.handles{margin-top:auto}
 
-/* the landing page's QR product card, under the products */
-.qrcard{display:block;width:100%;height:auto;margin-top:auto;border-radius:calc(2 * var(--u))}
+/* the landing page's QR product card, above the products */
+.qrcard{display:block;width:100%;height:auto;margin-top:calc(4 * var(--u));border-radius:calc(2 * var(--u))}
+
+.qrcard~.prods{margin-top:calc(4 * var(--u))}
+.panel:has(.qrcard)>*{flex-shrink:0}
 
 /* print */
 @page{size:297mm 210mm;margin:0}
@@ -385,13 +388,13 @@ html.print .sheet{box-shadow:none;break-after:page}
         <p lang="zh-TW">化妝後轉輪盤,最高享8折優惠。</p>
         <p lang="zh-CN">化妆后转轮盘,最高享8折优惠。</p>
       </div>
+      <img class="qrcard" src="img/kit-qr-card.webp" alt="Makeup kit card with a QR code to your makeup list" width="882" height="490">
       <div class="prods">
         <figure><img src="img/nuder-cushion.jpg" alt="" width="640" height="640"><figcaption>Essential Skin Nuder Cushion<span>₩48,000</span></figcaption></figure>
         <figure><img src="img/hydro-base-prep.jpg" alt="" width="640" height="640"><figcaption>Essential Water Hydro Base Prep<span>₩37,000</span></figcaption></figure>
         <figure><img src="img/glow-toneup-sun.jpg" alt="" width="640" height="640"><figcaption>Masterclass Glow Tone-up Sun<span>₩38,000</span></figcaption></figure>
         <figure><img src="img/glowy-tint.jpg" alt="" width="640" height="640"><figcaption>Lip-pression Glowy Tint<span>₩25,000</span></figcaption></figure>
       </div>
-      <img class="qrcard" src="img/kit-qr-card.webp" alt="Makeup kit card with a QR code to your makeup list" width="882" height="490">
     </div>
   </section>
   <p class="cap">안쪽면 · 참여 방법 / 메이크업 고르기 + 익스프레스 / 쿠폰 · 제품 · 러기지택</p>
