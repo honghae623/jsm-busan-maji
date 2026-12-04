@@ -197,6 +197,24 @@ h2 em{font-style:normal;color:var(--nude-deep)}
 .prods img{width:100%;height:auto;aspect-ratio:1}
 .prods figcaption{font-size:calc(2.5 * var(--u));font-weight:500}
 
+/* luggage tag: same layers and angle as the landing page's 3D tag */
+.gift{grid-template-columns:minmax(0,1fr);gap:calc(2.4 * var(--u));padding-top:calc(3 * var(--u))}
+.tag{position:relative;width:calc(60 * var(--u));max-width:100%;aspect-ratio:1258/540;justify-self:center;background:#f4f0ec;border-radius:calc(1 * var(--u));perspective:calc(75 * var(--u))}
+.tag-turn{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(6deg) rotateY(-24deg)}
+.tag img{position:absolute;max-width:none;display:block}
+.tag .strap{left:2.78%;top:4.26%;width:19%;height:auto}
+.tag .body{position:absolute;left:21.62%;width:56.76%;top:13.7%;height:72.6%;transform-style:preserve-3d}
+.tag .slab{position:absolute;inset:0;border-radius:5% / 9.2%;background:#23211f}
+.tag .face{left:0;top:0;width:100%;height:100%;transform:translateZ(calc(.7 * var(--u)))}
+/* print: 3D transforms get rasterised and break the tag lettering in PDF, so print it flat with a slight tilt */
+html.print .tag{perspective:none}
+html.print .tag-turn,html.print .tag .body{transform-style:flat}
+html.print .tag-turn{transform:rotate(-3deg)}
+html.print .tag .slab{display:none}
+html.print .tag .face{transform:none}
+.prods{gap:calc(2.6 * var(--u)) calc(3 * var(--u));margin-top:calc(4 * var(--u))}
+.prods img{aspect-ratio:auto;height:calc(27 * var(--u))}
+
 /* print */
 @page{size:297mm 210mm;margin:0}
 html.print{--u:1mm}
@@ -334,7 +352,7 @@ html.print .sheet{box-shadow:none;break-after:page}
         <figure><img src="img/glowy-tint.jpg" alt="" width="640" height="640"><figcaption>Lip-pression Glowy Tint<span>₩25,000</span></figcaption></figure>
       </div>
       <div class="gift">
-        <svg class="ic" viewBox="0 0 52 52" aria-hidden="true"><rect x="6" y="14" width="40" height="30" rx="4" fill="#141312"/><circle cx="14" cy="29" r="3" fill="#e7d6c8"/><path d="M14 26 C 10 14, 20 6, 26 10" fill="none" stroke="#141312" stroke-width="2.5"/><rect x="22" y="22" width="18" height="14" fill="#ffffff"/></svg>
+        <div class="tag" role="img" aria-label="JUNGSAEMMOOL BUSAN MAJI luggage tag"><div class="tag-turn"><img class="strap" src="img/tag3d-strap.webp?v=2" alt=""><div class="body"><i class="slab" style="transform:translateZ(calc(-0.6 * var(--u)))"></i><i class="slab" style="transform:translateZ(calc(-0.5 * var(--u)))"></i><i class="slab" style="transform:translateZ(calc(-0.4 * var(--u)))"></i><i class="slab" style="transform:translateZ(calc(-0.3 * var(--u)))"></i><i class="slab" style="transform:translateZ(calc(-0.2 * var(--u)))"></i><i class="slab" style="transform:translateZ(calc(-0.1 * var(--u)))"></i><i class="slab" style="transform:translateZ(calc(0.0 * var(--u)))"></i><i class="slab" style="transform:translateZ(calc(0.1 * var(--u)))"></i><i class="slab" style="transform:translateZ(calc(0.2 * var(--u)))"></i><i class="slab" style="transform:translateZ(calc(0.3 * var(--u)))"></i><i class="slab" style="transform:translateZ(calc(0.4 * var(--u)))"></i><i class="slab" style="transform:translateZ(calc(0.5 * var(--u)))"></i><i class="slab" style="transform:translateZ(calc(0.6 * var(--u)))"></i><img class="face" src="img/tag3d-front.webp" alt=""></div></div></div>
         <div><b>JUNGSAEMMOOL luggage tag</b><p>Show your follow and post at the counter.<br>ラゲッジタグ · 行李吊牌 · 러기지택</p></div>
       </div>
     </div>
