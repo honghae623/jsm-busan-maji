@@ -30,6 +30,12 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .lockup{display:flex;flex-direction:column;align-items:center;gap:4px;flex:none}
 .lockup img.lk-sub{height:6.5px;opacity:.72}
 .brand span{letter-spacing:.12em;color:#bdb6b0;font-weight:500;font-size:12px}
+/* header: jump to the wait status page */
+.hdr-r{display:flex;align-items:center;gap:10px;flex:none}
+.brand>span:last-child{white-space:nowrap}
+@media (max-width:420px){.brand{gap:10px}.hdr-r{gap:6px}.hdr-wait{padding:5px 8px}}
+.hdr-wait{font-size:12px;font-weight:700;color:var(--paper);text-decoration:none;border:1px solid #5a5550;padding:5px 10px;white-space:nowrap}
+.hdr-wait:hover,.hdr-wait:focus-visible{background:var(--nude);color:var(--ink);border-color:var(--nude)}
 .staff{font-size:11px;font-weight:700;background:var(--nude);color:var(--ink);padding:3px 10px;letter-spacing:.08em}
 
 .grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;padding-block:24px 48px;align-items:start}
@@ -128,7 +134,7 @@ aside{position:sticky;top:calc(env(safe-area-inset-top,0px) + 70px)}
 <header>
   <div class="wrap">
     <div class="brand"><span class="lockup"><img src="img/logo_wh.png" alt="JUNGSAEMMOOL" width="516" height="72"><img class="lk-sub" src="img/busan-maji_wh.png" alt="BUSAN MAJI" width="553" height="46"></span><span>QR 발급</span></div>
-    <span class="staff">직원용</span>
+    <div class="hdr-r"><a class="hdr-wait" href="wait.html">대기 상태로 →</a><span class="staff">직원용</span></div>
   </div>
 </header>
 
