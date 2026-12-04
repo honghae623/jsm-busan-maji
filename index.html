@@ -433,6 +433,7 @@ html[lang="ja"] .final h2,html[lang^="zh"] .final h2,html[lang="ko"] .final h2{l
 .hero.e .e-grid{position:relative;padding-block:clamp(48px,7vw,104px) clamp(36px,4vw,56px)}
 .hero.e .e-copy{position:relative;z-index:1;max-width:min(640px,56vw)}
 .hero.e .e-k{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--nude-t);font-weight:500}
+.hero.e .e-when+.e-k{margin-top:8px}
 html[lang] .hero.e h1{margin-top:26px;font-size:clamp(34px,4.3vw,60px);line-height:1.3;font-weight:300;letter-spacing:-.035em;white-space:normal;word-break:keep-all;color:var(--paper-t);animation:rise .9s .1s cubic-bezier(.2,.8,.2,1) both}
 html[lang] .hero.e h1 em{display:block;font-style:normal;font-weight:500;color:var(--paper-t);animation:none}
 .hero.e .e-sub{margin-top:24px;font-size:15px;line-height:1.8;color:#bdb6b0;max-width:34em;font-weight:300}
@@ -715,7 +716,6 @@ html[lang] .hero.e h1 em{display:block;font-style:normal;font-weight:500;color:v
   <section class="hero e">
     <div class="wrap e-grid">
       <div class="e-copy">
-        <p class="e-k" data-i18n="chip_where"></p>
         <h1 data-i18n-html="hero_title"></h1>
         <div class="stats e-stats">
           <div class="stat"><strong>Free</strong><span data-i18n="s1_t"></span></div>
@@ -723,6 +723,7 @@ html[lang] .hero.e h1 em{display:block;font-style:normal;font-weight:500;color:v
           <div class="stat"><strong>~<span data-cfg="discount"></span>%</strong><span data-i18n="st_cpn"></span></div>
         </div>
         <p class="e-when"><span data-cfg="period"></span> · <span data-cfg="hours"></span></p>
+        <p class="e-k" data-i18n="chip_where"></p>
       </div>
       <div class="e-pic" aria-hidden="true"><div class="e-art"><img src="img/cushion-new.webp?v=3" alt="" width="921" height="1125"></div></div>
     </div>
