@@ -39,7 +39,8 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .staff{font-size:11px;font-weight:700;background:var(--nude);color:var(--ink);padding:3px 10px;letter-spacing:.08em}
 
 .grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;padding-block:24px 48px;align-items:start}
-@media (max-width:860px){.grid{grid-template-columns:1fr}}
+/* tablet/phone: one column that never grows wider than the screen (1fr let wide content push the page sideways) */
+@media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
 .panel{background:var(--paper);padding:22px}
 .step{display:flex;align-items:baseline;gap:10px;margin:0 0 12px}
 .step b{font-size:12px;font-weight:900;background:var(--ink);color:var(--paper);width:22px;height:22px;display:inline-grid;place-items:center;flex:none}
@@ -67,7 +68,8 @@ section + section{margin-top:26px;padding-top:22px;border-top:1px solid var(--li
 .cats button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .cats button span{font-weight:500;opacity:.6;margin-left:3px}
 .prods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-height:640px;overflow-y:auto;padding:2px}
-@media (max-width:1000px){.prods{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* tablets, portrait and landscape (up to ~1200px): 3 products per row */
+@media (max-width:1200px){.prods{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:560px){.prods{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .prod{position:relative;border:1px solid var(--line);background:var(--paper)}
 .prod > button{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:6px;padding:8px 8px 10px;width:100%;box-sizing:border-box}
