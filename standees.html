@@ -302,6 +302,11 @@ figcaption{font-size:12px;color:#4a4642;letter-spacing:.06em;text-align:center}
 .looks{margin-top:calc(56 * var(--u))}
 .stats{margin-top:calc(64 * var(--u))}
 .hello{margin-top:calc(156 * var(--u))}
+/* logo closer to the greeting */
+.hello{margin-top:calc(72 * var(--u))}
+/* looks bigger: photos only */
+.looks{grid-template-columns:calc(460 * var(--u));row-gap:calc(20 * var(--u))}
+.lk img{width:calc(156 * var(--u))}
 /* print: one standee per page at real size (open with #arrivals or #departures) */
 @page{size:600mm 1800mm;margin:0}
 html.solo{--u:1mm}
