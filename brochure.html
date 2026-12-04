@@ -197,23 +197,14 @@ h2 em{font-style:normal;color:var(--nude-deep)}
 .prods img{width:100%;height:auto;aspect-ratio:1}
 .prods figcaption{font-size:calc(2.5 * var(--u));font-weight:500}
 
-/* luggage tag: same layers and angle as the landing page's 3D tag */
-.gift{grid-template-columns:minmax(0,1fr);gap:calc(2.4 * var(--u));padding-top:calc(3 * var(--u))}
-.tag{position:relative;width:calc(60 * var(--u));max-width:100%;aspect-ratio:1258/540;justify-self:center;background:#f4f0ec;border-radius:calc(1 * var(--u));perspective:calc(75 * var(--u))}
-.tag-turn{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(6deg) rotateY(-24deg)}
-.tag img{position:absolute;max-width:none;display:block}
+/* luggage tag: flat front view, under step 4 */
+.steps .gift{display:block;border:0;padding:0;margin-top:calc(3 * var(--u))}
+.tag{position:relative;width:calc(58 * var(--u));max-width:100%;aspect-ratio:1258/540;margin-left:calc(-1.6 * var(--u))}
+.tag img{position:absolute;display:block;max-width:none}
 .tag .strap{left:2.78%;top:4.26%;width:19%;height:auto}
-.tag .body{position:absolute;left:21.62%;width:56.76%;top:13.7%;height:72.6%;transform-style:preserve-3d}
-.tag .slab{position:absolute;inset:0;border-radius:5% / 9.2%;background:#23211f}
-.tag .face{left:0;top:0;width:100%;height:100%;transform:translateZ(calc(.7 * var(--u)))}
-/* print: 3D transforms get rasterised and break the tag lettering in PDF, so print it flat with a slight tilt */
-html.print .tag{perspective:none}
-html.print .tag-turn,html.print .tag .body{transform-style:flat}
-html.print .tag-turn{transform:rotate(-3deg)}
-html.print .tag .slab{display:none}
-html.print .tag .face{transform:none}
-.prods{gap:calc(2.6 * var(--u)) calc(3 * var(--u));margin-top:calc(4 * var(--u))}
-.prods img{aspect-ratio:auto;height:calc(27 * var(--u))}
+.tag .face{left:21.62%;width:56.76%;top:13.7%;height:72.6%}
+.steps .gift b{font-size:calc(2.8 * var(--u));margin-top:calc(.6 * var(--u))}
+.steps .gift p{font-size:calc(2.3 * var(--u))}
 
 /* print */
 @page{size:297mm 210mm;margin:0}
@@ -311,7 +302,7 @@ html.print .sheet{box-shadow:none;break-after:page}
         <li><span class="n">1</span><div><b>Artist makeup · FREE</b><p>Show your passport. An artist checks your skin and does your look.</p><small>無料メイク · 免費化妝 · 무료 메이크업</small></div></li>
         <li><span class="n">2</span><div><b>Your product list · FREE</b><p>A QR card lists every product and shade used, in your language.</p><small>使用アイテムをQRで · 產品清單 · 사용 제품 리스트</small></div></li>
         <li><span class="n">3</span><div><b>Spin for 5–20% off</b><p>After your makeup, spin the roulette at the booth and use your coupon at the BUSAN MAJI counter.</p><small>ルーレット割引 · 轉盤折扣 · 룰렛 할인</small></div></li>
-        <li><span class="n">4</span><div><b>Follow, post, get a luggage tag</b><p>Follow JUNGSAEMMOOL and post your look with both hashtags.</p><div class="tagrow"><span>@jsmbeauty_</span></div></div></li>
+        <li><span class="n">4</span><div><b>Follow, post, get a luggage tag</b><p>Follow JUNGSAEMMOOL and post your look with both hashtags.</p><div class="tagrow"><span>@jsmbeauty_</span></div><div class="gift"><div class="tag" role="img" aria-label="JUNGSAEMMOOL BUSAN MAJI luggage tag"><img class="strap" src="img/tag3d-strap.webp?v=2" alt=""><img class="face" src="img/tag3d-front.webp" alt=""></div><div><b>JUNGSAEMMOOL luggage tag</b><p>Show your follow and post at the counter.<br>ラゲッジタグ · 行李吊牌 · 러기지택</p></div></div></div></li>
       </ol>
     </div>
 
@@ -344,10 +335,6 @@ html.print .sheet{box-shadow:none;break-after:page}
         <figure><img src="img/hydro-base-prep.jpg" alt="" width="640" height="640"><figcaption>Essential Water Hydro Base Prep<span>₩37,000</span></figcaption></figure>
         <figure><img src="img/glow-toneup-sun.jpg" alt="" width="640" height="640"><figcaption>Masterclass Glow Tone-up Sun<span>₩38,000</span></figcaption></figure>
         <figure><img src="img/glowy-tint.jpg" alt="" width="640" height="640"><figcaption>Lip-pression Glowy Tint<span>₩25,000</span></figcaption></figure>
-      </div>
-      <div class="gift">
-        <div class="tag" role="img" aria-label="JUNGSAEMMOOL BUSAN MAJI luggage tag"><div class="tag-turn"><img class="strap" src="img/tag3d-strap.webp?v=2" alt=""><div class="body"><i class="slab" style="transform:translateZ(calc(-0.6 * var(--u)))"></i><i class="slab" style="transform:translateZ(calc(-0.5 * var(--u)))"></i><i class="slab" style="transform:translateZ(calc(-0.4 * var(--u)))"></i><i class="slab" style="transform:translateZ(calc(-0.3 * var(--u)))"></i><i class="slab" style="transform:translateZ(calc(-0.2 * var(--u)))"></i><i class="slab" style="transform:translateZ(calc(-0.1 * var(--u)))"></i><i class="slab" style="transform:translateZ(calc(0.0 * var(--u)))"></i><i class="slab" style="transform:translateZ(calc(0.1 * var(--u)))"></i><i class="slab" style="transform:translateZ(calc(0.2 * var(--u)))"></i><i class="slab" style="transform:translateZ(calc(0.3 * var(--u)))"></i><i class="slab" style="transform:translateZ(calc(0.4 * var(--u)))"></i><i class="slab" style="transform:translateZ(calc(0.5 * var(--u)))"></i><i class="slab" style="transform:translateZ(calc(0.6 * var(--u)))"></i><img class="face" src="img/tag3d-front.webp" alt=""></div></div></div>
-        <div><b>JUNGSAEMMOOL luggage tag</b><p>Show your follow and post at the counter.<br>ラゲッジタグ · 行李吊牌 · 러기지택</p></div>
       </div>
     </div>
   </section>
