@@ -248,6 +248,15 @@ figcaption{font-size:12px;color:#4a4642;letter-spacing:.06em;text-align:center}
 .scan{height:calc(232 * var(--u))}
 .foot{padding-top:calc(16 * var(--u));padding-bottom:calc(30 * var(--u))}
 
+/* langs removed; big centred logo lockup (stacked like the landing footer logo) */
+.std .top{flex-direction:column;justify-content:center;align-items:center;gap:calc(14 * var(--u));padding-top:calc(64 * var(--u))}
+.std .lockup{flex-direction:column;align-items:center;gap:calc(10 * var(--u))}
+.std .top img{height:calc(42 * var(--u))}
+.std .top img.lk-sub{height:calc(13 * var(--u));opacity:.8}
+.std .top span:not(.lockup){font-size:calc(12 * var(--u));letter-spacing:.3em;color:#8f8882}
+.hello{margin-top:calc(56 * var(--u))}
+.lk img{width:calc(110 * var(--u))}
+
 /* print: one standee per page at real size (open with #arrivals or #departures) */
 @page{size:600mm 1800mm;margin:0}
 html.solo{--u:1mm}
@@ -277,12 +286,6 @@ html.solo .row{gap:0}
             <p lang="ko">부산에 오신 여러분을 맞이합니다</p>
           </div>
           <h2 class="head"><em>Your first<br>look</em> is on us.</h2>
-          <div class="langs">
-            <p lang="ja">最初のメイクは、私たちにおまかせ。</p>
-            <p lang="zh-TW">抵達後的第一個妝容,交給我們。</p>
-            <p lang="zh-CN">落地后的第一个妆容,交给我们。</p>
-            <p lang="ko">첫 메이크업은 저희가 할게요.</p>
-          </div>
           <div class="looks">
             <div class="lk"><img src="img/artist-look-2.webp" alt="" width="600" height="801"><div class="lk-x"><span class="lk-no">JS 01</span><b>Artist Signature</b><span class="lk-d">Defined eyes and a polished base.</span><span class="lk-t">25 MIN</span></div></div>
             <div class="lk"><img src="img/artist-look-3.webp" alt="" width="600" height="801"><div class="lk-x"><span class="lk-no">JS 02</span><b>Busan Sunset</b><span class="lk-d">Warm coral cheeks and lips, Gwangalli at sunset.</span><span class="lk-t">20 MIN</span></div></div>
@@ -320,12 +323,6 @@ html.solo .row{gap:0}
             <p lang="ko">부산, 또 만나요.</p>
           </div>
           <h2 class="head">Next time,<br>land <em>glowing.</em></h2>
-          <div class="langs">
-            <p lang="ja">次の釜山旅行は、到着してすぐ透明感メイクを。</p>
-            <p lang="zh-TW">下次來釜山,一落地就擁有清透妝容。</p>
-            <p lang="zh-CN">下次来釜山,一落地就拥有清透妆容。</p>
-            <p lang="ko">다음 부산 여행은 도착하자마자 맑은 얼굴로.</p>
-          </div>
           <div class="looks">
             <div class="lk"><img src="img/artist-look-2.webp" alt="" width="600" height="801"><div class="lk-x"><span class="lk-no">JS 01</span><b>Artist Signature</b><span class="lk-d">Defined eyes and a polished base.</span><span class="lk-t">25 MIN</span></div></div>
             <div class="lk"><img src="img/artist-look-3.webp" alt="" width="600" height="801"><div class="lk-x"><span class="lk-no">JS 02</span><b>Busan Sunset</b><span class="lk-d">Warm coral cheeks and lips, Gwangalli at sunset.</span><span class="lk-t">20 MIN</span></div></div>
@@ -363,12 +360,6 @@ html.solo .row{gap:0}
             <p lang="ko">택스리펀드 끝나셨나요?</p>
           </div>
           <h2 class="head">Next trip,<br><em>look</em> is on us.</h2>
-          <div class="langs">
-            <p lang="ja">次の釜山旅行、最初のメイクは無料でおまかせ。</p>
-            <p lang="zh-TW">下次來釜山,第一個妝容免費交給我們。</p>
-            <p lang="zh-CN">下次来釜山,第一个妆容免费交给我们。</p>
-            <p lang="ko">다음 부산 여행, 첫 메이크업은 무료로 해드려요.</p>
-          </div>
           <div class="looks">
             <div class="lk"><img src="img/artist-look-2.webp" alt="" width="600" height="801"><div class="lk-x"><span class="lk-no">JS 01</span><b>Artist Signature</b><span class="lk-d">Defined eyes and a polished base.</span><span class="lk-t">25 MIN</span></div></div>
             <div class="lk"><img src="img/artist-look-3.webp" alt="" width="600" height="801"><div class="lk-x"><span class="lk-no">JS 02</span><b>Busan Sunset</b><span class="lk-d">Warm coral cheeks and lips, Gwangalli at sunset.</span><span class="lk-t">20 MIN</span></div></div>
