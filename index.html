@@ -705,6 +705,27 @@ html[lang] .hero.e h1 em{display:block;font-style:normal;font-weight:500;color:v
 @media (max-width:600px){html[lang="ja"] footer [data-i18n=foot_note]{font-size:min(13px,calc((100vw - 55px) / 29.5));white-space:nowrap}}   /* mobile, Japanese: coupon note on one line */
 @media (max-width:600px){html[lang="ja"] [data-i18n=f_where_v]{font-size:min(16px,calc((100vw - 60px) / 21.2));white-space:nowrap}html[lang="ko"] .how .steps li>div>h3 [data-i18n=s4_t]{font-size:min(24px,calc((100vw - 55px) / 19.2));white-space:nowrap}}   /* mobile: JA venue + KO step-4 title on one line */
 @media (max-width:600px){.final h2{width:9.36em!important;max-width:none!important;white-space:nowrap!important}html[lang="ja"] .final h2>*{font-size:.9em}}   /* mobile: every language starts the closing line where the Korean one does */
+.map-hint{display:block;width:fit-content;max-width:100%;margin:0 auto 10px;text-align:center;padding:6px 12px;border-radius:999px;background:#141312;color:#e7d6c8;font-size:12px;font-weight:700;line-height:1.4}   /* map: tap hint, centred above the map */
+@media (max-width:760px){.final .final-photo{width:min(92vw,400px);height:auto;margin-left:0;align-self:center}}   /* mobile: closing photo shown whole, down to the collarbones */
+.hang{display:flex}   /* step 4: wrapped line of item 3 lines up with its first word */
+.final-copy{display:flex;flex-direction:column;align-items:flex-start;max-width:100%;margin-inline:auto}
+.final-date{position:relative;z-index:1;margin:10px 0 0;padding-left:2px;font-size:clamp(12px,1.2vw,15px);font-weight:500;letter-spacing:.08em;color:rgba(20,19,18,.6)}   /* event dates under the closing line */
+@media (min-width:761px){.final-date{left:-48px}}
+@media (max-width:600px){.final-date{left:-24px}}
+/* a little shorter: location, closing (beige) and footer (black) */
+main #visit{padding-block:60px}
+footer{padding-block:14px}
+@media (min-width:761px){.final .in{height:calc((min(36vw - 14px,400px) * 4 / 3 + 192px) * .45)}}
+@media (max-width:760px){footer{padding-block:12px}.final .in{padding-top:20px}.final .final-logo{margin-bottom:14px}.final .final-photo{width:min(84vw,360px)}}
+@media (max-width:760px){main #visit{padding-block:44px}#visit .head{margin-bottom:24px}#visit .facts>div{padding-block:13px}#visit .map{padding-block:18px;gap:10px}}   /* mobile: shorter location section */
+@media (max-width:600px){.how .kit-show .phone-shot{width:255px}}   /* mobile: iPhone 15% smaller */
+@media (max-width:760px){#visit .visit{display:flex;flex-direction:column;gap:12px}#visit .visit>.map{order:-1}#visit .visit>*{width:100%}}   /* mobile: booth map right under the section title */
+main #products,main #visit{border-bottom:0}main #visit{border-top:0}main #how{border-bottom:0}main #products{border-top:0}   /* no dividers between sections */
+@media (max-width:600px){.how .steps li .kit-show{margin-top:24px}}   /* mobile: product card + iPhone higher */
+.hero-loc{display:inline-block;max-width:100%;border:1px solid rgba(231,214,200,.55);border-radius:999px;padding:8px 14px;color:#e7d6c8;text-decoration:none;letter-spacing:0;font-size:12px;line-height:1.5}   /* hero: jump to the booth map */
+.hero-loc:hover{background:rgba(231,214,200,.12)}
+@media (max-width:760px){.hero.e .e-when+.e-k{margin-top:24px}.hero.e .e-grid{padding-bottom:22px}}   /* mobile: less space above and below the location button */
+@media (min-width:761px){.hero.e .e-when+.e-k{margin-top:24px}.hero.e .e-grid{padding-bottom:22px}}   /* PC: same space around the location button as mobile */
 </style>
 
 <header>
@@ -737,7 +758,7 @@ html[lang] .hero.e h1 em{display:block;font-style:normal;font-weight:500;color:v
           <div class="stat"><strong>~<span data-cfg="discount"></span>%</strong><span data-i18n="st_cpn"></span></div>
         </div>
         <p class="e-when"><span data-cfg="period"></span> · <span data-cfg="hours"></span></p>
-        <p class="e-k" data-i18n="chip_where"></p>
+        <p class="e-k"><a class="hero-loc" href="#visit"><span data-i18n="chip_where"></span> · <span data-i18n="view_loc"></span></a></p>
       </div>
       <div class="e-pic" aria-hidden="true"><div class="e-art"><img src="img/cushion-new.webp?v=3" alt="" width="921" height="1125"></div></div>
     </div>
@@ -844,6 +865,7 @@ html[lang] .hero.e h1 em{display:block;font-style:normal;font-weight:500;color:v
         </dl>
         <div class="map">
           <a class="map-link" href="https://naver.me/GYDfKlRE" target="_blank" rel="noopener" aria-label="Open in Naver Map: 108 Gonghangjinip-ro, Gangseo-gu, Busan, 1F">
+          <span class="map-hint" data-i18n="map_hint">Tap the map to open Naver Map ↗</span>
           <svg viewBox="0 0 400 268" role="img" aria-label="Gimhae International Airport, international terminal 1F arrivals hall, with the proposed BUSAN MAJI booth">
             <!-- based on the KAC Gimhae Airport international terminal 1F facility map (simplified) -->
             <path d="M14 18 H386 V196 H14 Z" fill="#ffffff" stroke="#141312" stroke-width="1.5"/>
@@ -905,7 +927,10 @@ html[lang] .hero.e h1 em{display:block;font-style:normal;font-weight:500;color:v
   <section class="final">
     <div class="wrap in">
       <div class="logo final-logo"><img class="logo-img" src="img/logo_bk.png" alt="JUNGSAEMMOOL" width="516" height="72"><img class="logo-sub" src="img/busan-maji_bk.png" alt="BUSAN MAJI" width="553" height="46"></div>
-      <h2 data-i18n="final_title"></h2>
+      <div class="final-copy">
+        <h2 data-i18n="final_title"></h2>
+        <p class="final-date" data-cfg="period"></p>
+      </div>
       <img class="final-photo" src="img/final-model.webp" alt="" width="1262" height="1130" loading="lazy">
     </div>
   </section>
@@ -949,7 +974,7 @@ en:{
  hero_eyebrow:"Arrivals · Gimhae International Airport · PUS",
  hero_title:"Right at arrivals<br><em>FREE JSM MAKEOVER</em>",
  hero_sub:"Jungsaemmool makeup artists do your makeup for free and tell you exactly which products they used.",
- chip_free:"Makeup · Free",chip_time:"About 20 min",chip_where:"Gimhae Int'l Airport · Arrivals 1F",
+ chip_free:"Makeup · Free",chip_time:"About 20 min",chip_where:"Gimhae Int'l Airport · Arrivals 1F",map_hint:"Tap the map to open Naver Map ↗",view_loc:"View location",
  cta_how:"How it works",cta_find:"Find the booth",
  maji_def:"Korean for welcoming someone who has just arrived.",
  how_eyebrow:"From the gate to your new look",how_title:"Four steps from the gate",
@@ -1009,7 +1034,7 @@ ja:{
  hero_eyebrow:"到着ロビー · 金海国際空港 · PUS",
  hero_title:"到着ロビーですぐ<br><em>ジョンセンムルの無料メイク</em>",
  hero_sub:"ジョンセンムルのメイクアップアーティストが無料でメイクし、使用したアイテムをすべてご案内します。",
- chip_free:"メイク · 無料",chip_time:"約20分",chip_where:"金海国際空港 国際線到着ロビー1F",
+ chip_free:"メイク · 無料",chip_time:"約20分",chip_where:"金海国際空港 国際線到着ロビー1F",map_hint:"地図をタップするとNAVERマップが開きます ↗",view_loc:"場所を見る",
  cta_how:"参加方法を見る",cta_find:"ブースの場所",
  maji_def:"「到着した人を迎える」という意味の韓国語。",
  how_eyebrow:"ゲートから新しいメイクまで",how_title:"ゲートから4ステップ",
@@ -1069,7 +1094,7 @@ ja:{
  hero_eyebrow:"入境大廳 · 金海國際機場 · PUS",
  hero_title:"一出入境大廳<br><em>鄭泉水免費彩妝</em>",
  hero_sub:"鄭泉水彩妝師免費為你化妝,並告訴你用了哪些產品。",
- chip_free:"化妝 · 免費",chip_time:"約20分鐘",chip_where:"金海國際機場 國際線入境大廳1F",
+ chip_free:"化妝 · 免費",chip_time:"約20分鐘",chip_where:"金海國際機場 國際線入境大廳1F",map_hint:"點擊地圖即可開啟 NAVER 地圖 ↗",view_loc:"查看位置",
  cta_how:"參加方式",cta_find:"找到攤位",
  maji_def:"韓文,意思是「迎接剛抵達的人」。",
  how_eyebrow:"從登機門到全新妝容",how_title:"從登機門出發的四個步驟",
@@ -1129,7 +1154,7 @@ ja:{
  hero_eyebrow:"到达大厅 · 金海国际机场 · PUS",
  hero_title:"一出到达大厅<br><em>郑泉水免费化妆</em>",
  hero_sub:"郑泉水化妆师免费为你化妆,并告诉你用了哪些产品。",
- chip_free:"化妆 · 免费",chip_time:"约20分钟",chip_where:"金海国际机场 国际到达大厅1F",
+ chip_free:"化妆 · 免费",chip_time:"约20分钟",chip_where:"金海国际机场 国际到达大厅1F",map_hint:"点击地图即可打开 NAVER 地图 ↗",view_loc:"查看位置",
  cta_how:"参与方式",cta_find:"找到展位",
  maji_def:"韩语,意为“迎接刚到达的人”。",
  how_eyebrow:"从登机口到全新妆容",how_title:"从登机口出发的四个步骤",
@@ -1189,14 +1214,14 @@ ko:{
  hero_eyebrow:"도착 · 김해국제공항 · PUS",
  hero_title:"입국장에서 바로<br><em>정샘물 무료 메이크업</em>",
  hero_sub:"정샘물 메이크업 아티스트가 무료로 메이크업하고, 사용한 제품을 하나하나 알려드려요.",
- chip_free:"메이크업 · 무료",chip_time:"약 20분",chip_where:"김해국제공항 국제선 도착층 1F",
+ chip_free:"메이크업 · 무료",chip_time:"약 20분",chip_where:"김해국제공항 국제선 도착층 1F",map_hint:"지도를 누르면 네이버 지도로 연결돼요 ↗",view_loc:"위치보기",
  cta_how:"참여 방법",cta_find:"부스 위치",
  maji_def:"도착한 사람을 반갑게 맞이한다는 뜻의 한국어",
  how_eyebrow:"게이트에서 새 메이크업까지",how_title:"게이트에서 시작하는 4단계",
  how_sub:"메이크업과 제품 안내는 무료예요. 마음에 들면 룰렛을 돌려 사용한 제품을 최대 20% 할인받고, 정샘물 계정을 팔로우하고 공식 계정을 태그해 리뷰를 남기면 러기지택을 드려요.",
  more_note:"정샘물 공식 홈페이지 전체 제품으로 이동해요",
  more_btn:"제품 더보기",
- s4_d:"1. 정샘물 공식 계정을 팔로우해 주세요.<br>2. 인스타그램을 태그하고 리뷰를 올려주세요.<br>3. 카운터에서 팔로우 화면과 리뷰를 보여주면 정샘물 러기지택을 드려요.<br>부스 앞 BUSAN MAJI 포토월에서 찍은 사진도 좋아요.",
+ s4_d:"1. 정샘물 공식 계정을 팔로우해 주세요.<br>2. 인스타그램을 태그하고 리뷰를 올려주세요.<span class='hang'><span>3.&nbsp;</span><span>카운터에서 팔로우 화면과 리뷰를 보여주면 정샘물 러기지택을 드려요.</span></span>부스 앞 BUSAN MAJI 포토월에서 찍은 사진도 좋아요.",
  s4_t:"공식 계정 팔로우 · 태그 · 리뷰 작성 시 러기지택",
  art_lead:"내 얼굴과 피부 톤에 맞춰, 나만의 메이크업을 완성해요.",art1:"로지 글로우",art2:"맑은 내추럴 스킨",art3:"소프트 코랄",
  s1_t:"아티스트 메이크업",s1_d:"여권을 보여주세요. 아티스트가 피부를 확인하고 약 20분 동안 메이크업해요. 내 피부에 맞는 쿠션 호수도 함께 찾아드려요.",
