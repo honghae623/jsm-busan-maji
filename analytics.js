@@ -29,7 +29,7 @@
     });
   }catch(e){} // Amplitude blocked: GA4 below still works
   function track(name, props){
-    props = props || {}; props.page = PAGE; props.lang = document.documentElement.lang;
+    props = props || {}; props.page = PAGE; props.lang = document.documentElement.lang; props.tracking_version = 2;
     try{ amp().track(name, props); }catch(e){}
     try{ gaTrack(name, props); }catch(e){}
   }
@@ -58,21 +58,31 @@
     on('a[href="#visit"]', function(a){
       track("click_find_booth", { location: a.closest(".hero") ? "hero" : a.closest(".final") ? "bottom" : "other" });
     });
-    on(".hero .ctas a, .final .btn", function(a){
-      track("click_cta", { cta_label: a.textContent.trim(), location: a.closest(".hero") ? "hero" : "bottom" });
-    });
     document.querySelectorAll(".faq details").forEach(function(d, i){
       d.addEventListener("toggle", function(){ if(d.open) track("faq_open", { question_no: "q" + (i + 1) }); });
     });
+    /* "viewed" = the element stayed across the middle of the screen for 1 second.
+       Works for sections taller than the screen, and ignores fly-bys when a
+       link smooth-scrolls past. Clicks are never recorded from here. */
     if("IntersectionObserver" in window){
-      var seen = {};
-      var io = new IntersectionObserver(function(es){
-        es.forEach(function(e){
-          var id = e.target.id;
-          if(e.isIntersecting && !seen[id]){ seen[id] = 1; track("view_section", { section_id: id }); if(id === "visit") track("click_find_booth", { location: "scroll" }); }
-        });
-      }, { threshold: .5 });
-      ["how", "looks", "products", "visit", "faq"].forEach(function(id){ var el = document.getElementById(id); if(el) io.observe(el); });
+      var watch = function(els, send){
+        var done = [], timers = [];
+        var io = new IntersectionObserver(function(es){
+          es.forEach(function(e){
+            var i = els.indexOf(e.target);
+            clearTimeout(timers[i]);
+            if(e.isIntersecting && !done[i]) timers[i] = setTimeout(function(){ done[i] = 1; io.unobserve(els[i]); send(els[i], i); }, 1000);
+          });
+        }, { rootMargin: "-45% 0px -45% 0px", threshold: 0 });
+        els.forEach(function(el){ io.observe(el); });
+      };
+      var sections = ["how", "products", "visit", "faq"].map(function(id){ return document.getElementById(id); }).filter(Boolean);
+      watch(sections, function(el){ track("view_section", { section_id: el.id }); });
+      // step_no is the order on screen; step_id is the text key, which stays the same if steps are reordered
+      watch([].slice.call(document.querySelectorAll("#how .steps > li")), function(el, i){
+        var t = el.querySelector("h3 [data-i18n]");
+        track("view_step", { step_no: i + 1, step_id: t ? t.getAttribute("data-i18n").split("_")[0] : "" });
+      });
     }
   }
 
