@@ -717,6 +717,7 @@ main #visit{padding-block:60px}
 footer{padding-block:14px}
 @media (min-width:761px){.final .in{height:calc((min(36vw - 14px,400px) * 4 / 3 + 192px) * .45)}}
 @media (max-width:760px){footer{padding-block:12px}.final .in{padding-top:20px}.final .final-logo{margin-bottom:14px}.final .final-photo{width:min(84vw,360px)}}
+@media (max-width:760px){.final .final-photo{-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent),linear-gradient(180deg,transparent,#000 3%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent),linear-gradient(180deg,transparent,#000 3%,#000 86%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect;filter:none}}   /* mobile: no photo backdrop, soft edges on all four sides */
 @media (max-width:760px){main #visit{padding-block:44px}#visit .head{margin-bottom:24px}#visit .facts>div{padding-block:13px}#visit .map{padding-block:18px;gap:10px}}   /* mobile: shorter location section */
 @media (max-width:600px){.how .kit-show .phone-shot{width:255px}}   /* mobile: iPhone 15% smaller */
 @media (max-width:760px){#visit .visit{display:flex;flex-direction:column;gap:12px}#visit .visit>.map{order:-1}#visit .visit>*{width:100%}}   /* mobile: booth map right under the section title */
@@ -932,7 +933,7 @@ main #products,main #visit{border-bottom:0}main #visit{border-top:0}main #how{bo
         <h2 data-i18n="final_title"></h2>
         <p class="final-date" data-cfg="period"></p>
       </div>
-      <img class="final-photo" src="img/final-model.webp" alt="" width="1262" height="1130" loading="lazy">
+      <img class="final-photo" src="img/final-model-clean.webp" alt="" width="1262" height="1130" loading="lazy">
     </div>
   </section>
 </main>
