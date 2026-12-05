@@ -3,14 +3,35 @@
 (function(){
   var KEY = "6514a0a54ba003b4848fe35482780201";
   var PAGE = document.documentElement.getAttribute("data-page") || "landing";
+  /* GA4: same events as Amplitude. gtag.js loads on the live site only,
+     so previews and local tests are not counted. */
+  var GA_ID = "G-WHC27S112D";
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ window.dataLayer.push(arguments); }
+  gtag("js", new Date());
+  gtag("config", GA_ID);
+  if(location.hostname === "jsm-busan-maji.vercel.app"){
+    var tag = document.createElement("script");
+    tag.async = true;
+    tag.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
+    document.head.appendChild(tag);
+  }
+  // "items" and "source" mean something else in GA4, so they are renamed there
+  function gaTrack(name, props){
+    var p = {};
+    for(var k in props) p[k === "items" ? "item_ids" : k === "source" ? "list_source" : k] = props[k];
+    gtag("event", name, p);
+  }
   function amp(){ return window.amplitude; }
   try{
     amp().init(KEY, {
       defaultTracking: { attribution: true, pageViews: true, sessions: true, formInteractions: false, fileDownloads: false }
     });
-  }catch(e){ return; }
+  }catch(e){} // Amplitude blocked: GA4 below still works
   function track(name, props){
-    try{ props = props || {}; props.page = PAGE; props.lang = document.documentElement.lang; amp().track(name, props); }catch(e){}
+    props = props || {}; props.page = PAGE; props.lang = document.documentElement.lang;
+    try{ amp().track(name, props); }catch(e){}
+    try{ gaTrack(name, props); }catch(e){}
   }
   window.majiTrack = track;
   function on(sel, fn){ document.addEventListener("click", function(ev){ var el = ev.target.closest && ev.target.closest(sel); if(el) fn(el, ev); }, true); }

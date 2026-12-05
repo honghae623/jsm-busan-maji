@@ -1490,7 +1490,7 @@ document.querySelectorAll(".langs button").forEach(b=>b.addEventListener("click"
     const idx=Math.floor(Math.random()*SEG.length),target=360-(idx*seg+seg/2)+(Math.random()-.5)*(seg-12);
     turn+=360*5+((target-(turn%360))+360)%360;
     disc.style.transform=`rotate(${turn}deg)`;
-    setTimeout(()=>{busy=false;ticket(SEG[idx])},matchMedia("(prefers-reduced-motion: reduce)").matches?50:4600);
+    setTimeout(()=>{busy=false;ticket(SEG[idx]);if(window.majiTrack)window.majiTrack("spin_roulette",{discount:SEG[idx]})},matchMedia("(prefers-reduced-motion: reduce)").matches?50:4600);
   });
 })();
 </script>
