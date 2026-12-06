@@ -743,8 +743,9 @@ main #products,main #visit{border-bottom:0}main #visit{border-top:0}main #how{bo
 .v2-notes li button:focus-visible{outline:2px solid var(--nude-t);outline-offset:2px}
 .v2-samples{display:flex;align-items:center;gap:0;flex-basis:100%}
 .v2-sm + .v2-sm{margin-left:-18px;transform:translateY(8px)}
-.v2-samples small{margin-left:4px}
-@media (max-width:600px){.v2-samples{justify-content:center}.v2-samples small{text-align:center;margin-left:8px;transform:translateY(4px)}}
+.v2-samples small{margin-left:4px;white-space:nowrap}
+.v2-samples small br{display:none}
+@media (max-width:600px){.v2-samples small br{display:inline}.v2-samples{justify-content:center}.v2-samples small{text-align:center;margin-left:8px;transform:translateY(4px)}}
 .v2-sm{width:92px;height:108px;background:none;overflow:visible;display:grid;place-items:center;flex:none}
 .v2-sm img{width:100%;height:100%;object-fit:contain;display:block;padding:0;filter:drop-shadow(0 2px 6px rgba(0,0,0,.45))}
 .v2-sm:last-of-type img{object-fit:contain}
@@ -1313,11 +1314,11 @@ ko:{
  foot_note:"쿠폰 조건은 변경될 수 있으며 자세한 내용은 부스에서 확인하세요"
 }};
 
-T.en.v2_ex="No time? Go fast with the 3-min Express."; T.en.v2_sm="2 samples:<br>prep + foundation";
-T.ja.v2_ex="時間がなければ、3分エクスプレスで手早く。"; T.ja.v2_sm="サンプル2種:<br>プレップ+ファンデーション";
-T["zh-TW"].v2_ex="趕時間?3分鐘快速體驗,輕鬆搞定。"; T["zh-TW"].v2_sm="體驗品2款:<br>妝前精華+粉底";
-T["zh-CN"].v2_ex="赶时间?3分钟快速体验,轻松搞定。"; T["zh-CN"].v2_sm="小样2款:<br>妆前精华+粉底";
-T.ko.v2_ex="시간이 없다면, 3분 익스프레스로 빠르게."; T.ko.v2_sm="샘플 2종:<br>프렙 + 파운데이션";
+T.en.v2_ex="No time? Go fast with the 3-min Express."; T.en.v2_sm="2 samples: <br>prep + foundation";
+T.ja.v2_ex="時間がなければ、3分エクスプレスで手早く。"; T.ja.v2_sm="サンプル2種: <br>プレップ+ファンデーション";
+T["zh-TW"].v2_ex="趕時間?3分鐘快速體驗,輕鬆搞定。"; T["zh-TW"].v2_sm="體驗品2款: <br>妝前精華+粉底";
+T["zh-CN"].v2_ex="赶时间?3分钟快速体验,轻松搞定。"; T["zh-CN"].v2_sm="小样2款: <br>妆前精华+粉底";
+T.ko.v2_ex="시간이 없다면, 3분 익스프레스로 빠르게."; T.ko.v2_sm="샘플 2종: <br>프렙 + 파운데이션";
 
 function setLang(lang){
   const d = T[lang] || T.en;
