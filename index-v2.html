@@ -1,0 +1,1670 @@
+<!doctype html>
+<html lang="en" data-page="landing">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="BUSAN MAJI by JUNGSAEMMOOL: free artist makeup pop-up at Gimhae International Airport (PUS) arrivals 1F.">
+<title>BUSAN MAJI | JUNGSAEMMOOL Gimhae Airport Free Makeup Pop-up</title>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jsm-busan-maji.vercel.app/">
+<meta property="og:title" content="BUSAN MAJI | JUNGSAEMMOOL Gimhae Airport Free Makeup Pop-up">
+<meta property="og:description" content="BUSAN MAJI by JUNGSAEMMOOL: free artist makeup pop-up at Gimhae International Airport (PUS) arrivals 1F.">
+<meta property="og:image" content="https://jsm-busan-maji.vercel.app/img/og-thumb.jpg?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://jsm-busan-maji.vercel.app/img/og-thumb.jpg?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500;600;700;900&family=Noto+Sans+KR:wght@300;400;500;600;700;900&family=Noto+Sans+JP:wght@300;400;500;600;700;900&family=Noto+Sans+TC:wght@300;400;500;600;700;900&family=Noto+Sans+SC:wght@300;400;500;600;700;900&display=swap">
+<style>
+/* Layout: monochrome editorial page (brand black/white) with one warm "skin" tone;
+   airport vernacular (PUS arrivals board, boarding-pass coupon) carries the welcome idea. */
+:root{
+  --ink:#141312;        /* brand black */
+  --paper:#ffffff;      /* brand white */
+  --mist:#f5f2ef;       /* warm off-white panels */
+  --nude:#e7d6c8;       /* skin / Nuder tone, the one accent */
+  /* text colours with a little transparency (backgrounds keep the solid tokens) */
+  --ink-t:rgba(20,19,18,.86); --paper-t:rgba(255,255,255,.88); --nude-t:rgba(231,214,200,.9);
+  --nude-deep:#b98f76;
+  --line:#d9d3cd;
+  --muted:#6f6964;
+  /* One family everywhere: Noto Sans; the CJK cut is ordered per language below */
+  --cjk:"Noto Sans KR","Noto Sans JP","Noto Sans TC","Noto Sans SC";
+  --body:"Noto Sans", var(--cjk), -apple-system, "Segoe UI", "Hiragino Sans", "PingFang TC", "Malgun Gothic", sans-serif;
+  --display:var(--body);
+  --hangul:var(--body);
+  --mono:var(--body);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink-t);font-family:var(--body);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--paper)}
+img{max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{text-wrap:balance;margin:0;font-weight:800;letter-spacing:-.025em;line-height:1.15}
+p{margin:0}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+/* Header */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.logo{display:flex;flex-direction:column;align-items:center;gap:5px;text-decoration:none;white-space:nowrap}
+.logo-img{height:22px;width:auto;display:block}
+.logo-sub{height:8px;width:auto;display:block;opacity:.72}
+.foot-logo{height:16px;width:auto;display:block}
+.hero-logo img{height:clamp(22px,2.6vw,34px);width:auto;display:block;align-self:flex-start}
+.logo b{font-family:var(--body);font-weight:700;font-size:15px;letter-spacing:.32em}
+.logo span{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--muted)}
+nav.links{display:flex;gap:clamp(28px,4.2vw,60px);font-size:13px;font-weight:500;letter-spacing:.04em}
+nav.links a{text-decoration:none;color:var(--muted)}
+nav.links a:hover{color:var(--ink-t)}
+.langs{display:flex;gap:2px;border:1px solid var(--ink);border-radius:999px;padding:3px}
+.langs button{font:inherit;font-size:12px;font-weight:600;border:0;background:transparent;color:var(--ink-t);padding:5px 10px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.langs button[aria-pressed="true"]{background:var(--ink);color:var(--paper-t)}
+@media (max-width:900px){nav.links{display:none}}
+@media (max-width:560px){.logo span{display:none}.logo-img{height:18px}.logo-sub{height:7px}.logo b{font-size:13px;letter-spacing:.22em}.langs button{padding:5px 7px;font-size:11px}}
+@media (max-width:420px){.bar{flex-direction:column;align-items:flex-start;gap:6px;padding-block:10px}.langs{align-self:stretch;justify-content:space-between}}
+
+/* Hero */
+.hero{background:var(--ink);color:var(--paper-t);overflow:hidden;position:relative;isolation:isolate}
+/* cushion photo: right side of the hero, fading into black so the copy stays readable */
+.hero-bg{position:absolute;top:0;bottom:0;right:0;width:min(62%,820px);z-index:-1;pointer-events:none;animation:bgIn 1.6s .1s ease both}
+.hero-bg img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 35%}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--ink) 0,rgba(20,19,18,.82) 30%,rgba(20,19,18,.45) 62%,rgba(20,19,18,.62) 100%),linear-gradient(0deg,var(--ink) 0,rgba(20,19,18,0) 34%)}
+@keyframes bgIn{from{opacity:0;transform:scale(1.06)}}
+@media (max-width:760px){.hero-bg{width:100%}.hero-bg::after{background:linear-gradient(180deg,rgba(20,19,18,.45) 0,rgba(20,19,18,.72) 40%,var(--ink) 78%)}}
+.hero .wrap{padding-block:56px 52px}
+.hero .eyebrow{color:var(--nude-t)}
+.hero-meta{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:3px;font-size:13px;color:#bdb6b0;letter-spacing:.03em}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end;margin-top:30px}
+.hero-grid>*{min-width:0}
+.hero h1{font-size:clamp(40px,7vw,100px);line-height:1.16;font-weight:700;letter-spacing:-.03em}
+.hero h1 em{font-style:normal;color:var(--nude-t)}
+.hero-logo{display:flex;flex-direction:column;gap:8px;margin:0 0 10px;font-family:var(--body);font-weight:700;font-size:clamp(20px,2.4vw,30px);letter-spacing:.42em;color:var(--paper-t);line-height:1}
+.hero-logo{animation:rise .8s .08s cubic-bezier(.2,.8,.2,1) both}
+/* lockup like the brand's sub-line logos (e.g. INSPIRATION): small, widely tracked BUSAN MAJI to the right of the logo, on its baseline, built from the logo's own letterforms (img/busan-maji_wh.png) */
+.hero-logo{width:max-content;max-width:100%;flex-direction:row;align-items:flex-end;gap:clamp(12px,1.4vw,18px)}
+.hero-logo img.sub{align-self:flex-end;height:clamp(8.5px,.86vw,11.5px);width:auto;opacity:.72}
+@media (max-width:560px){.hero-logo{letter-spacing:.28em}}
+.maji-word{font-weight:900;font-size:clamp(96px,14vw,210px);line-height:.86;color:var(--nude-t);writing-mode:vertical-rl;letter-spacing:-.04em}
+.maji-box{display:flex;align-items:flex-end;gap:14px}
+.maji-tag{writing-mode:vertical-rl;font-size:14px;letter-spacing:.14em;color:#bdb6b0;white-space:nowrap;margin:0;animation:rise .8s 1.1s cubic-bezier(.2,.8,.2,1) both}
+.maji-tag b{color:var(--nude-t);font-weight:900}
+.maji-def{font-size:13px;color:#bdb6b0;margin-top:6px;white-space:nowrap}
+@media (max-width:640px){.maji-def{white-space:normal}}
+.maji-def b{color:var(--paper-t);font-weight:700;margin-right:6px}
+.hero .lead{font-size:clamp(15px,1.3vw,18px);color:#d6cfc8;max-width:none;margin-top:26px;white-space:nowrap}
+@media (max-width:900px){.hero .lead{white-space:normal;max-width:36em}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #3a3734;border-bottom:1px solid #3a3734;margin-top:44px}
+.stat{padding:24px 16px 24px 0;min-width:0}
+.stat+.stat{padding-left:20px;border-left:1px solid #3a3734}
+.stat strong{display:block;font-weight:900;font-size:clamp(40px,5.4vw,72px);line-height:1;letter-spacing:-.04em}
+.stat.hot strong{color:var(--nude-t)}
+.stat>span{display:block;font-size:13px;color:#bdb6b0;margin-top:10px}
+.stat strong span{font:inherit;color:inherit}
+.stat strong .upto{font-size:clamp(12px,1.1vw,15px);font-weight:700;letter-spacing:0;margin-right:6px;vertical-align:.25em;color:#bdb6b0}
+.hero .btn.solid{background:var(--nude);color:var(--ink-t);border-color:var(--nude)}
+.hero .btn.solid:hover{background:var(--paper);border-color:var(--paper)}
+.hero .btn.ghost{border-color:var(--paper);color:var(--paper-t)}
+.hero .btn.ghost:hover{background:rgba(255,255,255,.08)}
+.ticker{background:var(--nude);color:var(--ink-t);overflow:hidden;white-space:nowrap;border-bottom:1px solid var(--ink)}
+.ticker .track{display:inline-flex;animation:tick 45s linear infinite;padding-block:16px;font-weight:600;font-size:clamp(18px,2.2vw,28px);letter-spacing:-.02em}
+.ticker .track span{padding-inline:20px}
+.ticker .track i{font-style:normal;font-weight:400}
+@keyframes tick{to{transform:translateX(-50%)}}
+@media (max-width:760px){.hero-grid{grid-template-columns:1fr}.maji-box{order:-1;flex-wrap:wrap;gap:6px 14px}.maji-word{writing-mode:horizontal-tb;font-size:clamp(76px,24vw,128px)}.maji-tag{writing-mode:horizontal-tb;padding-bottom:14px}.stats{grid-template-columns:1fr 1fr}.stat:nth-child(3){padding-left:0;border-left:0}.stat:nth-child(n+3){border-top:1px solid #3a3734}}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:15px 26px;border:1px solid var(--ink)}
+.btn.solid{background:var(--ink);color:var(--paper-t)}
+.btn.solid:hover{background:#000}
+.btn.ghost:hover{background:var(--mist)}
+
+/* Sections */
+section.block{padding-block:88px;border-bottom:1px solid var(--line)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:44px}
+.head h2{font-size:clamp(24px,3.2vw,34px);font-weight:900;letter-spacing:-.04em;line-height:1.06;margin-top:10px}
+.head .eyebrow{color:var(--nude-deep);font-weight:700}
+.head p{max-width:30em;color:var(--muted)}
+
+/* Steps + pass */
+.how{max-width:860px}
+.how>*{min-width:0}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.steps li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;padding-block:24px;border-top:1px solid var(--line)}
+.steps li:last-child{border-bottom:1px solid var(--line)}
+.steps .n{font-size:48px;font-weight:900;line-height:1;color:var(--nude-deep)}
+.steps h3{font-size:19px;font-weight:600;margin-bottom:6px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border:1px solid var(--ink)}
+.tag.fill{background:var(--ink);color:var(--paper-t)}
+.tag.nude{background:var(--nude);border-color:var(--nude-deep)}
+.steps p{color:#4a4642;font-size:15px}
+.express{margin-top:28px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 18px;align-items:start;border:0;background:var(--mist);padding:20px 22px}
+.express h3{font-size:18px;font-weight:700;margin-bottom:4px}
+.express p{color:#4a4642;font-size:14.5px}
+@media (max-width:560px){.express{grid-template-columns:1fr}.express .tag{justify-self:start}}
+.sns{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.sns span{font-size:12px;font-weight:700;padding:4px 10px;border:1px solid var(--ink)}
+.sns span.ht{background:var(--nude);border-color:var(--nude-deep)}
+.sns a.fw{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:4px 10px;border:1px solid var(--ink);background:var(--ink);color:var(--paper-t);text-decoration:none}
+.sns a.fw svg{width:13px;height:13px;fill:currentColor}
+.sns .xhs{font-weight:900;font-size:12px}
+.sns a.fw:hover{background:#000}
+.s4-img{margin-top:16px;background:var(--mist);padding:8px;max-width:440px}
+.s4-img img{display:block;width:100%;height:auto}
+
+.pass{background:var(--ink);color:var(--paper-t);display:grid;grid-template-columns:1fr 150px;position:relative}
+.pass .main{padding:28px;display:grid;gap:22px;min-width:0}
+.pass .top{display:flex;justify-content:space-between;gap:12px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:#bdb6b0}
+.route{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:12px}
+.route small,.grid4 small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:#9e978f;margin-bottom:4px}
+.route strong{font-size:44px;font-weight:900;letter-spacing:-.03em;line-height:1}
+.route .city{font-size:12px;color:#d6cfc8}
+.route .plane{font-size:20px;color:var(--nude-t);align-self:center;justify-self:center;text-align:center;line-height:1}
+.route>div:last-child{text-align:right}
+.grid4{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;border-top:1px dashed #4a4643;padding-top:18px;font-size:13px;font-weight:600}
+.stub{border-left:2px dashed #4a4643;padding:28px 18px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;background:var(--nude);color:var(--ink-t)}
+.stub .off{font-size:60px;font-weight:900;letter-spacing:-.04em;line-height:.9}
+.stub .off small{font-size:22px}
+.stub .off small.upto{display:block;font-size:11px;font-weight:700;letter-spacing:.16em;margin-bottom:4px}
+.stub p{font-size:12px;line-height:1.45}
+.stub .bars{height:44px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 8px,var(--ink) 8px 11px,transparent 11px 13px)}
+/* classic coupon: nude ticket with half-circle notches and a dashed tear line */
+.cpn{display:grid;grid-template-columns:auto 1fr;background:var(--nude);color:var(--ink-t);border-radius:10px;
+  -webkit-mask:radial-gradient(circle 11px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat;
+  mask:radial-gradient(circle 11px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat}
+.cpn-l{padding:18px 22px 18px 28px;border-right:2px dashed rgba(20,19,18,.32);display:grid;justify-items:center;align-content:center;text-align:center}
+.cpn-l .upto{font-size:10px;font-weight:700;letter-spacing:.14em}
+.cpn-l strong{font-size:52px;font-weight:900;letter-spacing:-.04em;line-height:.95}
+.cpn-l strong sup{font-size:.4em;vertical-align:.95em;margin-left:1px}
+.cpn-l b{font-size:12px;font-weight:900;letter-spacing:.32em;padding-left:.32em}
+.cpn-r{padding:18px 28px 18px 20px;display:grid;align-content:center;gap:3px;min-width:0}
+.cpn-r .brand{font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:#6f6964}
+.cpn-r .t{font-size:20px;font-weight:900;letter-spacing:.03em}
+.cpn-r .d{font-size:12px;font-weight:600}
+.cpn-r .p{font-size:11px;color:#6f6964;font-variant-numeric:tabular-nums}
+@media (max-width:520px){.cpn-l{padding:14px 12px 14px 20px}.cpn-l strong{font-size:36px}.cpn-l .upto{font-size:9px}.cpn-l b{font-size:10px}.cpn-r{padding:14px 20px 14px 12px}.cpn-r .brand{font-size:7.5px;letter-spacing:.1em}.cpn-r .t{font-size:15px;white-space:nowrap}.cpn-r .d{font-size:11px}.cpn-r .p{font-size:10px}}
+
+/* skin keyword line under the hero headline */
+.hero .kw{margin-top:14px;font-size:clamp(14px,1.2vw,16px);color:var(--nude-t);font-weight:500;letter-spacing:.01em}
+/* live wait status (staff update status.json from the desk) */
+.wait{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:8px 14px;border:1px solid #4a4643;font-size:14px;color:var(--paper-t)}
+.wait[hidden]{display:none}
+.wait i{width:9px;height:9px;border-radius:50%;background:#7fd19b;box-shadow:0 0 0 4px rgba(127,209,155,.18)}
+.wait.busy i{background:#e7c07a;box-shadow:0 0 0 4px rgba(231,192,122,.18)}
+.wait.full i,.wait.closed i{background:#9e978f;box-shadow:none}
+/* payment chips */
+.pays{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px;font-size:12px}
+.pays-t{color:var(--muted);margin-right:4px}
+.pays span.pc{border:1px solid #d9d0c7;padding:3px 9px;white-space:nowrap}
+/* posting guide */
+.post-guide{margin-top:16px;background:var(--mist);padding:16px 18px;max-width:560px}
+.pg-t{font-size:13px;font-weight:700}
+.pg-cap{margin-top:6px;font-size:14px;line-height:1.6;color:#4a4642}
+.pg-btns{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+.copy-btn{font:inherit;font-size:13px;font-weight:700;padding:9px 14px;min-height:40px;border:1px solid var(--ink);background:var(--ink);color:var(--paper-t);cursor:pointer}
+.copy-btn.ghost{background:transparent;color:var(--ink-t)}
+.copy-btn:focus-visible{outline:2px solid var(--nude-deep);outline-offset:2px}
+.pg-msg{font-size:12px;color:var(--muted)}
+.posts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:12px}
+.posts a{display:block;font-size:12px;color:var(--ink-t)}
+.posts img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+
+/* ===== Step 3 coupon as a boarding pass: ink stripe + cream ticket + tear-off stub; departure cycles through JP/TW/CN airports ===== */
+
+.bp{position:relative;display:grid;grid-template-columns:40px minmax(0,1fr) 186px;background:#f6f0e8;color:#141312;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(20,19,18,.12);font-family:var(--body)}
+.bp small{display:block;font-size:10px;letter-spacing:.14em;color:#8f8882;font-weight:500}
+.bp b{display:block;font-size:13px;font-weight:600;letter-spacing:.02em}
+.bp svg{display:inline-block;vertical-align:middle}
+.bp-side{background:#141312;color:#e7d6c8;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:14px 0}
+.bp-side svg{width:20px;height:20px;fill:currentColor}
+.bp-side svg[fill=none]{fill:none}
+.bp-side span{writing-mode:vertical-rl;transform:rotate(180deg);font-size:11px;letter-spacing:.32em;font-weight:500}
+.bp-main{position:relative;padding:16px 22px 14px;border-right:2px dashed rgba(20,19,18,.25)}
+.bp-top{display:grid;grid-template-columns:auto 1fr;align-items:start;gap:12px}
+.bp-title{text-align:center;padding-right:60px}
+.bp-brand{display:flex;flex-direction:column;align-items:center;gap:7px;padding-top:4px}
+.bp-brand img{display:block;width:min(210px,100%);height:auto}
+.bp-brand img.sub{width:min(136px,66%);opacity:.7}
+.bp-title strong{display:block;font-size:clamp(28px,3.4vw,40px);font-weight:300;letter-spacing:.24em;line-height:1.05;padding-left:.24em}
+.bp-title em{display:block;font-style:normal;font-size:10px;letter-spacing:.3em;color:#b98f76;font-weight:600;margin-top:4px}
+.bp-route{display:grid;grid-template-columns:minmax(0,1fr) minmax(48px,.7fr) minmax(0,1fr);align-items:center;gap:10px;margin-top:14px}
+.bp-route strong{display:block;font-size:clamp(30px,3.6vw,42px);font-weight:700;letter-spacing:.02em;line-height:1}
+.bp-city{display:block;font-size:10px;letter-spacing:.12em;color:#b98f76;font-weight:600;margin-top:4px;min-height:1.2em}
+.bp-to{text-align:right}
+.bp-fly{display:flex;align-items:center;gap:6px;color:#141312}
+.bp-fly i{flex:1;border-top:1px dashed rgba(20,19,18,.35)}
+.bp-fly svg{width:20px;height:20px;fill:currentColor}
+.bp-code{display:inline-block;transition:opacity .35s,transform .35s}
+.bp-code.swap,.bp-city.swap{opacity:0;transform:translateY(-6px)}
+.bp-city{transition:opacity .35s}
+.bp-grid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1.2fr) minmax(0,.9fr) minmax(0,1.1fr);gap:10px;margin-top:16px;padding-top:12px;border-top:1px solid rgba(20,19,18,.12)}
+.bp-grid b{font-size:12px;white-space:nowrap}
+.bp-wish{margin-top:12px;font-size:10px;letter-spacing:.22em;color:#b98f76;font-weight:700}
+.bp-wish svg{width:14px;height:14px;fill:#141312;margin-left:4px}
+.bp-stamp{position:absolute;right:14px;top:14px;width:70px;height:70px;color:#b98f76;transform:rotate(-14deg);opacity:.85}
+.bp-stub{position:relative;display:flex;flex-direction:column;gap:8px;padding:0 16px 14px}
+.bp-stub::before,.bp-stub::after{content:"";position:absolute;left:-11px;width:20px;height:20px;border-radius:50%;background:var(--paper)}
+.bp-stub::before{top:-10px}.bp-stub::after{bottom:-10px}
+.bp-head{margin:0 -16px 4px;background:#141312;color:#e7d6c8;font-size:10px;letter-spacing:.24em;font-weight:600;padding:9px 16px;display:flex;justify-content:space-between;align-items:center}
+.bp-head svg{width:16px;height:16px;fill:currentColor}
+.bp-s b{font-size:22px;font-weight:700;letter-spacing:.02em}
+.bp-off{margin-top:2px;position:relative}
+.bp-off strong{display:block;font-size:26px;font-weight:700;color:#b98f76;letter-spacing:-.01em;line-height:1.1}
+.bp-off > span{display:block;font-size:11px;color:#6f6964;margin-top:2px}
+.bp-bar{height:34px;margin-top:auto;background:repeating-linear-gradient(90deg,#141312 0 2px,transparent 2px 4px,#141312 4px 5px,transparent 5px 8px,#141312 8px 11px,transparent 11px 13px)}
+}
+.pass-note{margin-top:10px;font-size:12px;color:var(--muted)}
+/* notes under the roulette and under the boarding pass: right-aligned, same muted colour */
+.steps .roul-note{align-self:stretch;width:auto;margin:-10px 0 0;text-align:right;color:var(--muted)}
+.steps .bp-row+.pass-note{text-align:right;margin-top:14px;color:var(--muted)}
+@media (max-width:600px){.steps .roul-note,.steps .bp-row+.pass-note{font-size:11px}}
+/* compact coupon inside step 3 */
+.coupon-slot{margin-top:16px;max-width:720px}
+.pass.mini{grid-template-columns:1fr 104px}
+.pass.mini .main{padding:16px 18px;gap:12px}
+.pass.mini .top{font-size:9px}
+.pass.mini .route strong{font-size:28px}
+.pass.mini .route .city{font-size:10px}
+.pass.mini .route .plane{font-size:15px}
+.pass.mini .route small,.pass.mini .grid4 small{font-size:8.5px}
+.pass.mini .grid4{font-size:11px;padding-top:10px;gap:8px}
+.pass.mini .stub{padding:16px 12px;gap:8px}
+.pass.mini .stub .off{font-size:40px}
+.pass.mini .stub .off small{font-size:16px}
+.pass.mini .stub .off small.upto{font-size:9px}
+.pass.mini .stub p{font-size:10px}
+.pass.mini .stub .bars{height:28px}
+@media (max-width:900px){.how{grid-template-columns:1fr}}
+@media (max-width:520px){.pass{grid-template-columns:1fr}.stub{border-left:0;border-top:2px dashed #4a4643;flex-direction:row;align-items:center;flex-wrap:wrap}.stub .bars{width:100%}.route strong{font-size:34px}.grid4{grid-template-columns:1fr 1fr}}
+
+/* Arrivals board (looks) */
+.board{background:var(--ink);color:var(--paper-t);overflow-x:auto}
+.board table{width:100%;border-collapse:collapse;min-width:620px;font-variant-numeric:tabular-nums}
+.board th{font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#9e978f;text-align:left;padding:18px 24px;border-bottom:1px solid #3a3734}
+.board table{color:inherit;font-size:inherit}
+.board td{padding:22px 24px;border-bottom:1px solid #2c2a28;vertical-align:middle}
+.board tr:last-child td{border-bottom:0}
+.board .code{font-family:var(--mono);color:var(--nude-t);font-size:14px}
+.board .name{font-size:26px;font-weight:800;letter-spacing:-.02em}
+.board .desc{color:#cfc8c1;font-size:14px}
+.board .min{font-family:var(--mono)}
+.status{font-family:var(--mono);font-size:12px;letter-spacing:.1em;display:inline-flex;align-items:center;gap:8px;text-transform:uppercase}
+.status::before{content:"";width:8px;height:8px;border-radius:50%;background:#7fd19b;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+
+/* Products */
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+/* every card: fixed 120px photo left; text column with category / name (2-line slot) / description / price pinned to bottom */
+.prod{background:var(--paper);padding:20px;display:grid;grid-template-columns:120px minmax(0,1fr);grid-template-rows:auto auto 1fr auto;column-gap:18px;row-gap:6px;min-width:0}
+.prod>*:not(.art){grid-column:2;margin:0}
+.prod .line{grid-row:1}
+.prod h3{grid-row:2;min-height:2.5em;display:flex;align-items:flex-start}
+.prod>p:not(.line){grid-row:3}
+.prod .price{grid-row:4}
+.prod .art{grid-column:1;grid-row:1 / -1;align-self:start;width:120px;height:120px;max-width:100%;background:var(--mist);overflow:hidden}
+.prod .art img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.prod:hover .art img{transform:scale(1.05)}
+.more{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:32px;text-align:center}
+.more p{font-size:12px;color:var(--muted)}
+.prod .line{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.prod h3{font-family:var(--display);font-size:17px;line-height:1.25}
+.prod p{font-size:13px;color:#4a4642;line-height:1.5}
+.prod .price{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;padding-top:8px;margin-top:4px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+@media (max-width:900px){.products{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.products{grid-template-columns:1fr}}
+
+/* Luggage tag kit */
+.kit{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.kit figure{margin:0;background:var(--mist);display:flex;flex-direction:column;min-width:0}
+.kit .ph{aspect-ratio:5/3;max-width:100%;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:12px}
+.kit .ph img{width:100%;height:100%;object-fit:contain;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.kit figure:hover .ph img{transform:scale(1.04)}
+.kit figcaption{padding:4px 26px 28px;display:grid;gap:8px;align-content:start}
+.kit .n{font-weight:900;font-size:36px;line-height:1;color:var(--nude-deep)}
+.kit h3{font-size:20px}
+.kit p{font-size:14.5px;color:#4a4642}
+.kit .kit-langs{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--ink-t);background:var(--nude);justify-self:start;padding:4px 10px;margin-top:4px}
+@media (max-width:900px){.kit{grid-template-columns:1fr}}
+/* compact version inside step 4 */
+.kit.mini{grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px;max-width:640px}
+.kit.mini .ph{padding:6px}
+.kit.mini figcaption{padding:4px 10px 12px;gap:4px}
+.kit.mini .n{font-size:16px}
+.kit.mini h3{font-size:12.5px;font-weight:700;letter-spacing:0;line-height:1.35}
+
+/* Visit */
+.visit{display:grid;grid-template-columns:1.1fr .9fr;gap:48px}
+.visit>*{min-width:0}
+.facts{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--ink)}
+.facts div{padding:20px 20px 20px 0;border-bottom:1px solid var(--line)}
+.facts dt{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.facts dd{margin:0;font-size:16px;font-weight:600;line-height:1.45}
+.map{background:var(--mist);padding:24px;display:flex;flex-direction:column;gap:14px}
+.map svg{width:100%;height:auto;display:block}
+.map-link{position:relative;display:block;cursor:pointer;transition:opacity .2s}
+.map-link:hover{opacity:.85}
+.map svg text{font-family:var(--body);letter-spacing:.06em}
+.map p{font-size:13px;color:var(--muted)}
+@media (max-width:860px){.visit{grid-template-columns:1fr}}
+@media (max-width:480px){.facts{grid-template-columns:1fr}}
+
+/* FAQ */
+.faq{max-width:none}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding-block:22px;font-size:17px;font-weight:600}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--display);font-size:26px;line-height:1}
+.faq details[open] summary::after{content:"−"}
+.faq details p{padding-bottom:22px;color:#4a4642;max-width:42em}
+.sns-follow{max-width:820px;margin-top:48px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+/* PC: channel row spans the full FAQ width - label at the left edge, icons at the right edge */
+@media (min-width:601px){.sns-follow{max-width:none}}
+.sns-follow p{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--nude-deep)}
+.sns-follow ul{list-style:none;margin:0;padding:0;display:flex;gap:10px;flex-wrap:wrap}
+.sns-follow a{width:48px;height:48px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;color:var(--ink-t);transition:background .2s,color .2s,border-color .2s}
+.sns-follow a:hover,.sns-follow a:focus-visible{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sns-follow a[aria-disabled="true"]{opacity:.35;pointer-events:none}
+.sns-follow svg{width:20px;height:20px;fill:currentColor}
+.sns-follow .xhs-ic{font-size:10.5px;font-weight:900;letter-spacing:-.02em;line-height:1}
+
+/* Final band + footer */
+.final{background:var(--ink);color:var(--nude-t);padding-block:96px;position:relative;overflow:hidden;isolation:isolate}
+.final .btn.solid{background:var(--nude);color:var(--ink-t);border-color:var(--nude)}
+.final .btn.solid:hover{background:var(--paper);border-color:var(--paper)}
+.final .in{display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap}
+.final h2{white-space:pre-line;font-size:clamp(36px,6vw,80px);font-weight:700;letter-spacing:-.04em;line-height:1.04;max-width:13em}
+footer{background:var(--ink);color:#bdb6b0;padding-block:22px calc(22px + env(safe-area-inset-bottom,0px));font-size:13px}
+footer .in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer b{color:var(--paper-t);letter-spacing:.3em;font-size:14px}
+/* mobile: coupon note shrinks a touch so it stays on one line */
+@media (max-width:600px){footer [data-i18n=foot_note]{font-size:min(13px,calc((100vw - 40px) / 27.5))}}
+/* mobile footer: tighter rows, shorter band */
+@media (max-width:600px){footer{padding-block:16px calc(16px + env(safe-area-inset-bottom,0px))}footer .in{row-gap:8px}}
+
+/* ===== Motion ===== */
+/* Hero: one entrance sequence on load */
+@keyframes rise{from{opacity:0;transform:translateY(36px)}}
+@keyframes majiIn{from{opacity:0;transform:translateX(90px) scale(.92)}}
+@keyframes emGlow{from{color:var(--paper-t)}}
+.hero .eyebrow{animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
+.hero-meta{animation:rise .7s .08s cubic-bezier(.2,.8,.2,1) both}
+.hero h1{animation:rise .9s .18s cubic-bezier(.2,.8,.2,1) both}
+.hero h1 em{animation:emGlow 1s 1s ease both}
+.maji-word{animation:majiIn 1.2s .3s cubic-bezier(.2,.8,.2,1) both}
+.hero .lead{animation:rise .8s .45s cubic-bezier(.2,.8,.2,1) both}
+.maji-def{animation:rise .8s .55s cubic-bezier(.2,.8,.2,1) both}
+.stat{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
+.stat:nth-child(1){animation-delay:.7s}.stat:nth-child(2){animation-delay:.8s}.stat:nth-child(3){animation-delay:.9s}.stat:nth-child(4){animation-delay:1s}
+.hero .ctas{animation:rise .8s 1.15s cubic-bezier(.2,.8,.2,1) both}
+
+/* Scroll reveals: only elements below the fold get .pre, so the page is complete without JS */
+html,body{overflow-x:clip}
+.rv{transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.rv.pre{opacity:0}
+.rv.pre[data-fx="up"]{transform:translateY(48px)}
+.rv.pre[data-fx="left"]{transform:translateX(-70px)}
+.rv.pre[data-fx="right"]{transform:translateX(80px) rotate(1.5deg)}
+.rv.pre[data-fx="zoom"]{transform:scale(.86)}
+.rv.pre[data-fx="flip"]{transform:perspective(700px) rotateX(-85deg);transform-origin:50% 0}
+.rv[data-fx="split"],.rv.pre[data-fx="split"]{opacity:1;transform:none}
+.w{display:inline-block;transition:opacity .6s ease,transform .8s cubic-bezier(.2,.9,.25,1.15);transition-delay:calc(var(--d,0s) + var(--i) * 45ms)}
+.pre .w{opacity:0;transform:translateY(.8em) rotate(6deg)}
+
+/* Language-specific type tuning */
+html[lang="ja"]{--cjk:"Noto Sans JP","Noto Sans KR","Noto Sans TC","Noto Sans SC"}
+html[lang="zh-TW"]{--cjk:"Noto Sans TC","Noto Sans JP","Noto Sans KR","Noto Sans SC"}
+html[lang="zh-CN"]{--cjk:"Noto Sans SC","Noto Sans TC","Noto Sans JP","Noto Sans KR"}
+html[lang="ja"] .hero h1,html[lang^="zh"] .hero h1,html[lang="ko"] .hero h1{font-size:clamp(34px,5.6vw,80px);line-height:1.34;letter-spacing:-.025em}
+html[lang="ko"] .hero h1{word-break:keep-all}
+@media (min-width:761px){html[lang="en"] .hero h1{font-size:clamp(32px,3.7vw,50px);line-height:1.24;white-space:nowrap}}
+@media (min-width:761px){html[lang="ja"] .hero h1,html[lang^="zh"] .hero h1,html[lang="ko"] .hero h1{font-size:clamp(32px,3.9vw,54px);white-space:nowrap}}
+html[lang="ja"] .head h2,html[lang^="zh"] .head h2,html[lang="ko"] .head h2,
+html[lang="ja"] .final h2,html[lang^="zh"] .final h2,html[lang="ko"] .final h2{letter-spacing:-.03em;line-height:1.15}
+
+/* ===== Hero E: minimal ivory, light sans, cut-out cushion bleeding off the right edge (overrides the older dark hero rules) ===== */
+.hero.e{background:var(--ink);color:var(--paper-t);overflow:hidden;position:relative}
+.hero.e .e-grid{position:relative;padding-block:clamp(48px,7vw,104px) clamp(36px,4vw,56px)}
+.hero.e .e-copy{position:relative;z-index:1;max-width:min(640px,56vw)}
+.hero.e .e-k{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--nude-t);font-weight:500}
+.hero.e .e-when+.e-k{margin-top:8px}
+@media (min-width:761px){.hero.e .e-copy{padding-top:55px}}
+html[lang] .hero.e h1{margin-top:26px;font-size:clamp(34px,4.3vw,60px);line-height:1.3;font-weight:300;letter-spacing:-.035em;white-space:normal;word-break:keep-all;color:var(--paper-t);animation:rise .9s .1s cubic-bezier(.2,.8,.2,1) both}
+html[lang] .hero.e h1 em{display:block;font-style:normal;font-weight:500;color:var(--paper-t);animation:none}
+.hero.e .e-sub{margin-top:24px;font-size:15px;line-height:1.8;color:#bdb6b0;max-width:34em;font-weight:300}
+.hero.e .kw{margin-top:6px;font-size:13px;color:var(--nude-t);font-weight:500}
+.hero.e .ctas{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-top:34px}
+.hero.e .btn.solid{background:var(--nude);color:var(--ink);border-color:var(--nude);letter-spacing:.2em;font-size:12px;padding:16px 28px}
+.hero.e .btn.solid:hover{background:var(--paper);border-color:var(--paper)}
+.hero.e .wait{margin-top:0;border-color:#4a4643;color:var(--paper-t);font-size:13px}
+.hero.e .e-stats{grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #3a3734;border-bottom:0;margin-top:clamp(40px,6vw,72px)}
+.hero.e .e-stats .stat{padding:18px 12px 0 0;border:0}
+.hero.e .e-stats .stat strong{font-weight:300;font-size:clamp(22px,2.2vw,30px);letter-spacing:-.02em;color:var(--paper-t)}
+.hero.e .e-stats .stat>span{margin-top:6px;font-size:12px;color:#9e978f}
+.hero.e .e-when{margin-top:26px;font-size:11px;letter-spacing:.22em;color:#8f8882}
+.hero.e .e-pic{position:absolute;right:max(5vw,16px);top:0;width:min(38vw,540px);z-index:0;pointer-events:none}
+.hero.e .e-art{position:relative;filter:drop-shadow(0 30px 60px rgba(0,0,0,.55))}
+.hero.e .e-pic img{display:block;width:100%;height:auto}
+@media (max-width:760px){
+  .hero.e .e-grid{display:flex;flex-direction:column;padding-top:0}
+  .hero.e .e-copy{max-width:none}
+  .hero.e .e-pic{position:relative;order:-1;right:auto;top:auto;width:auto;height:250px;margin:0 calc(-1 * max(5vw,16px)) 8px;overflow:hidden}
+  .hero.e .e-art{position:absolute;right:max(5vw,16px);top:-30px;width:230px}
+  .hero.e .e-stats{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:14px}
+}
+
+
+
+.final{background:#f2eae3;color:var(--ink-t);padding-block:0}
+.final .in{height:calc((min(36vw - 14px,400px) * 4 / 3 + 192px) / 2);align-items:center;justify-content:center}
+.final h2{position:relative;z-index:1;color:rgba(20,19,18,.7);white-space:nowrap;font-size:clamp(19px,3.1vw,44px);text-align:left;width:max-content;max-width:100%;margin-inline:auto}
+.final-photo{position:absolute;right:0;bottom:0;z-index:0;height:100%;width:auto;max-width:none;mix-blend-mode:multiply;filter:brightness(1.065);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%),linear-gradient(180deg,transparent,#000 6%);mask-image:linear-gradient(90deg,transparent,#000 10%),linear-gradient(180deg,transparent,#000 6%);-webkit-mask-composite:source-in;mask-composite:intersect}
+@media (max-width:760px){.final .in{height:auto;flex-direction:column;align-items:center;padding-top:48px}.final-photo{position:static;width:100vw;height:calc((min(100vw - 36px,360px) * 4 / 3 + 96px) / 2);object-fit:cover;object-position:50% 0;margin-left:calc(50% - 50vw);-webkit-mask-image:linear-gradient(180deg,transparent,#000 10%);mask-image:linear-gradient(180deg,transparent,#000 10%)}}
+.final .in{position:relative}
+.final-logo{position:absolute;top:28px;left:max(20px,env(safe-area-inset-left,0px));z-index:1;align-items:center}
+@media (min-width:761px){.final h2{left:-48px}}
+/* the closing line breaks in two only on mobile */
+@media (min-width:601px){.final h2 br{display:none}}
+/* mobile: closing line sits a little to the left */
+@media (max-width:600px){.final h2{left:-24px}}
+@media (max-width:760px){.final-logo{position:static;align-self:flex-start;margin-bottom:28px}.final .in{padding-top:28px}}
+.steps p.art-lead{margin-top:16px;font-weight:600;color:var(--ink-t)}
+.art-looks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px;max-width:640px}
+.art-looks figure{margin:0;min-width:0}
+.art-looks img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:4px}
+.art-looks .look-no{display:block;margin-top:8px;font-size:17px;font-weight:700;letter-spacing:.08em;color:var(--nude-deep)}
+.art-looks .look-desc{display:block;margin-top:4px;font-size:13px;line-height:1.55;color:#4a4642;word-break:keep-all}
+.art-looks .look-time{display:block;margin-top:6px;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--nude-deep)}
+.art-looks .look-name{display:block;margin-top:2px;font-size:14px;font-weight:700;line-height:1.3}
+/* four stages as headed categories, no step numbers */
+.how .steps li{grid-template-columns:minmax(0,1fr);gap:0;padding-block:44px;border-top:0;border-bottom:0}
+.how .steps li>.n{display:none}
+.how .steps li>div>h3{font-size:clamp(24px,3.2vw,34px);font-weight:700;letter-spacing:-.03em;margin-bottom:14px}
+@media (max-width:560px){.how .steps li{padding-block:32px}}
+/* hero: end the stats divider before the product image on the right */
+@media (min-width:761px){.hero.e .e-stats{max-width:calc(min(100vw,1180px) - max(5vw,16px) - min(38vw,540px) - 70px)}.hero.e .e-stats .stat>span{word-break:keep-all}}
+/* roulette wheel (same look as roulette.html) to the left of the boarding pass; spins on click for fun, the real coupon spin happens at the booth */
+.bp-row{display:flex;flex-direction:column;align-items:flex-start;gap:20px}
+.bp-row>.bp{width:100%;min-width:0}
+.bp-spinbox{align-self:center;display:flex;flex-direction:column;align-items:center;gap:10px;width:min(340px,92%)}
+.bp-wheel{position:relative;width:100%;aspect-ratio:1;flex:none;align-self:center;padding:0;border:0;background:none;cursor:pointer;border-radius:50%}
+.bp-wheel:focus-visible{outline:3px solid #b98f76;outline-offset:3px}
+.bp-spin{transform-origin:0 0;transition:transform 4.5s cubic-bezier(.12,.62,.08,1)}
+.bp-row>.bp{zoom:.86}
+@media (prefers-reduced-motion:reduce){.bp-spin{transition-duration:.01s}}
+.bp-wheel svg{display:block;width:100%;height:100%}
+@media (min-width:1000px){.bp-row{width:520px}.bp-row>.bp{width:650px;zoom:.8}.bp-spinbox{width:380px}.bp-row .bp-grid b{font-size:11px;letter-spacing:0}}
+/* PC: roulette + boarding pass bigger and centred on the page (same width as the look cards) */
+@media (min-width:601px){
+.how .coupon-slot{width:min(1040px,100cqw);max-width:none;margin-left:calc((100cqw - min(1040px,100cqw)) / 2)}
+.how .bp-row{width:100%;align-items:center;gap:28px}
+.how .bp-spinbox{width:min(750px,80%)}
+.how .bp-row>.bp{width:min(880px,100%);zoom:1}
+.how .bp-row+.pass-note{width:min(880px,100%);margin-inline:auto}
+.how .bp-row>.roul-note{align-self:center;width:min(880px,100%);margin-bottom:28px}  /* PC: more room between the roulette and the ticket */
+.how .bp-row .bp-grid b{font-size:13px;letter-spacing:.02em}
+}
+/* product card + luggage tag steps on one full-width black band */
+.how .steps li.step-dark{background:#141312;color:#fff;box-shadow:0 0 0 100vmax #141312;clip-path:inset(0 -100vmax)}
+.how .steps li.step-dark+li.step-dark{margin-top:-1px}
+.how .steps li.step-dark>div>h3{color:#fff}
+.how .steps li.step-dark>div>p{color:#cfc8c1}
+.how .steps li.step-dark>div>h3 .tag.fill{background:#e7d6c8;border-color:#e7d6c8;color:#141312}
+.how .steps li.step-dark .sns a.fw{background:transparent;color:#e7d6c8;border-color:rgba(231,214,200,.45)}
+.how .steps li.step-dark .kit figure{color:#141312}
+/* express block continues the black band; luggage tag cards stacked vertically */
+.how .express{margin-top:-2px;position:relative;z-index:1;border:0;background:#141312;color:#fff;padding:36px 0 44px;box-shadow:0 0 0 100vmax #141312;clip-path:inset(0 -100vmax)}
+.how .express h3{color:#fff}
+.how .express p{color:#cfc8c1}
+.how .express .tag.fill{background:#e7d6c8;border-color:#e7d6c8;color:#141312}
+.how .steps li .kit.mini{grid-template-columns:minmax(0,1fr);max-width:320px}
+.how .steps li .kit.mini figcaption{display:flex;align-items:baseline;gap:8px}   /* caption beside the number */
+.how .steps li .kit.mini figcaption h3{margin:0;min-width:0}
+/* phones: keep all three looks readable at a glance */
+@media (max-width:600px){
+.art-looks{gap:6px}
+.art-looks .look-no{margin-top:6px;font-size:13px;letter-spacing:.04em}
+.art-looks .look-name{font-size:12px;letter-spacing:-.02em}
+.art-looks .look-desc{font-size:11px;line-height:1.45;letter-spacing:-.02em;overflow-wrap:anywhere}
+.art-looks .look-time{margin-top:4px;font-size:11px;letter-spacing:.04em}
+}
+/* phones: nothing runs off the screen */
+@media (max-width:400px){.final h2{max-width:100%;min-width:0;font-size:7.4vw!important;white-space:normal;overflow-wrap:anywhere}}
+@media (max-width:600px){html[lang="ja"] .hero.e h1{font-size:clamp(25px,7.6vw,34px);word-break:normal;line-break:strict;overflow-wrap:anywhere;min-width:0;max-width:100%}html[lang="ja"] .hero.e h1 em{white-space:normal;word-break:auto-phrase}}
+#pays{display:flex;flex-wrap:wrap;gap:6px;min-width:0;max-width:100%}
+@media (max-width:700px){
+.board{overflow-x:visible}
+.board table{display:block;min-width:0}
+.board thead{display:none}
+.board tbody{display:block}
+.board tr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:14px;row-gap:8px;align-items:center;padding:18px 16px;border-bottom:1px solid #2c2a28}
+.board tr:last-child{border-bottom:0}
+.board td{display:block;padding:0;border:0;min-width:0}
+.board td:nth-child(1){grid-area:1/1}
+.board td:nth-child(2){display:contents}
+.board .name{grid-area:1/2/2/4;font-size:20px}
+.board .desc{grid-area:2/2/3/4;word-break:keep-all;overflow-wrap:anywhere}
+.board td:nth-child(3){grid-area:3/2;font-size:13px}
+.board td:nth-child(4){grid-area:3/3;justify-self:end}
+}
+.how .phone-shot{margin:20px 0 0;max-width:300px}
+.how .phone-shot img{display:block;width:100%;height:auto}
+@media (max-width:600px){.how .phone-shot{margin-inline:auto}}
+.how .kit-show{display:flex;flex-wrap:wrap;align-items:center;gap:24px;margin-top:20px}
+.how .kit-show .phone-shot{margin:0;flex:0 0 300px;max-width:100%}
+.how .kit-show .qr-card{margin:0;flex:1 1 300px;max-width:440px}
+.how .qr-card img{display:block;width:100%;height:auto;border:1px solid #3a3734}
+@media (max-width:600px){.how .kit-show{flex-direction:column;gap:18px}.how .kit-show .phone-shot{flex:none;width:300px}.how .kit-show .qr-card{flex:none;width:100%}}
+/* QR scan motion: camera reads the card, then the product list appears (8s, plays once while in view).
+   Without animation (reduced motion) only the product list shows. */
+.how .phone-shot{position:relative}
+.how .phone-shot .scan-cam{position:absolute;left:3.95%;top:1.46%;width:92.1%;height:97.08%;border-radius:14.6% / 6.7%;background:#2b2927;overflow:hidden;opacity:0;pointer-events:none;animation:camShow 8s ease both}
+.scan-cam .isl{position:absolute;left:34.4%;width:31.2%;top:1.32%;height:4.09%;border-radius:99px;background:#000}
+.scan-cam .finder{position:absolute;left:14%;width:72%;top:50%;aspect-ratio:1;transform:translateY(-55%)}
+.how .scan-cam .qr{position:absolute;inset:9%;overflow:hidden;border-radius:8px;background:#fff;animation:qrFocus 8s ease both}
+.how .phone-shot .scan-cam .qr img{position:absolute;width:257.14%;max-width:none;height:auto;left:-18.37%;top:-21.57%}
+.scan-cam .frame{position:absolute;inset:0;--c:#ffd60a;background:linear-gradient(var(--c),var(--c)) 0 0/22% 4px,linear-gradient(var(--c),var(--c)) 0 0/4px 22%,linear-gradient(var(--c),var(--c)) 100% 0/22% 4px,linear-gradient(var(--c),var(--c)) 100% 0/4px 22%,linear-gradient(var(--c),var(--c)) 0 100%/22% 4px,linear-gradient(var(--c),var(--c)) 0 100%/4px 22%,linear-gradient(var(--c),var(--c)) 100% 100%/22% 4px,linear-gradient(var(--c),var(--c)) 100% 100%/4px 22%;background-repeat:no-repeat;animation:frameLock 8s ease both}
+.scan-cam .beam,.how .card-beam{position:absolute;height:3px;border-radius:3px;background:#ffd60a;box-shadow:0 0 14px 4px rgba(255,214,10,.6);opacity:0;animation:beam 8s linear both}
+.scan-cam .beam{left:9%;width:82%}
+.scan-cam .hit{position:absolute;left:50%;top:75%;transform:translateX(-50%);white-space:nowrap;background:#ffd60a;color:#141312;font-size:12px;font-weight:800;padding:7px 14px;border-radius:99px;opacity:0;animation:hit 8s ease both}
+.how .qr-card{position:relative}
+.how .card-beam{left:9%;width:36%;animation-name:cardBeam}
+@keyframes camShow{0%,42%{opacity:1}56%,100%{opacity:0}}
+@keyframes qrFocus{0%{transform:scale(.86);filter:blur(4px)}14%,100%{transform:scale(1);filter:blur(0)}}
+@keyframes frameLock{0%{transform:scale(1.16)}14%{transform:scale(1)}32%{transform:scale(1)}36%{transform:scale(.95)}40%,100%{transform:scale(1)}}
+@keyframes beam{0%,8%{top:10%;opacity:0}11%{opacity:1}20%{top:90%}30%{top:10%;opacity:1}33%,100%{top:10%;opacity:0}}
+@keyframes cardBeam{0%,8%{top:20%;opacity:0}11%{opacity:1}20%{top:78%}30%{top:20%;opacity:1}33%,100%{top:20%;opacity:0}}
+@keyframes hit{0%,32%{opacity:0;margin-top:10px}37%,100%{opacity:1;margin-top:0}}
+/* the phone starts over the product card, then moves to its place */
+.how .kit-show{position:relative;justify-content:center}
+/* the card starts in the middle and moves left as the phone moves right */
+.how .kit-show .qr-card{animation:cardMove 8s cubic-bezier(.6,0,.3,1) both}
+@keyframes cardMove{0%,40%{transform:translateX(var(--cx,0px))}56%,100%{transform:translateX(var(--ce,0px))}}
+/* PC: after the scan the card settles a little to the left */
+@media (min-width:601px){.how .kit-show{--ce:-40px}}
+.how .kit-show .phone-shot{z-index:2;animation:phoneMove 8s cubic-bezier(.6,0,.3,1) both;filter:drop-shadow(0 18px 28px rgba(0,0,0,.55))}
+.how .kit-show .card-beam{display:none}
+@keyframes phoneMove{0%{opacity:0;transform:translate(var(--dx,0px),var(--dy,0px)) scale(var(--ds,.62))}5%,40%{opacity:1;transform:translate(var(--dx,0px),var(--dy,0px)) scale(var(--ds,.62))}56%,100%{opacity:1;transform:none}}
+@media (max-width:600px){.how .kit-show{margin-top:76px;--ds:.5}}
+/* QR scan plays a bit faster (8s -> 6s) */
+.how .kit-show :is(.qr-card,.phone-shot,.scan-cam,.qr,.frame,.beam,.card-beam,.hit){animation-duration:6s}
+@media (max-width:600px){.how .kit-show :is(.qr-card,.phone-shot,.scan-cam,.qr,.frame,.beam,.card-beam,.hit){animation-duration:3s}}   /* mobile: scan plays twice as fast */
+/* PC: card + phone centred on the page like the looks and the roulette */
+@media (min-width:601px){.how .kit-show{width:min(1040px,100cqw);margin-left:calc((100cqw - min(1040px,100cqw)) / 2)}}
+/* looks stacked vertically: photo on the left, description on the right */
+.how .art-looks{grid-template-columns:minmax(0,1fr);gap:14px}
+.how .art-looks figure{display:grid;grid-template-columns:220px minmax(0,1fr);grid-template-rows:1fr auto auto auto auto 1fr;column-gap:22px}
+.how .art-looks img{grid-column:1;grid-row:1/-1}
+.how .art-looks figure>:not(img){grid-column:2;margin-top:0}
+.how .art-looks .look-no{grid-row:2}
+.how .art-looks .look-name{grid-row:3;margin-top:6px;font-size:18px}
+.how .art-looks .look-desc{grid-row:4;margin-top:8px;font-size:15px}
+.how .art-looks .look-time{grid-row:5;margin-top:12px}
+@media (max-width:600px){
+.how .art-looks figure{grid-template-columns:42% minmax(0,1fr);column-gap:14px}
+.how .art-looks .look-no{font-size:15px}
+.how .art-looks .look-name{margin-top:4px;font-size:15px}
+.how .art-looks .look-desc{margin-top:6px;font-size:13px}
+.how .art-looks .look-time{margin-top:8px;font-size:12px}
+}
+/* PC: looks as cards side by side */
+@media (min-width:601px){
+#how>.wrap{container-type:inline-size}
+.how .art-looks{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;width:min(1040px,100cqw);max-width:none;margin-left:calc((100cqw - min(1040px,100cqw)) / 2)}
+.how .art-looks figure{display:block;background:#f6f1eb;border-radius:10px;padding:16px 16px 24px;text-align:center}
+.how .art-looks figure>:not(img){margin-top:0}
+.how .art-looks .look-no{margin-top:18px;font-size:17px}
+.how .art-looks .look-name{margin-top:6px;font-size:20px}
+.how .art-looks .look-desc{margin-top:8px;font-size:15px;max-width:22em;margin-inline:auto}
+.how .art-looks .look-time{margin-top:12px;font-size:13px}
+}
+/* 3D luggage tag (drag to turn) */
+.how .tag3d{position:relative;width:100%;max-width:560px;aspect-ratio:1258/540;margin:22px 0 6px;background:#f4f0ec;border-radius:6px;perspective:1300px;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.how .tag3d.drag{cursor:grabbing}
+.tag3d-turn{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(var(--rx,6deg)) rotateY(var(--ry,-24deg))}
+.how .tag3d img{position:absolute;max-width:none;display:block;pointer-events:none}
+.how .tag3d .strap{left:2.78%;top:4.26%;width:19%;height:auto}
+.tag3d .body{position:absolute;left:21.62%;width:56.76%;top:13.7%;height:72.6%;transform-style:preserve-3d}
+.tag3d .slab{position:absolute;inset:0;border-radius:5% / 9.2%;background:#23211f}
+.how .tag3d .face{left:0;top:0;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.how .tag3d .front{transform:translateZ(7px)}
+.how .tag3d .back{transform:rotateY(180deg) translateZ(7px)}
+.tag3d .hint{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);font-size:12px;font-weight:700;letter-spacing:.12em;color:#8f877f}
+/* the name / QR paper that flips and slides into the tag window */
+.tag3d .paper{position:absolute;left:26.7%;width:42.54%;top:22.42%;height:55.15%;transform-style:preserve-3d;visibility:hidden;pointer-events:none}
+.how .tag3d .paper img{left:0;top:0;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.how .tag3d .paper .p-qr{transform:rotateY(180deg)}
+/* tag cards: small rows, thumbnail left, number and caption right */
+.how .steps li .kit.mini{gap:6px;margin-top:0;max-width:320px}
+.how .steps li .kit.mini figure{flex-direction:row;align-items:center}
+.how .steps li .kit.mini .ph{flex:0 0 92px;aspect-ratio:5/3;padding:4px}
+.how .steps li .kit.mini figcaption{flex:1;min-width:0;padding:4px 10px}
+.how .steps li .tag3d+.kit.mini{margin:14px auto 0}
+/* 3D tag 1.5x */
+.how .tag3d{max-width:840px}
+.how .tag3d .hint{width:max-content;max-width:94%;text-align:center;letter-spacing:0;font-size:clamp(12px,3.4vw,15px);color:#6f6964}
+@media (max-width:600px){.how .tag3d .hint{bottom:-28px;color:#cfc8c1}.how .steps li .tag3d+.kit.mini{margin-top:44px}}   /* hint sits under the panel */
+/* taller 3D panel: the backdrop grows, the tag keeps its proportions */
+.how .tag3d{background:none;margin:calc(22px + 9%) 0 calc(6px + 9%)}
+.how .tag3d::before{content:"";position:absolute;inset:-20% 0;background:#f4f0ec;border-radius:6px}
+.how .tag3d .hint{bottom:calc(-20% + 12px);color:#6f6964}
+/* PC: 3D tag panel bigger (840 -> 1040px) and centred on the page like the sections above */
+@media (min-width:601px){.how .tag3d{max-width:none;width:min(1040px,100cqw);margin-left:calc((100cqw - min(1040px,100cqw)) / 2);margin-right:0}}
+@media (min-width:761px){.hero.e .e-pic{right:max(1vw,8px);width:min(35vw,510px)}}   /* more room between the copy and the image */
+/* live wait board (departure-board style, white digits) */
+.fids-band .fids{width:100%;max-width:520px;background:#0b0a0a;border:1px solid #34312e;border-radius:8px;padding:14px 14px 16px;word-break:keep-all}
+.fids-band .fids-top{display:flex;justify-content:space-between;gap:10px;font-size:11px;letter-spacing:.16em;color:#9e978f;border-bottom:1px solid #2c2a28;padding-bottom:10px}
+.fids-band .fids-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:12px}
+.fids-band .fids small{display:block;font-size:11px;font-weight:700;letter-spacing:.04em;color:#9e978f;margin-bottom:8px}
+.fids-band .fids p{margin:0}
+.fids-band .fids .flap{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.fids-band .fids .flap>span{display:flex;gap:3px}
+.fids-band .fids .flap em{font-style:normal;font:700 28px/1 var(--mono),monospace;color:#fff;background:linear-gradient(#242120 49%,#0b0a0a 49% 51%,#1d1b1a 51%);border-radius:3px;padding:9px 6px;animation:flapIn .6s both}
+.fids-band .fids .flap u{text-decoration:none;font-size:12px;color:#cfc8c1}
+.fids-band .fids-st{display:flex;align-items:center;gap:7px;min-height:46px;font-size:14px;font-weight:700;line-height:1.3;color:#fff}
+.fids-band .fids-st i{width:8px;height:8px;border-radius:50%;background:#7fd19b;flex:none;animation:fidsBlink 1.6s infinite}
+.fids-band .fids.crowd .fids-st i{background:#e7b45a}
+.fids-band .fids.full .fids-st i,.fids-band .fids.closed .fids-st i,.fids-band .fids.none .fids-st i{background:#6f6964;animation:none}
+@keyframes flapIn{from{transform:rotateX(90deg)}}
+@keyframes fidsBlink{50%{opacity:.3}}
+@media (max-width:420px){.fids-band .fids .flap em{font-size:22px;padding:8px 4px}}
+@media (prefers-reduced-motion:reduce){.fids-band .fids .flap em,.fids-band .fids-st i{animation:none}}
+/* wait board sits between the black hero and the first step */
+.fids-band{padding-top:40px}
+.fids-band .fids{max-width:720px;margin:0 auto;color:#fff}
+.fids-band+section.block#how{padding-top:48px}
+/* wait board: solid black, edge to edge */
+.fids-band>.wrap{max-width:none;width:100%;margin:0;padding:0}
+.fids-band .fids{max-width:none;border-width:1px 0;border-radius:0;padding:16px max(5vw,16px) 18px}
+@media (min-width:761px){.fids-band .fids-top,.fids-band .fids-grid{max-width:900px;margin-inline:auto}}
+.fids-band{padding-top:0}   /* board attached right under the black hero */
+.fids-band .fids-grid{text-align:center;grid-template-columns:repeat(3,minmax(0,1fr))}.fids-band .fids .flap,.fids-band .fids-st{justify-content:center}   /* board values centred */
+.fids-band .fids-grid{grid-template-columns:1fr auto 1fr}.fids-band .fids-grid>div:first-child{justify-self:start}.fids-band .fids-grid>div:last-child{justify-self:end}   /* board columns spread apart */
+@media (min-width:761px){.fids-band .fids-top,.fids-band .fids-grid{max-width:1160px}}
+.fids-band .fids-top{border-bottom:0}   /* no divider under the board header */
+.fids-band .fids-top{font-size:13px}.fids-band .fids small{font-size:13px}.fids-band .fids .flap em{font-size:33px}.fids-band .fids .flap u{font-size:14px}.fids-band .fids-st{font-size:17px;min-height:52px}   /* larger board text */
+@media (max-width:420px){.fids-band .fids-top{font-size:12px}.fids-band .fids .flap em{font-size:26px}.fids-band .fids-st{font-size:15px}}
+@media (min-width:761px){.hero.e{min-height:calc(min(35vw,510px) * 1.2215)}}   /* hero tall enough for the whole cushion image */
+.hero.e .e-stats{grid-template-columns:repeat(3,auto);justify-content:space-between;column-gap:16px}.hero.e .e-stats .stat{padding-right:0}   /* items flush with both ends of the rule */
+@media (min-width:761px){.hero.e .e-stats{width:100%;max-width:min(400px,calc(min(100vw,1180px) - max(5vw,16px) - min(38vw,540px) - 70px))}}
+@media (max-width:760px){html[lang="ko"] body,html[lang="ko"] body *,html[lang="en"] body,html[lang="en"] body *{word-break:keep-all!important;overflow-wrap:break-word!important}}   /* mobile: never split a word */
+@media (max-width:760px){.hero.e .e-stats .stat:nth-child(2){position:relative;left:-14px}}   /* mobile: middle stat a little left */
+@media (max-width:600px){.bp-grid{grid-template-columns:repeat(4,auto);justify-content:space-between;gap:8px}.bp-grid b{font-size:10.5px;letter-spacing:0}}   /* mobile boarding pass: columns sized to their text, never overlap */
+@media (max-width:760px){.sns-follow{flex-direction:column;justify-content:center;text-align:center}.sns-follow ul{flex-wrap:nowrap;justify-content:center;gap:6px}.sns-follow a{width:40px;height:40px}.sns-follow svg{width:17px;height:17px}.sns-follow .xhs-ic{font-size:9px}}   /* mobile: channel icons on one line, centred */
+@media (max-width:360px){.sns-follow ul{gap:4px}.sns-follow a{width:36px;height:36px}}
+@media (max-width:600px){footer .in{row-gap:4px}footer .in span{line-height:1.3}footer .foot-logo{margin-bottom:2px}}   /* mobile footer: tighter, even line spacing */
+.faq details p{white-space:pre-line}   /* "|" = line break in FAQ answers */
+@media (max-width:760px){.faq details p{font-size:min(16px,calc((100vw - 55px) * .0395))}}   /* mobile: one size for every answer, small enough that each line fits on one row */
+@media (max-width:760px){.hero.e .e-when+.e-k{margin-top:2px}}   /* mobile: place line closer to the date */
+@media (max-width:600px){html[lang="ja"] footer [data-i18n=foot_note]{font-size:min(13px,calc((100vw - 55px) / 29.5));white-space:nowrap}}   /* mobile, Japanese: coupon note on one line */
+@media (max-width:600px){html[lang="ja"] [data-i18n=f_where_v]{font-size:min(16px,calc((100vw - 60px) / 21.2));white-space:nowrap}html[lang="ko"] .how .steps li>div>h3 [data-i18n=s4_t]{font-size:min(24px,calc((100vw - 55px) / 19.2));white-space:nowrap}}   /* mobile: JA venue + KO step-4 title on one line */
+@media (max-width:600px){.final h2{width:9.36em!important;max-width:none!important;white-space:nowrap!important}html[lang="ja"] .final h2>*{font-size:.9em}}   /* mobile: every language starts the closing line where the Korean one does */
+.map-hint{display:block;width:fit-content;max-width:100%;margin:0 auto 10px;text-align:center;padding:6px 12px;border-radius:999px;background:#141312;color:#e7d6c8;font-size:12px;font-weight:700;line-height:1.4}   /* map: tap hint, centred above the map */
+@media (max-width:760px){.final .final-photo{width:min(92vw,400px);height:auto;margin-left:0;align-self:center}}   /* mobile: closing photo shown whole, down to the collarbones */
+.hang{display:flex}   /* step 4: wrapped line of item 3 lines up with its first word */
+.final-copy{display:flex;flex-direction:column;align-items:flex-start;max-width:100%;margin-inline:auto}
+.final-date{position:relative;z-index:1;margin:10px 0 0;padding-left:2px;font-size:clamp(12px,1.2vw,15px);font-weight:500;letter-spacing:.08em;color:rgba(20,19,18,.6)}   /* event dates under the closing line */
+@media (min-width:761px){.final-date{left:-48px}}
+@media (max-width:600px){.final-date{left:-24px}}
+/* a little shorter: location, closing (beige) and footer (black) */
+main #visit{padding-block:60px}
+footer{padding-block:14px}
+@media (min-width:761px){.final .in{height:calc((min(36vw - 14px,400px) * 4 / 3 + 192px) * .45)}}
+@media (max-width:760px){footer{padding-block:12px}.final .in{padding-top:20px}.final .final-logo{margin-bottom:14px}.final .final-photo{width:min(84vw,360px)}}
+@media (max-width:760px){.final .final-photo{-webkit-mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent),linear-gradient(180deg,transparent,#000 3%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 16%,#000 84%,transparent),linear-gradient(180deg,transparent,#000 3%,#000 86%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect;filter:none}}   /* mobile: no photo backdrop, soft edges on all four sides */
+@media (max-width:760px){main #visit{padding-block:44px}#visit .head{margin-bottom:24px}#visit .facts>div{padding-block:13px}#visit .map{padding-block:18px;gap:10px}}   /* mobile: shorter location section */
+@media (max-width:600px){.how .kit-show .phone-shot{width:255px}}   /* mobile: iPhone 15% smaller */
+@media (max-width:760px){#visit .visit{display:flex;flex-direction:column;gap:12px}#visit .visit>.map{order:-1}#visit .visit>*{width:100%}}   /* mobile: booth map right under the section title */
+@media (min-width:761px){#visit .visit{display:flex;flex-direction:column;gap:24px}#visit .visit>.map{order:-1;width:100%;max-width:720px;margin-inline:auto}#visit .visit>.facts{width:100%;max-width:720px;margin-inline:auto}}   /* PC: same order as mobile, booth map right under the section title (kept at 720px so it is not huge) */
+main #products,main #visit{border-bottom:0}main #visit{border-top:0}main #how{border-bottom:0}main #products{border-top:0}   /* no dividers between sections */
+@media (max-width:600px){.how .steps li .kit-show{margin-top:24px}}   /* mobile: product card + iPhone higher */
+.hero-loc{display:inline-block;max-width:100%;border:1px solid rgba(231,214,200,.55);border-radius:999px;padding:8px 14px;color:#e7d6c8;text-decoration:none;letter-spacing:0;font-size:12px;line-height:1.5}   /* hero: jump to the booth map */
+.v2-notes + .e-k .hero-loc{margin-top:8px}   /* v2: same 8px gap as between the note boxes */
+.hero-loc:hover{background:rgba(231,214,200,.12)}
+@media (max-width:760px){.hero.e .e-when+.e-k{margin-top:24px}.hero.e .e-grid{padding-bottom:22px}}   /* mobile: less space above and below the location button */
+@media (min-width:761px){.hero.e .e-when+.e-k{margin-top:24px}.hero.e .e-grid{padding-bottom:22px}}   /* PC: same space around the location button as mobile */
+@media (min-width:761px){.how .bp-wheel{width:90%;margin-inline:auto}}   /* PC: roulette 10% smaller */
+/* ===== LANDING v2: only what the hypotheses H1 / H3 / H4 change (B versions) ===== */
+.v2-notes{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-direction:column;gap:8px;max-width:34em}
+.v2-notes li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;border:1px solid rgba(231,214,200,.45);padding:10px 14px;font-size:14px;line-height:1.5;color:var(--paper-t)}
+.v2-notes li[hidden]{display:none}
+.v2-notes b{font-size:10.5px;letter-spacing:.22em;font-weight:500;color:var(--nude-t);white-space:nowrap}
+.v2-notes a{color:inherit}
+.v2-notes .v2-go{margin-left:auto;font-size:12.5px;text-decoration:underline;text-underline-offset:3px;color:var(--nude-t)}
+.v2-notes li button{all:unset;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;width:100%;cursor:pointer;color:inherit}
+.v2-notes li button u{margin-left:auto;text-decoration:none;color:var(--nude-t);font-size:18px;line-height:1}
+.v2-notes li:has(button){padding:0}.v2-notes li button{padding:10px 14px}
+.v2-notes li button:focus-visible{outline:2px solid var(--nude-t);outline-offset:2px}
+.v2-samples{display:flex;align-items:center;gap:0;flex-basis:100%}
+.v2-sm + .v2-sm{margin-left:-18px;transform:translateY(8px)}
+.v2-samples small{margin-left:4px}
+@media (max-width:600px){.v2-samples{justify-content:center}.v2-samples small{text-align:center;margin-left:8px;transform:translateY(4px)}}
+.v2-sm{width:92px;height:108px;background:none;overflow:visible;display:grid;place-items:center;flex:none}
+.v2-sm img{width:100%;height:100%;object-fit:contain;display:block;padding:0;filter:drop-shadow(0 2px 6px rgba(0,0,0,.45))}
+.v2-sm:last-of-type img{object-fit:contain}
+.v2-samples small{line-height:1.5;font-size:12.5px;color:#d6cfc8;letter-spacing:.02em}
+.v2-dlg{border:0;padding:36px 32px 30px;max-width:min(94vw,560px);width:100%;background:var(--paper,#fff);color:var(--ink,#141312);text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.v2-dlg::backdrop{background:rgba(20,19,18,.62)}
+.v2-dlg h3{font-size:23px;font-weight:700;margin:0 24px 14px}
+.v2-x{position:absolute;top:8px;right:10px;border:0;background:none;font-size:28px;line-height:1;cursor:pointer;color:inherit;padding:4px 8px}
+.v2-wheel{width:min(400px,78vw);margin:0 auto 14px}
+.v2-wheel button{all:unset;display:block;cursor:pointer;width:100%}
+.v2-wheel svg{display:block;width:100%;height:auto}
+.v2-dlg-d{font-size:16px;line-height:1.7;margin:0 0 8px}
+.v2-dlg-n{font-size:13px;color:#7a736c;margin:0}
+.v2-wheel .bp-spin{transform-origin:0 0;transition:transform 4.4s cubic-bezier(.12,.7,.1,1)}
+</style>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top"><img class="logo-img" src="img/logo_bk.png" alt="JUNGSAEMMOOL" width="516" height="72"><img class="logo-sub" src="img/busan-maji_bk.png" alt="BUSAN MAJI" width="553" height="46"></a>
+    <nav class="links" aria-label="Sections">
+      <a href="#how" data-i18n="nav_how"></a>
+      <a href="#products" data-i18n="nav_products"></a>
+      <a href="#visit" data-i18n="nav_visit"></a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" id="lang-en" data-lang="en">EN</button>
+      <button type="button" id="lang-ja" data-lang="ja">日本語</button>
+      <button type="button" id="lang-zh-TW" data-lang="zh-TW">繁中</button>
+      <button type="button" id="lang-zh-CN" data-lang="zh-CN">简中</button>
+      <button type="button" id="lang-ko" data-lang="ko">한국어</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero e">
+    <div class="wrap e-grid">
+      <div class="e-copy">
+        <h1 data-i18n-html="hero_title"></h1>
+        <div class="stats e-stats">
+          <div class="stat"><strong>Free</strong><span data-i18n="s1_t"></span></div>
+          <div class="stat"><strong>20 min</strong><span data-i18n="st_nobook"></span></div>
+          <div class="stat"><strong>~<span data-cfg="discount"></span>%</strong><span data-i18n="st_cpn"></span></div>
+        </div>
+        <p class="e-when"><span data-cfg="period"></span> · <span data-cfg="hours"></span></p>
+        <ul class="v2-notes">
+          <li id="v2H1"><b>EXPRESS · 3 MIN</b><a href="#how" data-i18n="v2_ex"></a><span class="v2-samples"><span class="v2-sm"><img src="img/sample-prep.webp" alt="" width="96" height="96"></span><span class="v2-sm"><img src="img/sample-foundation.webp" alt="" width="96" height="96"></span><small data-i18n-html="v2_sm"></small></span></li>
+          <li id="v2H4" hidden><b>AFTER YOUR TRIP</b><span id="v2H4t"></span><a class="v2-go" id="v2H4a" href="#" target="_blank" rel="noopener" hidden></a></li>
+        </ul>
+        <p class="e-k"><a class="hero-loc" href="#visit"><span data-i18n="chip_where"></span> · <span data-i18n="view_loc"></span></a></p>
+      </div>
+      <div class="e-pic" aria-hidden="true"><div class="e-art"><img src="img/cushion-new.webp?v=3" alt="" width="921" height="1125"></div></div>
+    </div>
+  </section>
+
+  <div class="fids-band"><div class="wrap">
+          <div class="fids" id="wait" role="status">
+            <div class="fids-top"><span>JSM MAKEUP CHECK-IN</span><span>GATE 3</span></div>
+            <div class="fids-grid">
+              <div><small data-i18n="wb_people"></small><p class="flap"><span id="wbPeople"></span><u data-i18n="wb_unit_p"></u></p></div>
+              <div><small data-i18n="wb_time"></small><p class="flap"><span id="wbMin"></span><u data-i18n="wb_unit_m"></u></p></div>
+              <div><small data-i18n="wb_status"></small><p class="fids-st"><i aria-hidden="true"></i><span id="waitTxt"></span></p></div>
+            </div>
+          </div>
+  </div></div>
+
+  <section class="block" id="how">
+    <div class="wrap">
+      <div class="how">
+        <ol class="steps">
+          <li><span class="n">1</span><div><h3><span data-i18n="s1_t"></span><span class="tag fill">FREE</span><span class="tag nude">SHADE MATCH</span></h3><p data-i18n="s1_d"></p>
+            <p class="art-lead" data-i18n="art_lead"></p>
+            <div class="art-looks"><figure><img src="img/artist-look-2.webp?v=8" alt="" width="600" height="801" loading="lazy"><span class="look-no">JS 01</span><strong class="look-name">Artist Signature</strong><span class="look-desc" data-i18n="look3"></span><span class="look-time">25 MIN</span></figure><figure><img src="img/artist-look-3.webp?v=3" alt="" width="600" height="801" loading="lazy"><span class="look-no">JS 02</span><strong class="look-name">Busan Sunset</strong><span class="look-desc" data-i18n="look2"></span><span class="look-time">20 MIN</span></figure><figure><img src="img/artist-look-1.webp?v=4" alt="" width="600" height="801" loading="lazy"><span class="look-no">JS 03</span><strong class="look-name">Nuder Glow</strong><span class="look-desc" data-i18n="look1"></span><span class="look-time">15 MIN</span></figure></div></div></li>
+          <li><span class="n">3</span><div><h3><span data-i18n="s3_t"></span><span class="tag nude" data-cfg="discountTag"></span></h3><p data-i18n="s3_d"></p>
+            <div class="coupon-slot">
+          <div class="bp-row">
+          <div class="bp-spinbox"><button type="button" class="bp-wheel" id="bpSpin" aria-label="Spin the roulette"><svg id="bpWheel" viewBox="-110 -110 220 220" aria-hidden="true"></svg></button></div><p class="roul-note" data-i18n="roul_note"></p>
+          <div class="bp" aria-label="Boarding pass coupon">
+            <div class="bp-side" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span>BOARDING PASS</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15.5v-2l-8-5V3.6c0-.9-.7-1.6-1.5-1.6S10 2.7 10 3.6v4.9l-8 5v2l8-2.5v5.5L8 20v1.5l3.5-1 3.5 1V20l-2-1.5V13z" transform="rotate(90 12 12)"/></svg></div>
+            <div class="bp-main">
+              <div class="bp-top"><div><small>PASSENGER</small><b>YOU</b></div><div class="bp-title bp-brand"><img src="img/logo_bk.png" alt="JUNGSAEMMOOL" width="516" height="72"><img class="sub" src="img/busan-maji_bk.png" alt="BUSAN MAJI" width="553" height="46"></div></div>
+              <div class="bp-route">
+                <div class="bp-from"><strong class="bp-code" data-bp="code">NRT</strong><span class="bp-city" data-bp="city">TOKYO NARITA</span></div>
+                <div class="bp-fly" aria-hidden="true"><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15.5v-2l-8-5V3.6c0-.9-.7-1.6-1.5-1.6S10 2.7 10 3.6v4.9l-8 5v2l8-2.5v5.5L8 20v1.5l3.5-1 3.5 1V20l-2-1.5V13z" transform="rotate(90 12 12)"/></svg><i></i></div>
+                <div class="bp-to"><strong>PUS</strong><span class="bp-city">BUSAN · GIMHAE INT'L</span></div>
+              </div>
+              <div class="bp-grid">
+                <div><small>DATE</small><b data-cfg="period"></b></div>
+                <div><small>TIME</small><b data-cfg="hours"></b></div>
+                <div><small>FLIGHT</small><b>MAJI 051</b></div>
+                <div><small>SEAT</small><b>FIRST CLASS</b></div>
+              </div>
+              <p class="bp-wish">HAVE A GLOWING TRIP <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15.5v-2l-8-5V3.6c0-.9-.7-1.6-1.5-1.6S10 2.7 10 3.6v4.9l-8 5v2l8-2.5v5.5L8 20v1.5l3.5-1 3.5 1V20l-2-1.5V13z" transform="rotate(90 12 12)"/></svg></p>
+              <svg class="bp-stamp" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="bpc" d="M60 60m-42 0a42 42 0 1 1 84 0a42 42 0 1 1 -84 0"/></defs><circle cx="60" cy="60" r="54" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="60" cy="60" r="34" fill="none" stroke="currentColor" stroke-width="1.2"/><text font-size="11" font-weight="700" letter-spacing="3" fill="currentColor"><textPath href="#bpc">BUSAN MAJI · ARRIVALS 1F ·</textPath></text><text x="60" y="66" text-anchor="middle" font-size="17" font-weight="700" fill="currentColor">PUS</text></svg>
+            </div>
+            <div class="bp-stub">
+              <div class="bp-head">BOARDING PASS <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15.5v-2l-8-5V3.6c0-.9-.7-1.6-1.5-1.6S10 2.7 10 3.6v4.9l-8 5v2l8-2.5v5.5L8 20v1.5l3.5-1 3.5 1V20l-2-1.5V13z" transform="rotate(90 12 12)"/></svg></div>
+              <div class="bp-s"><small>FROM</small><b><span class="bp-code" data-bp="code">NRT</span></b></div>
+              <div class="bp-s"><small>TO</small><b>PUS</b></div>
+              <div class="bp-s bp-off"><small class="upto" data-i18n="st_upto"></small><strong><span data-cfg="discount" id="bpMax"></span><span id="bpWon" aria-live="polite" hidden></span>% OFF</strong></div>
+              <div class="bp-bar" aria-hidden="true"></div>
+            </div>
+          </div>
+          </div>
+          <p class="pass-note" data-i18n="pass_note"></p>
+          <div class="pays"><span class="pays-t" data-i18n="pay_t"></span><span id="pays"></span></div>
+            </div></div></li>
+          <li class="step-dark"><span class="n">2</span><div><h3><span data-i18n="s2_t"></span><span class="tag fill">FREE</span></h3><p data-i18n="s2_d"></p>
+            <div class="kit-show"><figure class="qr-card"><img src="img/kit-qr-card.webp" alt="Makeup kit card with a QR code to your makeup list" width="882" height="490" loading="lazy"><i class="card-beam" aria-hidden="true"></i></figure><figure class="phone-shot"><img src="img/kit-phone.webp?v=2" alt="iPhone screen showing the makeup product list and discount coupon" width="660" height="1355" loading="lazy"><div class="scan-cam" aria-hidden="true"><i class="isl"></i><div class="finder"><div class="qr"><img src="img/kit-qr-card.webp" alt="" loading="lazy"></div><i class="frame"></i><i class="beam"></i></div><span class="hit">✓ MY MAKEUP LIST</span></div></figure></div></div></li>
+          <li class="step-dark"><span class="n">4</span><div><h3><span data-i18n="s4_t"></span><span class="tag fill">GIFT</span></h3><p data-i18n-html="s4_d"></p>
+            <div class="sns"><a class="fw" href="https://www.instagram.com/jsmbeauty_" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 4.6a5.2 5.2 0 1 0 0 10.4 5.2 5.2 0 0 0 0-10.4zm0 8.6a3.4 3.4 0 1 1 0-6.8 3.4 3.4 0 0 1 0 6.8zm5.4-9.9a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/></svg>Instagram @jsmbeauty_</a><a class="fw" href="https://x.com/jsmbeauty_jp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>X @jsmbeauty_jp</a><a class="fw" href="https://s.weibo.com/weibo?q=JUNGSAEMMOOL" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.098 20.323c-3.977.391-7.414-1.406-7.672-4.02-.259-2.609 2.759-5.047 6.74-5.441 3.979-.394 7.413 1.404 7.671 4.018.259 2.6-2.759 5.049-6.737 5.439l-.002.004zM9.05 17.219c-.384.616-1.208.884-1.829.602-.612-.279-.793-.991-.406-1.593.379-.595 1.176-.861 1.793-.601.622.263.82.972.442 1.592zm1.27-1.627c-.141.237-.449.353-.689.253-.236-.09-.313-.361-.177-.586.138-.227.436-.346.672-.24.239.09.315.36.18.601l.014-.028zm.176-2.719c-1.893-.493-4.033.45-4.857 2.118-.836 1.704-.026 3.591 1.886 4.21 1.983.64 4.318-.341 5.132-2.179.8-1.793-.201-3.642-2.161-4.149zm7.563-1.224c-.346-.105-.57-.18-.405-.615.375-.977.42-1.804 0-2.404-.781-1.112-2.915-1.053-5.364-.03 0 0-.766.331-.571-.271.376-1.217.315-2.224-.27-2.809-1.338-1.337-4.869.045-7.888 3.08C1.309 10.87 0 13.273 0 15.348c0 3.981 5.099 6.395 10.086 6.395 6.536 0 10.888-3.801 10.888-6.82 0-1.822-1.547-2.854-2.915-3.284v.01zm1.908-5.092c-.766-.856-1.908-1.187-2.96-.962-.436.09-.706.511-.616.932.09.42.511.691.932.602.511-.105 1.067.044 1.442.465.376.421.466.977.316 1.473-.136.406.089.856.51.992.405.119.857-.105.992-.512.33-1.021.12-2.178-.646-3.035l.03.045zm2.418-2.195c-1.576-1.757-3.905-2.419-6.054-1.968-.496.104-.812.587-.706 1.081.104.496.586.813 1.082.707 1.532-.331 3.185.15 4.296 1.383 1.112 1.246 1.429 2.943.947 4.416-.165.48.106 1.007.586 1.157.479.165.991-.104 1.157-.586.675-2.088.241-4.478-1.338-6.235l.03.045z"/></svg>Weibo 微博</a><a class="fw" href="https://www.xiaohongshu.com/user/profile/56f1fa66aed7585a9c2b7e18" target="_blank" rel="noopener"><b class="xhs" aria-hidden="true">小红书</b></a></div>
+            <div class="tag3d" role="img" aria-label="3D view of the BUSAN MAJI luggage tag. Drag to turn it." tabindex="0"><div class="tag3d-turn"><img class="strap" src="img/tag3d-strap.webp?v=2" alt="" draggable="false"><div class="body"><i class="slab" style="transform:translateZ(-6px)"></i><i class="slab" style="transform:translateZ(-5px)"></i><i class="slab" style="transform:translateZ(-4px)"></i><i class="slab" style="transform:translateZ(-3px)"></i><i class="slab" style="transform:translateZ(-2px)"></i><i class="slab" style="transform:translateZ(-1px)"></i><i class="slab" style="transform:translateZ(0px)"></i><i class="slab" style="transform:translateZ(1px)"></i><i class="slab" style="transform:translateZ(2px)"></i><i class="slab" style="transform:translateZ(3px)"></i><i class="slab" style="transform:translateZ(4px)"></i><i class="slab" style="transform:translateZ(5px)"></i><i class="slab" style="transform:translateZ(6px)"></i><img class="face front" src="img/tag3d-front.webp" alt="" draggable="false"><img class="face back" src="img/tag3d-back.webp" alt="" draggable="false"></div></div><div class="paper" aria-hidden="true"><img class="p-name" src="img/tag3d-paper.webp" alt="" draggable="false"><img class="p-qr" src="img/tag3d-paper-qr.webp" alt="" draggable="false"></div><span class="hint">↔ <span data-i18n="tag_hint"></span></span></div>          </div></li>
+        </ol>
+        <div class="express"><span class="tag fill">EXPRESS · 3 MIN</span><div><h3 data-i18n="ex_t"></h3><p data-i18n-html="ex_d"></p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="products">
+    <div class="wrap">
+      <div class="head">
+        <div><p class="eyebrow" data-i18n="prod_eyebrow"></p><h2 data-i18n="prod_title"></h2></div>
+        <p data-i18n="prod_sub"></p>
+      </div>
+      <div class="products">
+        <article class="prod"><div class="art"><img src="img/nuder-cushion.jpg" alt="Essential Skin Nuder Cushion" width="640" height="640" loading="lazy"></div><p class="line">Base · Cushion</p><h3>Essential Skin Nuder Cushion</h3><p data-i18n="p1"></p><div class="price"><span>₩48,000</span></div></article>
+        <article class="prod"><div class="art"><img src="img/nuder-concealer.jpg" alt="Essential Skin Nuder Concealer" width="640" height="640" loading="lazy"></div><p class="line">Base · Concealer</p><h3>Essential Skin Nuder Concealer</h3><p data-i18n="p2"></p><div class="price"><span>₩30,000</span></div></article>
+        <article class="prod"><div class="art"><img src="img/glow-toneup-sun.jpg" alt="Masterclass Glow Tone-up Sun" width="640" height="640" loading="lazy"></div><p class="line">Sun · Tone-up</p><h3>Masterclass Glow Tone-up Sun</h3><p data-i18n="p3"></p><div class="price"><span>₩38,000</span></div></article>
+        <article class="prod"><div class="art"><img src="img/hydro-base-prep.jpg" alt="Essential Water Hydro Base Prep" width="640" height="640" loading="lazy"></div><p class="line">Prep · Primer</p><h3>Essential Water Hydro Base Prep</h3><p data-i18n="p4"></p><div class="price"><span>₩37,000</span></div></article>
+        <article class="prod"><div class="art"><img src="img/eye-palette-core.jpg" alt="Artist Eyeshadow Palette Core" width="640" height="640" loading="lazy"></div><p class="line">Eye · Palette</p><h3>Artist Eyeshadow Palette Core</h3><p data-i18n="p5"></p><div class="price"><span>₩39,000</span></div></article>
+        <article class="prod"><div class="art"><img src="img/glowy-tint.jpg" alt="Lip-pression Glowy Tint" width="640" height="640" loading="lazy"></div><p class="line">Lip · Tint</p><h3>Lip-pression Glowy Tint</h3><p data-i18n="p6"></p><div class="price"><span>₩25,000</span></div></article>
+      </div>
+      <div class="more">
+        <a class="btn ghost" href="https://jsmbeauty.com/shop/shopbrand.html?xcode=017&amp;type=Y" target="_blank" rel="noopener"><span data-i18n="more_btn"></span><span aria-hidden="true">→</span></a>
+        <p data-i18n="more_note"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="visit">
+    <div class="wrap">
+      <div class="head">
+        <div><p class="eyebrow" data-i18n="visit_eyebrow"></p><h2 data-i18n="visit_title"></h2></div>
+      </div>
+      <div class="visit">
+        <dl class="facts">
+          <div><dt data-i18n="f_where"></dt><dd data-i18n="f_where_v"></dd></div>
+          <div><dt data-i18n="f_period"></dt><dd data-cfg="period"></dd></div>
+          <div><dt data-i18n="f_hours"></dt><dd data-cfg="hours"></dd></div>
+          <div><dt data-i18n="pay_t"></dt><dd data-cfg="payText"></dd></div>
+          <div><dt data-i18n="f_bring"></dt><dd data-i18n="f_bring_v"></dd></div>
+          <div><dt data-i18n="f_who"></dt><dd data-i18n-html="f_who_v"></dd></div>
+          <div><dt data-i18n="f_lang"></dt><dd>English · 日本語 · 中文</dd></div>
+        </dl>
+        <div class="map">
+          <a class="map-link" href="https://naver.me/GYDfKlRE" target="_blank" rel="noopener" aria-label="Open in Naver Map: 108 Gonghangjinip-ro, Gangseo-gu, Busan, 1F">
+          <span class="map-hint" data-i18n="map_hint">Tap the map to open Naver Map ↗</span>
+          <svg viewBox="0 0 400 268" role="img" aria-label="Gimhae International Airport, international terminal 1F arrivals hall, with the proposed BUSAN MAJI booth">
+            <!-- based on the KAC Gimhae Airport international terminal 1F facility map (simplified) -->
+            <path d="M14 18 H386 V196 H14 Z" fill="#ffffff" stroke="#141312" stroke-width="1.5"/>
+            <rect x="22" y="26" width="356" height="54" fill="#f5f2ef" stroke="#d9d3cd"/>
+            <text x="200" y="50" text-anchor="middle" font-size="10" fill="#6f6964">BAGGAGE CLAIM · CUSTOMS</text>
+            <text x="200" y="64" text-anchor="middle" font-size="8" fill="#9e978f">restricted area</text>
+            <rect x="232" y="76" width="44" height="8" fill="#ffffff"/>
+            <path d="M254 82 V100" stroke="#141312" stroke-width="1.5" marker-end="url(#arr)"/>
+            <text x="246" y="98" text-anchor="end" font-size="9" font-weight="700" fill="#141312">ARRIVALS EXIT</text>
+            <rect x="26" y="96" width="78" height="30" fill="#f5f2ef" stroke="#d9d3cd"/>
+            <text x="65" y="115" text-anchor="middle" font-size="8" fill="#6f6964">CAFÉ · CVS</text>
+            <rect x="300" y="96" width="78" height="30" fill="#f5f2ef" stroke="#d9d3cd"/>
+            <text x="339" y="109" text-anchor="middle" font-size="8" fill="#6f6964">EXCHANGE</text>
+            <text x="339" y="120" text-anchor="middle" font-size="8" fill="#6f6964">SIM · Wi-Fi</text>
+            <rect x="254" y="150" width="40" height="22" fill="#f5f2ef" stroke="#d9d3cd"/>
+            <text x="274" y="165" text-anchor="middle" font-size="8" fill="#6f6964">INFO</text>
+            <path d="M250 108 C 248 116, 244 122, 238 128" fill="none" stroke="#b98f76" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#arr2)"/>
+            <rect x="150" y="128" width="84" height="46" fill="#e7d6c8" stroke="#141312" stroke-width="1.5" stroke-dasharray="5 3"/>
+            <text x="192" y="149" text-anchor="middle" font-size="11" font-weight="900" fill="#141312">BUSAN MAJI</text>
+            <text x="192" y="163" text-anchor="middle" font-size="8" fill="#141312">JUNGSAEMMOOL</text>
+            <rect x="150" y="116" width="52" height="11" fill="#141312"/>
+            <text x="176" y="124.5" text-anchor="middle" font-size="7" font-weight="700" fill="#e7d6c8">PROPOSED</text>
+            <g fill="#ffffff" stroke="none">
+              <rect x="40" y="194" width="22" height="4"/><rect x="112" y="194" width="22" height="4"/><rect x="188" y="194" width="22" height="4"/><rect x="262" y="194" width="22" height="4"/><rect x="336" y="194" width="22" height="4"/>
+            </g>
+            <g font-size="8" font-weight="700" fill="#141312" text-anchor="middle">
+              <text x="51" y="210">GATE 5</text><text x="123" y="210">GATE 4</text><text x="199" y="210">GATE 3</text><text x="273" y="210">GATE 2</text><text x="347" y="210">GATE 1</text>
+            </g>
+            <rect x="14" y="220" width="372" height="40" fill="#f5f2ef"/>
+            <text x="150" y="244" text-anchor="middle" font-size="9" fill="#6f6964">BUS STOPS · TAXI</text>
+            <text x="347" y="244" text-anchor="middle" font-size="9" font-weight="700" fill="#141312">LIGHT RAIL →</text>
+            <defs>
+              <marker id="arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#141312"/></marker>
+              <marker id="arr2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#b98f76"/></marker>
+            </defs>
+          </svg>
+          </a>
+          <p data-i18n="map_note"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="faq">
+    <div class="wrap">
+      <div class="head"><div><p class="eyebrow">FAQ</p><h2 data-i18n="faq_title"></h2></div></div>
+      <div class="faq">
+        <details open><summary data-i18n="q1"></summary><p data-i18n="a1"></p></details>
+        <details><summary data-i18n="q2"></summary><p data-i18n="a2"></p></details>
+        <details><summary data-i18n="q3"></summary><p data-i18n="a3"></p></details>
+        <details><summary data-i18n="q4"></summary><p data-i18n="a4"></p></details>
+        <details><summary data-i18n="q5"></summary><p data-i18n="a5"></p></details>
+        <details><summary data-i18n="q6"></summary><p data-i18n="a6"></p></details>
+      </div>
+      <div class="sns-follow"><p data-i18n="sns_title"></p><ul><li><a href="https://www.instagram.com/jsmbeauty_" target=_blank rel=noopener aria-label="JUNGSAEMMOOL Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a></li><li><a aria-disabled="true" title="Coming soon" aria-label="JUNGSAEMMOOL Weibo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.098 20.323c-3.977.391-7.414-1.406-7.672-4.02-.259-2.609 2.759-5.047 6.74-5.441 3.979-.394 7.413 1.404 7.671 4.018.259 2.6-2.759 5.049-6.737 5.439l-.002.004zM9.05 17.219c-.384.616-1.208.884-1.829.602-.612-.279-.793-.991-.406-1.593.379-.595 1.176-.861 1.793-.601.622.263.82.972.442 1.592zm1.27-1.627c-.141.237-.449.353-.689.253-.236-.09-.313-.361-.177-.586.138-.227.436-.346.672-.24.239.09.315.36.18.601l.014-.028zm.176-2.719c-1.893-.493-4.033.45-4.857 2.118-.836 1.704-.026 3.591 1.886 4.21 1.983.64 4.318-.341 5.132-2.179.8-1.793-.201-3.642-2.161-4.149zm7.563-1.224c-.346-.105-.57-.18-.405-.615.375-.977.42-1.804 0-2.404-.781-1.112-2.915-1.053-5.364-.03 0 0-.766.331-.571-.271.376-1.217.315-2.224-.27-2.809-1.338-1.337-4.869.045-7.888 3.08C1.309 10.87 0 13.273 0 15.348c0 3.981 5.099 6.395 10.086 6.395 6.536 0 10.888-3.801 10.888-6.82 0-1.822-1.547-2.854-2.915-3.284v.01zm1.908-5.092c-.766-.856-1.908-1.187-2.96-.962-.436.09-.706.511-.616.932.09.42.511.691.932.602.511-.105 1.067.044 1.442.465.376.421.466.977.316 1.473-.136.406.089.856.51.992.405.119.857-.105.992-.512.33-1.021.12-2.178-.646-3.035l.03.045zm2.418-2.195c-1.576-1.757-3.905-2.419-6.054-1.968-.496.104-.812.587-.706 1.081.104.496.586.813 1.082.707 1.532-.331 3.185.15 4.296 1.383 1.112 1.246 1.429 2.943.947 4.416-.165.48.106 1.007.586 1.157.479.165.991-.104 1.157-.586.675-2.088.241-4.478-1.338-6.235l.03.045z"/></svg></a></li><li><a href="https://x.com/jsmbeauty_jp" target=_blank rel=noopener aria-label="JUNGSAEMMOOL X (Japan)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a></li><li><a href="https://www.xiaohongshu.com/user/profile/56f1fa66aed7585a9c2b7e18" target=_blank rel=noopener aria-label="JUNGSAEMMOOL Xiaohongshu 小红书"><b class="xhs-ic" aria-hidden="true">小红书</b></a></li><li><a aria-disabled="true" title="Coming soon" aria-label="JUNGSAEMMOOL KakaoTalk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.125 0H1.875C.8394 0 0 .8394 0 1.875v20.25C0 23.1606.8394 24 1.875 24h20.25C23.1606 24 24 23.1606 24 22.125V1.875C24 .8394 23.1606 0 22.125 0zM12 18.75c-.591 0-1.1697-.0413-1.7317-.1209-.5626.3965-3.813 2.6797-4.1198 2.7225 0 0-.1258.0489-.2328-.0141s-.0876-.2282-.0876-.2282c.0322-.2198.8426-3.0183.992-3.5333-2.7452-1.36-4.5701-3.7686-4.5701-6.5135C2.25 6.8168 6.6152 3.375 12 3.375s9.75 3.4418 9.75 7.6875c0 4.2457-4.3652 7.6875-9.75 7.6875zM8.0496 9.8672h-.8777v3.3417c0 .2963-.2523.5372-.5625.5372s-.5625-.2409-.5625-.5372V9.8672h-.8777c-.3044 0-.552-.2471-.552-.5508s.2477-.5508.552-.5508h2.8804c.3044 0 .552.2471.552.5508s-.2477.5508-.552.5508zm10.9879 2.9566a.558.558 0 0 1 .108.4167.5588.5588 0 0 1-.2183.371.5572.5572 0 0 1-.3383.1135.558.558 0 0 1-.4493-.2236l-1.3192-1.7479-.1952.1952v1.2273a.5635.5635 0 0 1-.5627.5628.563.563 0 0 1-.5625-.5625V9.3281c0-.3102.2523-.5625.5625-.5625s.5625.2523.5625.5625v1.209l1.5694-1.5694c.0807-.0807.1916-.1252.312-.1252.1404 0 .2814.0606.3871.1661.0985.0984.1573.2251.1654.3566.0082.1327-.036.2542-.1241.3425l-1.2818 1.2817 1.3845 1.8344zm-8.3502-3.5023c-.095-.2699-.3829-.5475-.7503-.5557-.3663.0083-.6542.2858-.749.5551l-1.3455 3.5415c-.1708.5305-.0217.7272.1333.7988a.8568.8568 0 0 0 .3576.0776c.2346 0 .4139-.0952.4678-.2481l.2787-.7297 1.7152.0001.2785.7292c.0541.1532.2335.2484.4681.2484a.8601.8601 0 0 0 .3576-.0775c.1551-.0713.3041-.2681.1329-.7999l-1.3449-3.5398zm-1.3116 2.4433l.5618-1.5961.5618 1.5961H9.3757zm5.9056 1.3836c0 .2843-.2418.5156-.5391.5156h-1.8047c-.2973 0-.5391-.2314-.5391-.5156V9.3281c0-.3102.2576-.5625.5742-.5625s.5742.2523.5742.5625v3.3047h1.1953c.2974 0 .5392.2314.5392.5156z"/></svg></a></li><li><a aria-disabled="true" title="Coming soon" aria-label="JUNGSAEMMOOL WeChat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295a.326.326 0 0 0 .167-.054l1.903-1.114a.864.864 0 0 1 .717-.098 10.16 10.16 0 0 0 2.837.403c.276 0 .543-.027.811-.05-.857-2.578.157-4.972 1.932-6.446 1.703-1.415 3.882-1.98 5.853-1.838-.576-3.583-4.196-6.348-8.596-6.348zM5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178 1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18zm5.34 2.867c-1.797-.052-3.746.512-5.28 1.786-1.72 1.428-2.687 3.72-1.78 6.22.942 2.453 3.666 4.229 6.884 4.229.826 0 1.622-.12 2.361-.336a.722.722 0 0 1 .598.082l1.584.926a.272.272 0 0 0 .14.047c.134 0 .24-.111.24-.247 0-.06-.023-.12-.038-.177l-.327-1.233a.582.582 0 0 1-.023-.156.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982z"/></svg></a></li><li><a href="https://www.youtube.com/@jungsaemmool" target=_blank rel=noopener aria-label="JUNGSAEMMOOL YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a></li></ul></div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap in">
+      <div class="logo final-logo"><img class="logo-img" src="img/logo_bk.png" alt="JUNGSAEMMOOL" width="516" height="72"><img class="logo-sub" src="img/busan-maji_bk.png" alt="BUSAN MAJI" width="553" height="46"></div>
+      <div class="final-copy">
+        <h2 data-i18n="final_title"></h2>
+        <p class="final-date" data-cfg="period"></p>
+      </div>
+      <img class="final-photo" src="img/final-model-clean.webp" alt="" width="1262" height="1130" loading="lazy">
+    </div>
+  </section>
+</main>
+
+<dialog id="v2Dlg" class="v2-dlg" aria-labelledby="v2DlgT">
+  <button type="button" class="v2-x" id="v2DlgX" aria-label="Close">&times;</button>
+  <h3 id="v2DlgT"><span data-i18n="s3_t"></span></h3>
+  <div class="v2-wheel"><button type="button" id="v2Spin" aria-label="Spin the roulette"><svg id="v2Wheel" viewBox="-110 -110 220 220" aria-hidden="true"></svg></button></div>
+  <p class="v2-dlg-d" data-i18n="s3_d"></p>
+  <p class="v2-dlg-n" data-i18n="roul_note"></p>
+</dialog>
+
+<footer>
+  <div class="wrap in">
+    <img class="foot-logo" src="img/logo_wh.png" alt="JUNGSAEMMOOL" width="516" height="72">
+    <span>BUSAN MAJI · Gimhae International Airport (PUS)</span>
+    <span data-i18n="foot_note"></span>
+  </div>
+</footer>
+
+<script>
+// always open at the top on reload (no restored scroll position)
+try{ if('scrollRestoration' in history) history.scrollRestoration='manual'; }catch(e){}
+(function(){
+  function toTop(){ window.scrollTo({top:0,left:0,behavior:'instant'}); }
+  toTop();
+  window.addEventListener('load', toTop);
+  window.addEventListener('pageshow', toTop);
+})();
+/* ===== Edit event details here ===== */
+const CONFIG = {
+  discount: "20",                          // roulette coupon: highest %
+  discountMin: "5",                        // roulette coupon: lowest % (prizes 5 / 10 / 15 / 20)
+  period:   "2026.11.20 – 2027.01.10",     // event dates (placeholder)
+  hours:    "09:00 – 21:00",               // booth hours (placeholder)
+  // payment methods shown to guests. PLACEHOLDER: confirm with the counter POS before launch
+  payments: ["Visa", "Mastercard", "JCB", "UnionPay", "Alipay", "WeChat Pay", "LINE Pay"],
+  // real guest posts only (never sample or invented ones): {img:"img/post-1.jpg", url:"https://...", by:"@handle"}
+  posts: [],
+  statusUrl: ["api/status", "status.json"] // live wait status: staff page (wait.html) API first, static file as fallback
+};
+
+const T = {
+en:{
+ hero_sub2:"No booking, about 20 minutes. Your first look and your cushion shade, matched to your skin tone.",st_nobook:"No booking",st_shade:"Cushion shade match",cta_find2:"GATE",
+ hero_kw:"Korean glass skin · the dewy, see-through finish",pay_t:"Payment",wait_now:"Check-in open · no wait",wait_min:"Boarding in about {n} min",wait_full:"Boarding closed for today",wait_closed:"No departures now · {h}",cap_t:"Not sure what to write? Copy this",copy_cap:"Copy caption",copy_tags:"Copy hashtags",copied:"Copied",copy_fail:"Copy failed. Long-press the text to copy.",cap_txt:"Landed in Busan and got JUNGSAEMMOOL artist makeup right at arrivals ✨ Found my cushion shade too 📍BUSAN MAJI, Gimhae Airport Arrivals 1F #BUSANMAJI #JUNGSAEMMOOL #kbeauty #busan",
+ nav_how:"How it works",nav_looks:"Looks",nav_products:"Products",nav_visit:"Visit",
+ hero_eyebrow:"Arrivals · Gimhae International Airport · PUS",
+ hero_title:"Right at arrivals<br><em>FREE JSM MAKEOVER</em>",
+ hero_sub:"Jungsaemmool makeup artists do your makeup for free and tell you exactly which products they used.",
+ chip_free:"Makeup · Free",chip_time:"About 20 min",chip_where:"Gimhae Int'l Airport · Arrivals 1F",map_hint:"Tap the map to open Naver Map ↗",view_loc:"View location",
+ cta_how:"How it works",cta_find:"Find the booth",
+ maji_def:"Korean for welcoming someone who has just arrived.",
+ how_eyebrow:"From the gate to your new look",how_title:"Four steps from the gate",
+ how_sub:"The makeup and the product guide cost nothing. Love the result? Spin the roulette for up to 20% off your products, and follow us, tag our official account and post a review to get a luggage tag.",
+ more_note:"Opens the official JUNGSAEMMOOL online store",
+ more_btn:"View all products",
+ s4_d:"1. Follow JUNGSAEMMOOL's official account.<br>2. Tag us on Instagram and post a review.<br>3. Show the follow and your review at the counter and take home a JUNGSAEMMOOL luggage tag.<br>Photos taken at the BUSAN MAJI photo wall work too.",
+ s4_t:"Follow, tag us, review: get a luggage tag",
+ art_lead:"Same artist, a look made for your face.",art1:"Rosy glow",art2:"Clear, natural skin",art3:"Soft coral",
+ s1_t:"Artist makeup",s1_d:"Show your passport. An artist checks your skin and creates your look in about 20 minutes. We also find your cushion shade, so you know exactly which tone suits you.",
+ s2_t:"Your product card",s2_d:"You get a card listing every product and shade used on your face, so you can recreate the look at home.",
+ s3_t:"Spin for 5–20% off",s3_d:"After your makeup, spin the roulette at the booth for a discount coupon. Use it when you pay at the BUSAN MAJI counter.",
+ pass_from:"From",pass_from_v:"Anywhere",pass_to:"To",pass_gate:"Gate",pass_gate_v:"Arrivals 1F",pass_seat:"Seat",pass_seat_v:"Artist chair",pass_class:"Class",
+ pass_off:"",
+ roul_note:"One roulette spin per person after your makeup",pass_note:"One coupon per person. Valid only at the MAJI booth during the event period", st_cpn:"Roulette coupon",st_upto:"UP TO",
+ looks_eyebrow:"Today's arrivals board",looks_title:"Choose your look",looks_sub:"Pick one, or let the artist choose what suits your skin and your trip.",
+ col_look:"Look",col_time:"Time",col_status:"Status",status:"Boarding",
+ look1:"Flight-tired skin, made sheer and clear like bare skin.",
+ look2:"Warm coral cheeks and lips inspired by Gwangalli at sunset.",
+ look3:"Defined eyes and a polished base. JUNGSAEMMOOL's signature makeup.",
+ prod_eyebrow:"In the artist's kit",prod_title:"JUNGSAEMMOOL makeup products",prod_sub:"Your product card shows exactly which of these were used, with shade numbers.",
+ p1:"Natural coverage with a clear, dewy glow. SPF50+ PA+++.",
+ p2:"Covers spots and dark circles without looking heavy.",
+ p3:"Rosy tone-up sunscreen that brightens the base.",
+ p4:"Hydrating primer that preps dry, post-flight skin.",
+ p5:"Everyday shades for soft or defined eyes.",
+ p6:"Glossy tint with a juicy, lasting color.",
+ coupon_ok:"Coupon OK",
+ kit_eyebrow:"Your beauty tag",kit_title:"Take your look home",
+ kit_sub:"Follow JUNGSAEMMOOL, tag the official account and post a review to get a JUNGSAEMMOOL luggage tag. Your product list travels with your suitcase.",
+ wb_people:"In line",wb_time:"Est. wait",wb_status:"Status",wb_unit_p:"ppl",wb_unit_m:"min",wb_open:"Check-in open",wb_crowd:"Busy",wb_full:"Closed today",wb_closed:"Not operating",wb_na:"No live info",
+ tag_hint:"Turn it with your hand to explore the product",
+ k1_t:"A luggage tag for your trip",k1_d:"Follow JUNGSAEMMOOL and post a review tagging the official account, #BUSANMAJI and #JUNGSAEMMOOL to get a black leather-look tag with the JUNGSAEMMOOL logo.",
+ k2_t:"Write your name and contact",k2_d:"Fill in the card inside the tag window so your bag is easy to identify.",
+ k3_t:"Scan the QR on the back",k3_d:"Slide out the card and scan the sticker. Your product list opens in your language, anytime.",
+ visit_eyebrow:"Visit",visit_title:"Right outside arrivals",
+ f_where:"Location",f_where_v:"Gimhae International Airport, International Terminal, Arrivals Hall 1F",
+ f_period:"Event period",f_hours:"Hours (daily)",
+ f_bring:"Bring",f_bring_v:"Your passport",
+ f_who:"Who can join",f_who_v:"International visitors arriving in Busan.<br>Walk-ins welcome.",
+ f_lang:"Staff speak",
+ map_note:"Walk out of the arrivals exit and turn left. The booth is in the hall before Gate 3. The light rail is outside Gate 1.",
+ faq_title:"Before you sit down",sns_title:"Follow JUNGSAEMMOOL",
+ q1:"Is the makeup really free?",a1:"Yes. The makeup and the product card are free. You only pay if you decide to buy products, and then your coupon applies.",
+ q2:"I have sensitive skin. Can I still join?",a2:"Yes. Tell the artist before you start. They will check ingredients with you and can do a small patch test first.",
+ q3:"Do I need a reservation?",a3:"No. It is walk-in, first come first served. Evenings get busy when many flights land, so expect a short wait.",
+ q4:"Where can I use the coupon?",a4:"At the BUSAN MAJI counter after your makeup, during the event period.",
+ ex_t:"No time? Try the 3-min Express.",ex_d:"An artist matches your foundation shade in about a minute, and you take home two samples, a prep and a foundation in your shade.<br>Scan the QR card to see the full-size products and your coupon. Passport required, one per person.",q6:"No time for the full makeup?",a6:"Choose the 3-min Express: a quick shade match plus two samples (prep and foundation) and a QR card. Samples are limited each day.",
+ q5:"Which languages do the staff speak?",a5:"Our team speaks English, Japanese and Chinese, plus Korean.",
+ final_title:"Land in Busan |with a fresh face.",
+ foot_note:"Coupon terms may change. See the booth for details."
+},
+ja:{
+ hero_sub2:"予約不要で約20分。肌のトーンに合わせて、最初のメイクとクッションの色番号を見つけます。",st_nobook:"予約不要",st_shade:"クッション色番号マッチ",cta_find2:"GATE",
+ hero_kw:"韓国のすっぴん風ツヤ肌・透明感ベース",pay_t:"お支払い",wait_now:"チェックイン受付中・待ち時間なし",wait_min:"搭乗まで 約{n}分",wait_full:"本日の搭乗受付は終了しました",wait_closed:"ただいま運航時間外 · {h}",cap_t:"投稿の文章に迷ったら、これをコピー",copy_cap:"文章をコピー",copy_tags:"ハッシュタグをコピー",copied:"コピーしました",copy_fail:"コピーできませんでした。文章を長押ししてコピーしてください。",cap_txt:"金海空港に着いてすぐ、ジョンセンムルのアーティストメイク✨ 自分に合うクッションの色番号も見つかった📍BUSAN MAJI 金海国際空港 到着ロビー1F #BUSANMAJI #JUNGSAEMMOOL #韓国コスメ #釜山旅行",
+ nav_how:"参加方法",nav_looks:"メイク",nav_products:"使用アイテム",nav_visit:"アクセス",
+ hero_eyebrow:"到着ロビー · 金海国際空港 · PUS",
+ hero_title:"到着ロビーですぐ<br><em>ジョンセンムルの無料メイク</em>",
+ hero_sub:"ジョンセンムルのメイクアップアーティストが無料でメイクし、使用したアイテムをすべてご案内します。",
+ chip_free:"メイク · 無料",chip_time:"約20分",chip_where:"金海国際空港 国際線到着ロビー1F",map_hint:"地図をタップするとNAVERマップが開きます ↗",view_loc:"場所を見る",
+ cta_how:"参加方法を見る",cta_find:"ブースの場所",
+ maji_def:"「到着した人を迎える」という意味の韓国語。",
+ how_eyebrow:"ゲートから新しいメイクまで",how_title:"ゲートから4ステップ",
+ how_sub:"メイクとアイテム案内は無料。気に入ったらルーレットで使用アイテムが最大20%オフに。ジョンセンムルをフォローし、公式アカウントをタグ付けしてレビューを投稿するとラゲッジタグをプレゼント。",
+ more_note:"ジョンセンムル公式オンラインストアに移動します",
+ more_btn:"製品をもっと見る",
+ s4_d:"1. ジョンセンムル公式アカウントをフォロー。<br>2. Instagramでタグ付けしてレビューを投稿。<br>3. カウンターでフォロー画面とレビューを見せると、ジョンセンムルのラゲッジタグをプレゼント。<br>ブース前のBUSAN MAJIフォトウォールで撮った写真もOK。",
+ s4_t:"フォロー・公式タグ付け・レビューでラゲッジタグ",
+ art_lead:"同じアーティストでも、仕上がりはあなたの顔に合わせて。",art1:"ローズツヤ肌",art2:"素肌感ナチュラル",art3:"ソフトコーラル",
+ s1_t:"アーティストメイク",s1_d:"パスポートをご提示ください。アーティストが肌を診断し、約20分でメイクを仕上げます。あなたに合うクッションの色番号も一緒に見つけます。",
+ s2_t:"アイテムカード",s2_d:"使用したアイテムと色番号をすべて記載したカードをお渡し。帰国後も同じメイクを再現できます。",
+ s3_t:"ルーレットで最大20%オフ",s3_d:"メイク後にブースでルーレットを回すと、割引クーポンが当たります。BUSAN MAJIカウンターでのお会計時にご利用ください。",
+ pass_from:"出発",pass_from_v:"あなたの街",pass_to:"到着",pass_gate:"ゲート",pass_gate_v:"到着ロビー1F",pass_seat:"座席",pass_seat_v:"アーティストチェア",pass_class:"クラス",
+ pass_off:"",
+ roul_note:"メイク後、お一人様1回ルーレットに挑戦できます",pass_note:"クーポンはお一人様1枚、イベント期間中MAJIブースでのみご利用いただけます", st_cpn:"ルーレットクーポン",st_upto:"最大",
+ looks_eyebrow:"本日の到着案内板",looks_title:"メイクを選ぶ",looks_sub:"お好きなメイクを選ぶか、肌と旅に合わせてアーティストにお任せください。",
+ col_look:"メイク",col_time:"所要時間",col_status:"状況",status:"案内中",
+ look1:"長いフライトで疲れた肌を、素肌のように薄く澄んだ肌に。",
+ look2:"夕暮れの広安里をイメージした、温かみのあるコーラルの頬と唇。",
+ look3:"くっきりした目元と整ったベース。ジョンセンムルのシグネチャーメイク。",
+ prod_eyebrow:"アーティストのキット",prod_title:"ジョンセンムルのメイクアイテム",prod_sub:"実際に使ったアイテムと色番号はアイテムカードでご確認いただけます。",
+ p1:"自然なカバー力と透明感のあるツヤ肌。SPF50+ PA+++。",
+ p2:"シミやクマを厚塗り感なくカバー。",
+ p3:"ロージーにトーンアップする日焼け止め。",
+ p4:"フライト後の乾いた肌を整える保湿下地。",
+ p5:"ナチュラルにもくっきりにも使えるデイリーカラー。",
+ p6:"みずみずしいツヤが続くグロウティント。",
+ coupon_ok:"クーポン対象",
+ kit_eyebrow:"ビューティータグ",kit_title:"メイクを持ち帰ろう",
+ kit_sub:"ジョンセンムルをフォローし、公式アカウントをタグ付けしてレビューを投稿すると、ジョンセンムルのラゲッジタグをプレゼント。アイテムリストがスーツケースと一緒に旅をします。",
+ wb_people:"待ち人数",wb_time:"予想待ち時間",wb_status:"状況",wb_unit_p:"人",wb_unit_m:"分",wb_open:"受付中",wb_crowd:"混雑",wb_full:"本日終了",wb_closed:"営業時間外",wb_na:"情報準備中",
+ tag_hint:"手で回して商品をチェックしてください",
+ k1_t:"旅のためのラゲッジタグ",k1_d:"ジョンセンムルをフォローし、公式アカウントと#BUSANMAJI、#JUNGSAEMMOOLをタグ付けしてレビューを投稿すると、ジョンセンムルのロゴ入りブラックタグをプレゼント。",
+ k2_t:"名前と連絡先を記入",k2_d:"タグの窓に入ったカードに記入すれば、荷物の目印になります。",
+ k3_t:"裏面のQRをスキャン",k3_d:"カードを取り出してステッカーをスキャン。いつでも母国語でアイテムリストを確認できます。",
+ visit_eyebrow:"アクセス",visit_title:"到着ロビーを出てすぐ",
+ f_where:"場所",f_where_v:"金海国際空港 国際線ターミナル 到着ロビー1F",
+ f_period:"開催期間",f_hours:"営業時間(毎日)",
+ f_bring:"持ち物",f_bring_v:"パスポート",
+ f_who:"対象",f_who_v:"釜山に到着した海外からのお客様。<br>予約不要です。",
+ f_lang:"対応言語",
+ map_note:"到着ロビーの出口を出て左へ。3番ゲート手前のホールにブースがあります。軽電鉄は1番ゲートの外です。",
+ faq_title:"よくある質問",sns_title:"ジョンセンムル公式SNS",
+ q1:"メイクは本当に無料ですか?",a1:"はい。メイクとアイテムカードは無料です。アイテムを購入する場合のみ料金がかかり、その際クーポンが使えます。",
+ q2:"敏感肌でも参加できますか?",a2:"はい。始める前にアーティストへお伝えください。成分を一緒に確認し、パッチテストも可能です。",
+ q3:"予約は必要ですか?",a3:"予約不要、先着順です。到着便が多い夕方は混み合うため、少しお待ちいただく場合があります。",
+ q4:"クーポンはどこで使えますか?",a4:"イベント期間中、メイク後にBUSAN MAJIカウンターでご利用いただけます。",
+ ex_t:"時間がない方は、3分エクスプレスを。",ex_d:"アーティストが約1分でファンデーションの色を合わせ、下地とあなたの色のファンデーション、2種のサンプルをお渡しします。<br>QRカードで正規品とクーポンを確認できます。パスポート提示、おひとり様1回。",q6:"メイクする時間がない場合は?",a6:"3分エクスプレスをどうぞ。色合わせと下地・ファンデーションのサンプル2種、QRカードをお渡しします。サンプルは1日の数量限定です。",
+ q5:"スタッフは何語を話せますか?",a5:"英語・日本語・中国語・韓国語に対応しています。",
+ final_title:"釜山の旅を、|新しいメイクで始めよう。",
+ foot_note:"クーポン条件は変更される場合があります。詳細はブースにて。"
+},
+"zh-TW":{
+ hero_sub2:"免預約,約20分鐘。依照你的膚色,完成第一個妝容並找到氣墊色號。",st_nobook:"免預約",st_shade:"氣墊色號配對",cta_find2:"GATE",
+ hero_kw:"韓系清透妝・水光肌",pay_t:"付款方式",wait_now:"報到中・免等候",wait_min:"約{n}分鐘後登機",wait_full:"今日登機已截止",wait_closed:"目前非航班時間 · {h}",cap_t:"不知道怎麼寫?直接複製這段",copy_cap:"複製文案",copy_tags:"複製標籤",copied:"已複製",copy_fail:"無法複製,請長按文字複製。",cap_txt:"一到金海機場就體驗鄭泉水彩妝師的妝容✨ 還找到適合我的氣墊色號📍BUSAN MAJI 金海國際機場 入境大廳1F #BUSANMAJI #JUNGSAEMMOOL #韓系清透妝 #釜山旅行",
+ nav_how:"參加方式",nav_looks:"妝容",nav_products:"使用產品",nav_visit:"位置",
+ hero_eyebrow:"入境大廳 · 金海國際機場 · PUS",
+ hero_title:"一出入境大廳<br><em>鄭泉水免費彩妝</em>",
+ hero_sub:"鄭泉水彩妝師免費為你化妝,並告訴你用了哪些產品。",
+ chip_free:"化妝 · 免費",chip_time:"約20分鐘",chip_where:"金海國際機場 國際線入境大廳1F",map_hint:"點擊地圖即可開啟 NAVER 地圖 ↗",view_loc:"查看位置",
+ cta_how:"參加方式",cta_find:"找到攤位",
+ maji_def:"韓文,意思是「迎接剛抵達的人」。",
+ how_eyebrow:"從登機門到全新妝容",how_title:"從登機門出發的四個步驟",
+ how_sub:"化妝與產品介紹完全免費。喜歡的話,轉盤可抽使用產品最高20%折扣;追蹤鄭泉水、標記官方帳號並發布評論還能獲得行李吊牌。",
+ more_note:"前往鄭泉水官方網站",
+ more_btn:"查看更多產品",
+ s4_d:"1. 追蹤鄭泉水官方帳號。<br>2. 在Instagram標記我們並發布評論。<br>3. 在櫃檯出示追蹤畫面與評論,即可獲得鄭泉水行李吊牌。<br>在攤位前的BUSAN MAJI拍照牆打卡也可以。",
+ s4_t:"追蹤・標記官方帳號・發布評論,領取行李吊牌",
+ art_lead:"依照你的臉型與膚色,打造專屬妝容。",art1:"玫瑰光澤妝",art2:"清透裸肌妝",art3:"柔霧珊瑚妝",
+ s1_t:"彩妝師化妝",s1_d:"出示護照。彩妝師會先了解你的膚況,約20分鐘完成妝容。也會幫你找到最適合的氣墊色號。",
+ s2_t:"專屬產品卡",s2_d:"卡片列出臉上使用的每一款產品與色號,回家也能自己畫出同樣的妝。",
+ s3_t:"轉盤抽最高20%折扣",s3_d:"化妝後在攤位轉動輪盤,可抽中折扣優惠券。請於BUSAN MAJI櫃檯結帳時使用。",
+ pass_from:"出發",pass_from_v:"你的城市",pass_to:"抵達",pass_gate:"登機門",pass_gate_v:"入境大廳1F",pass_seat:"座位",pass_seat_v:"彩妝師座椅",pass_class:"艙等",
+ pass_off:"",
+ roul_note:"化妝後每人可轉一次輪盤",pass_note:"每人限一張,活動期間內僅限 MAJI 攤位使用", st_cpn:"轉盤優惠券",st_upto:"最高",
+ looks_eyebrow:"今日入境看板",looks_title:"選擇你的妝容",looks_sub:"自己挑選,或交給彩妝師依膚況與行程決定。",
+ col_look:"妝容",col_time:"時間",col_status:"狀態",status:"服務中",
+ look1:"長途飛行後疲憊的肌膚,如素肌般輕薄透亮。",
+ look2:"以廣安里夕陽為靈感的暖珊瑚色腮紅與唇色。",
+ look3:"清晰有神的眼妝與細緻底妝。鄭泉水的招牌妝容。",
+ prod_eyebrow:"彩妝師工具箱",prod_title:"鄭泉水彩妝產品",prod_sub:"實際使用的產品與色號都會寫在你的產品卡上。",
+ p1:"自然遮瑕,打造清透水光肌。SPF50+ PA+++。",
+ p2:"輕鬆遮蓋斑點與黑眼圈,不厚重。",
+ p3:"玫瑰色調的提亮防曬。",
+ p4:"為飛行後乾燥肌膚補水的妝前乳。",
+ p5:"自然或立體眼妝都適用的日常色盤。",
+ p6:"水潤光澤、持久顯色的唇釉。",
+ coupon_ok:"可用優惠券",
+ kit_eyebrow:"美妝行李吊牌",kit_title:"把妝容帶回家",
+ kit_sub:"追蹤鄭泉水、標記官方帳號並發布評論即送鄭泉水行李吊牌。產品清單跟著你的行李箱一起旅行。",
+ wb_people:"候位人數",wb_time:"預計等候",wb_status:"狀態",wb_unit_p:"人",wb_unit_m:"分",wb_open:"報到中",wb_crowd:"擁擠",wb_full:"今日截止",wb_closed:"非營業時間",wb_na:"資訊準備中",
+ tag_hint:"用手轉動，查看商品",
+ k1_t:"旅行專屬行李吊牌",k1_d:"追蹤鄭泉水並標記官方帳號、#BUSANMAJI和#JUNGSAEMMOOL發布評論,即可獲得印有鄭泉水標誌的黑色吊牌。",
+ k2_t:"填寫姓名與聯絡方式",k2_d:"在吊牌透明窗內的卡片上填寫資料,行李更好辨認。",
+ k3_t:"掃描背面的QR碼",k3_d:"抽出卡片掃描貼紙,隨時用你的語言查看產品清單。",
+ visit_eyebrow:"位置",visit_title:"就在入境大廳出口",
+ f_where:"地點",f_where_v:"金海國際機場 國際線航廈 入境大廳1F",
+ f_period:"活動期間",f_hours:"營業時間(每日)",
+ f_bring:"請攜帶",f_bring_v:"護照",
+ f_who:"參加對象",f_who_v:"抵達釜山的海外旅客。<br>無需預約。",
+ f_lang:"服務語言",
+ map_note:"走出入境大廳出口後向左,攤位就在3號門前的大廳。輕軌在1號門外。",
+ faq_title:"常見問題",sns_title:"鄭泉水官方社群",
+ q1:"化妝真的免費嗎?",a1:"是的。化妝與產品卡都免費。只有購買產品時需要付費,並可使用優惠券。",
+ q2:"敏感肌也能參加嗎?",a2:"可以。開始前請告知彩妝師,我們會和你一起確認成分,也可先做小範圍測試。",
+ q3:"需要預約嗎?",a3:"不需要,現場依序服務。傍晚航班較多時可能需要稍候。",
+ q4:"優惠券在哪裡使用?",a4:"活動期間化妝後,於BUSAN MAJI櫃檯購買產品時使用。",
+ ex_t:"趕時間?試試3分鐘快速體驗。",ex_d:"彩妝師約1分鐘為你配對粉底色號,並送上妝前乳與適合你色號的粉底共2種試用品。<br>掃描QR卡即可查看正裝產品與優惠券。需出示護照,每人限一次。",q6:"沒時間化完整妝容怎麼辦?",a6:"可選擇3分鐘快速體驗:快速配對色號,並送上妝前乳與粉底2種試用品及QR卡。試用品每日數量有限。",
+ q5:"工作人員會說哪些語言?",a5:"提供英文、日文、中文及韓文服務。",
+ final_title:"帶著全新妝容,|開始釜山之旅。",
+ foot_note:"優惠條件可能變更,詳情請洽攤位。"
+},
+"zh-CN":{
+ hero_sub2:"免预约,约20分钟。根据你的肤色,完成第一个妆容并找到气垫色号。",st_nobook:"免预约",st_shade:"气垫色号匹配",cta_find2:"GATE",
+ hero_kw:"韩系素颜感・水光肌",pay_t:"付款方式",wait_now:"值机中・无需等候",wait_min:"约{n}分钟后登机",wait_full:"今日登机已截止",wait_closed:"目前非航班时间 · {h}",cap_t:"不知道怎么写?直接复制这段",copy_cap:"复制文案",copy_tags:"复制标签",copied:"已复制",copy_fail:"无法复制,请长按文字复制。",cap_txt:"刚到金海机场就体验了郑泉水化妆师的妆容✨ 还找到了适合我的气垫色号📍BUSAN MAJI 金海国际机场 到达大厅1F #BUSANMAJI #JUNGSAEMMOOL #韩系素颜感 #釜山旅行",
+ nav_how:"参与方式",nav_looks:"妆容",nav_products:"使用产品",nav_visit:"位置",
+ hero_eyebrow:"到达大厅 · 金海国际机场 · PUS",
+ hero_title:"一出到达大厅<br><em>郑泉水免费化妆</em>",
+ hero_sub:"郑泉水化妆师免费为你化妆,并告诉你用了哪些产品。",
+ chip_free:"化妆 · 免费",chip_time:"约20分钟",chip_where:"金海国际机场 国际到达大厅1F",map_hint:"点击地图即可打开 NAVER 地图 ↗",view_loc:"查看位置",
+ cta_how:"参与方式",cta_find:"找到展位",
+ maji_def:"韩语,意为“迎接刚到达的人”。",
+ how_eyebrow:"从登机口到全新妆容",how_title:"从登机口出发的四个步骤",
+ how_sub:"化妆和产品讲解全部免费。喜欢的话,转盘可抽使用产品最高20%折扣;关注郑泉水、标记官方账号并发布评价还能获得行李牌。",
+ more_note:"前往郑泉水官方网站",
+ more_btn:"查看更多产品",
+ s4_d:"1. 关注郑泉水官方账号。<br>2. 在Instagram标记我们并发布评价。<br>3. 在柜台出示关注页面和评价,即可获得郑泉水行李牌。<br>在展位前的BUSAN MAJI拍照墙打卡也可以。",
+ s4_t:"关注・标记官方账号・发布评价,领取行李牌",
+ art_lead:"根据你的脸型与肤色,打造专属妆容。",art1:"玫瑰光泽妆",art2:"清透裸肌妆",art3:"柔雾珊瑚妆",
+ s1_t:"化妆师上妆",s1_d:"出示护照。化妆师先了解你的肤质,约20分钟完成妆容。还会帮你找到最适合的气垫色号。",
+ s2_t:"专属产品卡",s2_d:"卡片列出脸上使用的每一款产品和色号,回家也能自己画出同样的妆。",
+ s3_t:"转盘抽最高20%折扣",s3_d:"化妆后在展位转动转盘,可抽中折扣优惠券。请在BUSAN MAJI柜台结账时使用。",
+ pass_from:"出发",pass_from_v:"你的城市",pass_to:"到达",pass_gate:"登机口",pass_gate_v:"到达大厅1F",pass_seat:"座位",pass_seat_v:"化妆师座椅",pass_class:"舱位",
+ pass_off:"",
+ roul_note:"化妆后每人可转一次转盘",pass_note:"每人限一张,活动期间内仅限 MAJI 展位使用", st_cpn:"转盘优惠券",st_upto:"最高",
+ looks_eyebrow:"今日到达看板",looks_title:"选择你的妆容",looks_sub:"自己挑选,或交给化妆师根据肤质和行程决定。",
+ col_look:"妆容",col_time:"时间",col_status:"状态",status:"服务中",
+ look1:"长途飞行后疲惫的肌肤,如素肌般轻薄透亮。",
+ look2:"灵感来自广安里日落的暖珊瑚色腮红与唇色。",
+ look3:"清晰有神的眼妆与细致底妆。郑泉水的招牌妆容。",
+ prod_eyebrow:"化妆师工具箱",prod_title:"郑泉水彩妆产品",prod_sub:"实际使用的产品和色号都会写在你的产品卡上。",
+ p1:"自然遮瑕,打造清透水光肌。SPF50+ PA+++。",
+ p2:"轻松遮盖斑点和黑眼圈,不厚重。",
+ p3:"玫瑰色调的提亮防晒。",
+ p4:"为飞行后干燥肌肤补水的妆前乳。",
+ p5:"自然或立体眼妆都适用的日常眼影盘。",
+ p6:"水润光泽、持久显色的唇釉。",
+ coupon_ok:"可用优惠券",
+ kit_eyebrow:"美妆行李牌",kit_title:"把妆容带回家",
+ kit_sub:"关注郑泉水、标记官方账号并发布评价即送郑泉水行李牌。产品清单跟着你的行李箱一起旅行。",
+ wb_people:"排队人数",wb_time:"预计等候",wb_status:"状态",wb_unit_p:"人",wb_unit_m:"分",wb_open:"值机中",wb_crowd:"拥挤",wb_full:"今日截止",wb_closed:"非营业时间",wb_na:"信息准备中",
+ tag_hint:"用手转动，查看商品",
+ k1_t:"旅行专属行李牌",k1_d:"关注郑泉水并标记官方账号、#BUSANMAJI和#JUNGSAEMMOOL发布评价,即可获得印有郑泉水标志的黑色行李牌。",
+ k2_t:"填写姓名和联系方式",k2_d:"在行李牌透明窗里的卡片上填写信息,行李更好辨认。",
+ k3_t:"扫描背面的二维码",k3_d:"抽出卡片扫描贴纸,随时用你的语言查看产品清单。用微信扫码也可以。",
+ visit_eyebrow:"位置",visit_title:"就在到达大厅出口",
+ f_where:"地点",f_where_v:"金海国际机场 国际航站楼 到达大厅1F",
+ f_period:"活动期间",f_hours:"营业时间(每天)",
+ f_bring:"请携带",f_bring_v:"护照",
+ f_who:"参与对象",f_who_v:"抵达釜山的海外游客。<br>无需预约。",
+ f_lang:"服务语言",
+ map_note:"走出到达出口后向左,展位就在3号门前的大厅。轻轨在1号门外。",
+ faq_title:"常见问题",sns_title:"郑泉水官方社交平台",
+ q1:"化妆真的免费吗?",a1:"是的。化妆和产品卡都免费。只有购买产品时需要付费,并可使用优惠券。",
+ q2:"敏感肌也能参加吗?",a2:"可以。开始前请告诉化妆师,我们会和你一起确认成分,也可以先做小范围测试。",
+ q3:"需要预约吗?",a3:"不需要,现场按顺序服务。傍晚航班较多时可能需要稍等。",
+ q4:"优惠券在哪里使用?",a4:"活动期间化妆后,在BUSAN MAJI柜台购买产品时使用。",
+ ex_t:"赶时间?试试3分钟快速体验。",ex_d:"化妆师约1分钟为你匹配粉底色号,并送上妆前乳和适合你色号的粉底共2种试用装。<br>扫描QR卡即可查看正装产品和优惠券。需出示护照,每人限一次。",q6:"没时间化完整妆容怎么办?",a6:"可以选择3分钟快速体验:快速匹配色号,并送上妆前乳和粉底2种试用装及QR卡。试用装每日数量有限。",
+ q5:"工作人员会说哪些语言?",a5:"提供英语、日语、中文和韩语服务。",
+ final_title:"带着全新妆容,|开启釜山之旅。",
+ foot_note:"优惠条件可能变更,详情请咨询展位。"
+},
+ko:{
+ hero_sub2:"예약 없이 20분. 내 피부 톤에 맞는 첫 메이크업과 쿠션 호수를 찾아드려요.",st_nobook:"예약 없이",st_shade:"쿠션 호수 매칭",cta_find2:"GATE",
+ hero_kw:"한국식 물광·속광 피부 표현",pay_t:"결제",wait_now:"수속 중 · 대기 없음",wait_min:"탑승까지 약 {n}분",wait_full:"오늘 탑승 마감",wait_closed:"지금은 운항 시간이 아니에요 · {h}",cap_t:"뭐라고 쓸지 모르겠다면, 이 문구를 복사하세요",copy_cap:"문구 복사",copy_tags:"해시태그 복사",copied:"복사했어요",copy_fail:"복사하지 못했어요. 문구를 길게 눌러 복사해 주세요.",cap_txt:"김해공항 도착하자마자 정샘물 아티스트 메이크업 받았어요✨ 내 쿠션 호수도 찾았어요📍BUSAN MAJI 김해국제공항 국제선 도착층 1F #BUSANMAJI #JUNGSAEMMOOL #정샘물 #부산여행",
+ nav_how:"참여 방법",nav_looks:"메이크업",nav_products:"사용 제품",nav_visit:"위치",
+ hero_eyebrow:"도착 · 김해국제공항 · PUS",
+ hero_title:"입국장에서 바로<br><em>정샘물 무료 메이크업</em>",
+ hero_sub:"정샘물 메이크업 아티스트가 무료로 메이크업하고, 사용한 제품을 하나하나 알려드려요.",
+ chip_free:"메이크업 · 무료",chip_time:"약 20분",chip_where:"김해국제공항 국제선 도착층 1F",map_hint:"지도를 누르면 네이버 지도로 연결돼요 ↗",view_loc:"위치보기",
+ cta_how:"참여 방법",cta_find:"부스 위치",
+ maji_def:"도착한 사람을 반갑게 맞이한다는 뜻의 한국어",
+ how_eyebrow:"게이트에서 새 메이크업까지",how_title:"게이트에서 시작하는 4단계",
+ how_sub:"메이크업과 제품 안내는 무료예요. 마음에 들면 룰렛을 돌려 사용한 제품을 최대 20% 할인받고, 정샘물 계정을 팔로우하고 공식 계정을 태그해 리뷰를 남기면 러기지택을 드려요.",
+ more_note:"정샘물 공식 홈페이지 전체 제품으로 이동해요",
+ more_btn:"제품 더보기",
+ s4_d:"1. 정샘물 공식 계정을 팔로우해 주세요.<br>2. 인스타그램을 태그하고 리뷰를 올려주세요.<span class='hang'><span>3.&nbsp;</span><span>카운터에서 팔로우 화면과 리뷰를 보여주면 정샘물 러기지택을 드려요.</span></span>부스 앞 BUSAN MAJI 포토월에서 찍은 사진도 좋아요.",
+ s4_t:"공식 계정 팔로우 · 태그 · 리뷰 작성 시 러기지택",
+ art_lead:"내 얼굴과 피부 톤에 맞춰, 나만의 메이크업을 완성해요.",art1:"로지 글로우",art2:"맑은 내추럴 스킨",art3:"소프트 코랄",
+ s1_t:"아티스트 메이크업",s1_d:"여권을 보여주세요. 아티스트가 피부를 확인하고 약 20분 동안 메이크업해요. 내 피부에 맞는 쿠션 호수도 함께 찾아드려요.",
+ s2_t:"제품 카드",s2_d:"메이크업에 사용한 제품 정보를 담은 카드를 드려요. QR 코드를 스캔하면 제품을 확인하고 구매할 수도 있어요.",
+ s3_t:"룰렛 돌리고 최대 20% 할인",s3_d:"메이크업 후 부스에서 룰렛을 돌리면 할인 쿠폰을 받아요. BUSAN MAJI 카운터에서 결제 시 사용하세요.",
+ pass_from:"출발",pass_from_v:"당신의 도시",pass_to:"도착",pass_gate:"게이트",pass_gate_v:"도착층 1F",pass_seat:"좌석",pass_seat_v:"아티스트 체어",pass_class:"클래스",
+ pass_off:"",
+ roul_note:"메이크업 후 1인 1회 룰렛 가능",pass_note:"1인 1매, 이벤트 기간 내 MAJI부스에서만 사용 가능", st_cpn:"룰렛 쿠폰",st_upto:"최대",
+ looks_eyebrow:"오늘의 도착 안내판",looks_title:"메이크업 고르기",looks_sub:"직접 고르거나, 피부와 여행에 맞게 아티스트에게 맡겨주세요.",
+ col_look:"메이크업",col_time:"소요 시간",col_status:"상태",status:"진행 중",
+ look1:"긴 비행으로 지친 피부를 맨살처럼 얇고 맑게.",
+ look2:"해 질 녘 광안리에서 영감을 받은 따뜻한 코랄 볼과 입술.",
+ look3:"또렷한 눈매와 정돈된 베이스. 정샘물의 시그니처 메이크업.",
+ prod_eyebrow:"아티스트 키트",prod_title:"정샘물 메이크업 제품",prod_sub:"실제로 사용한 제품과 컬러 번호는 제품 카드에 적어드려요.",
+ p1:"자연스러운 커버와 맑은 광. SPF50+ PA+++.",
+ p2:"잡티와 다크서클을 두껍지 않게 커버.",
+ p3:"로지하게 톤업해주는 선크림.",
+ p4:"비행 후 건조한 피부를 정돈하는 수분 프라이머.",
+ p5:"자연스럽게도, 또렷하게도 쓰는 데일리 팔레트.",
+ p6:"촉촉한 광이 오래가는 글로우 틴트.",
+ coupon_ok:"쿠폰 적용",
+ kit_eyebrow:"뷰티 러기지택",kit_title:"메이크업을 가져가세요",
+ kit_sub:"정샘물 계정을 팔로우하고 공식 계정을 태그해 리뷰를 남기면 정샘물 러기지택을 드려요. 제품 리스트가 여행 가방과 함께 다녀요.",
+ wb_people:"대기 인원",wb_time:"예상 대기",wb_status:"상태",wb_unit_p:"명",wb_unit_m:"분",wb_open:"원활",wb_crowd:"혼잡",wb_full:"탑승 마감",wb_closed:"운항 종료",wb_na:"안내 준비 중",
+ tag_hint:"손으로 돌려 제품을 확인하세요",
+ k1_t:"여행을 위한 러기지택",k1_d:"정샘물 계정을 팔로우하고 공식 계정과 #BUSANMAJI, #JUNGSAEMMOOL을 태그해 리뷰를 올리면 정샘물 로고가 새겨진 블랙 택을 드려요.",
+ k2_t:"이름과 연락처 적기",k2_d:"택 창에 들어 있는 카드에 적어두면 짐을 알아보기 쉬워요.",
+ k3_t:"뒷면 QR 스캔",k3_d:"카드를 꺼내 스티커를 스캔하면 언제든 내 언어로 제품 리스트를 볼 수 있어요.",
+ visit_eyebrow:"위치",visit_title:"도착층 출구 바로 앞",
+ f_where:"장소",f_where_v:"김해국제공항 국제선 청사 도착층 1F",
+ f_period:"이벤트 기간",f_hours:"운영 시간(매일)",
+ f_bring:"준비물",f_bring_v:"여권",
+ f_who:"참여 대상",f_who_v:"부산에 도착한 해외 여행객.<br>예약 없이 방문하세요.",
+ f_lang:"응대 언어",
+ map_note:"입국장 출구로 나와 왼쪽으로 가면 3번 게이트 앞 홀에 부스가 있어요. 경전철은 1번 게이트 밖이에요.",
+ faq_title:"자주 묻는 질문",sns_title:"정샘물 공식 채널",
+ q1:"메이크업이 정말 무료인가요?",a1:"네. 메이크업은 물론 제품 카드도 무료예요.|제품을 구매할 때에는 비용이 들지만 쿠폰이 지급돼요.",
+ q2:"민감한 피부도 참여할 수 있나요?",a2:"네. 시작 전에 아티스트에게 말해주세요.|성분을 함께 확인하고 패치 테스트도 할 수 있어요.",
+ q3:"예약이 필요한가요?",a3:"예약은 안 하셔도 현장에서 바로 체험 가능해요.|도착 항공편이 몰리는 시간대에는 조금 기다릴 수 있어요.",
+ q4:"쿠폰은 어디서 쓰나요?",a4:"이벤트 기간 동안 메이크업 후|BUSAN MAJI 카운터에서 사용할 수 있어요.",
+ ex_t:"시간이 없다면, 3분 익스프레스로.",ex_d:"아티스트가 약 1분 동안 파운데이션 호수를 맞춰 드리고, 프렙과 내 호수에 맞는 파운데이션 샘플 2종을 드려요.<br>QR 카드로 정품과 쿠폰을 확인할 수 있어요. 여권 확인, 1인 1회.",q6:"메이크업 받을 시간이 없다면요?",a6:"3분 익스프레스를 선택하세요.|피부 매칭으로 프렙·파운데이션 샘플 2종, QR 카드를 드려요.|단, 샘플은 하루 수량이 정해져 있어요.",
+ q5:"스태프는 어떤 언어를 하나요?",a5:"영어, 일본어, 중국어, 한국어로 안내해요.",
+ final_title:"맑은 얼굴로 |부산 여행을 시작하세요",
+ foot_note:"쿠폰 조건은 변경될 수 있으며 자세한 내용은 부스에서 확인하세요"
+}};
+
+T.en.v2_ex="No time? Go fast with the 3-min Express."; T.en.v2_sm="2 samples:<br>prep + foundation";
+T.ja.v2_ex="時間がなければ、3分エクスプレスで手早く。"; T.ja.v2_sm="サンプル2種:<br>プレップ+ファンデーション";
+T["zh-TW"].v2_ex="趕時間?3分鐘快速體驗,輕鬆搞定。"; T["zh-TW"].v2_sm="體驗品2款:<br>妝前精華+粉底";
+T["zh-CN"].v2_ex="赶时间?3分钟快速体验,轻松搞定。"; T["zh-CN"].v2_sm="小样2款:<br>妆前精华+粉底";
+T.ko.v2_ex="시간이 없다면, 3분 익스프레스로 빠르게."; T.ko.v2_sm="샘플 2종:<br>프렙 + 파운데이션";
+
+function setLang(lang){
+  const d = T[lang] || T.en;
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(el=>{ const k=el.dataset.i18n; if(d[k]!=null) el.textContent=d[k].split("|").join(String.fromCharCode(10)); });  /* "|" = line break */
+  document.querySelectorAll("[data-i18n-html]").forEach(el=>{ const k=el.dataset.i18nHtml; if(d[k]!=null) el.innerHTML=d[k]; });
+  document.querySelectorAll(".langs button").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.lang===lang)));
+  try{ localStorage.setItem("maji-lang", lang); }catch(e){}
+  if(window.__split) window.__split();
+}
+document.querySelectorAll("[data-cfg]").forEach(el=>{
+  const k=el.dataset.cfg;
+  el.textContent = k==="discountTag" ? CONFIG.discountMin+"–"+CONFIG.discount+"% OFF" : CONFIG[k];
+});
+document.querySelectorAll(".langs button").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));
+
+(function init(){
+  let saved=null; try{ saved=localStorage.getItem("maji-lang"); }catch(e){}
+  const nav=(navigator.language||"en").toLowerCase();
+  const guess = nav.startsWith("ja")?"ja"
+    : (nav.startsWith("zh-tw")||nav.startsWith("zh-hk")||nav.includes("hant"))?"zh-TW"
+    : nav.startsWith("zh")?"zh-CN"
+    : nav.startsWith("ko")?"ko":"en";
+  setLang(T[saved]?saved:guess);
+})();
+
+/* ===== LANDING v2 (H4): "you can buy after you go home" + the country's official site, Japanese and Simplified Chinese only ===== */
+T.ja.ret_t="帰国後もご購入いただけます"; T.ja.ret_go="日本の公式サイトへ";
+T["zh-CN"].ret_t="回国后也可以购买"; T["zh-CN"].ret_go="前往中国官方网站";
+/* Official sites are not linked (message + button only). Fill a URL here later to make the button a real link. */
+const RETURN_SITE = { "ja":"", "zh-CN":"" };
+(function returnNote(){
+  const li=document.getElementById("v2H4"), t=document.getElementById("v2H4t"), a=document.getElementById("v2H4a");
+  function show(){
+    const l=document.documentElement.lang, d=T[l]||{};
+    const on=(l==="ja"||l==="zh-CN")&&d.ret_t;
+    li.hidden=!on; if(!on) return;
+    t.textContent=d.ret_t;
+    const url=RETURN_SITE[l]||"";
+    a.hidden=false; a.textContent=d.ret_go;
+    if(url){ a.href=url; } else { a.removeAttribute("href"); a.removeAttribute("target"); a.setAttribute("role","button"); a.tabIndex=0; a.style.cursor="pointer"; }
+  }
+  new MutationObserver(show).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+  a.addEventListener("click",e=>{ if(!a.getAttribute("href")) e.preventDefault(); if(window.majiTrack) window.majiTrack("click_country_site",{country:document.documentElement.lang==="ja"?"JP":"CN",link_type:"message"}); });
+  show();
+})();
+
+/* ===== LANDING v2 (H3): the roulette notice opens as a popup with the wheel (for fun only, the real spin is at the booth) ===== */
+(function roulettePopup(){
+  const dlg=document.getElementById("v2Dlg"), open=null, close=document.getElementById("v2DlgX"), svg=document.getElementById("v2Wheel"), src=document.getElementById("bpWheel");
+  if(!dlg||!src) return;
+  const SEGN=8, seg=360/SEGN; let turn=0, busy=false;
+  function build(){ svg.innerHTML=src.innerHTML.replace('id="bpDisc"','id="v2Disc"'); }
+  function show(){ if(dlg.open) return; build(); if(dlg.showModal) dlg.showModal(); else dlg.setAttribute("open",""); }
+  
+  if(document.readyState==="complete") show(); else window.addEventListener("load",show); // opens as soon as the landing page loads
+  close.addEventListener("click",()=>dlg.close());
+  dlg.addEventListener("click",e=>{ if(e.target===dlg) dlg.close(); });
+  document.getElementById("v2Spin").addEventListener("click",()=>{
+    if(busy) return; busy=true;
+    const disc=document.getElementById("v2Disc"), idx=Math.floor(Math.random()*SEGN), target=360-(idx*seg+seg/2)+(Math.random()-.5)*(seg-12);
+    turn+=360*5+((target-(turn%360))+360)%360; disc.style.transform="rotate("+turn+"deg)";
+    setTimeout(()=>{busy=false},4600);
+  });
+})();
+
+
+/* ===== Journey elements: payment chips, posting guide copy, real posts, live wait status ===== */
+(function journey(){
+  const pays=document.getElementById("pays");
+  if(pays) pays.innerHTML=CONFIG.payments.map(x=>'<span class="pc">'+x.replace(/[&<>"']/g,"")+'</span>').join("");
+  document.querySelectorAll('[data-cfg="payText"]').forEach(el=>el.textContent=CONFIG.payments.join(" · "));
+  const dict=()=>T[document.documentElement.lang]||T.en;
+  const msg=document.getElementById("pgMsg");
+  document.querySelectorAll(".copy-btn").forEach(b=>b.addEventListener("click",()=>{
+    const txt=b.dataset.copy==="tags"?"#BUSANMAJI #JUNGSAEMMOOL":(document.getElementById("capTxt")||{}).textContent||"";
+    const ok=()=>{if(msg){msg.textContent=dict().copied;setTimeout(()=>{msg.textContent=""},2200);}};
+    const fail=()=>{if(msg) msg.textContent=dict().copy_fail;};
+    try{navigator.clipboard.writeText(txt).then(ok,fail);}catch(e){fail();}
+    try{window.majiTrack&&window.majiTrack("copy_hashtag",{tag:b.dataset.copy==="tags"?"both":"caption",location:"landing_step4"});}catch(e){}
+  }));
+  const posts=document.getElementById("posts");
+  if(posts&&CONFIG.posts.length){
+    const e=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    posts.innerHTML=CONFIG.posts.map(p=>'<a href="'+e(p.url)+'" target="_blank" rel="noopener"><img src="'+e(p.img)+'" alt="" loading="lazy">'+e(p.by||"")+'</a>').join("");
+    posts.hidden=false;
+  }
+  const box=document.getElementById("wait"),txt=document.getElementById("waitTxt");
+  if(!box) return;
+  let last=null;
+  const flap=(id,v)=>{   /* split-flap digits; "--" when unknown, so no number is ever made up */
+    const el=document.getElementById(id),s=v===null?"--":String(v).padStart(2,"0");
+    if(el.dataset.v===s) return; el.dataset.v=s; el.innerHTML=s.split("").map(c=>"<em>"+c+"</em>").join("");
+  };
+  const render=()=>{
+    const d=dict(),fresh=!!last&&Date.now()-Date.parse(last.updated||0)<3*3600e3;   /* older than 3h: do not show numbers */
+    const st=fresh?(last.state||"open"):"none",n=fresh?Math.max(0,parseInt(last.wait,10)||0):0;
+    const live=st==="open"||st==="busy",p=fresh?parseInt(last.people,10):NaN;
+    flap("wbPeople",!live?null:p>=0?p:n===0?0:null);
+    flap("wbMin",live?n:null);
+    box.className="fids "+(live&&n>=30?"crowd":st);
+    txt.textContent=st==="none"?d.wb_na:st==="closed"?d.wb_closed:st==="full"?d.wb_full:n>=30?d.wb_crowd:d.wb_open;
+  };
+  const get=u=>fetch(u+"?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null);
+  const load=async()=>{let j=null;for(const u of CONFIG.statusUrl){j=await get(u);if(j&&j.state)break;}last=j&&j.state?j:null;render();};
+  render(); if(window.fetch){load(); setInterval(load,60000);}
+  document.querySelectorAll(".langs button").forEach(b=>b.addEventListener("click",render));
+})();
+
+
+/* ===== Boarding-pass coupon: departure airport cycles through JP / TW / CN airports, arrival stays PUS ===== */
+(function boardingPass(){
+  const A=[["NRT","TOKYO NARITA"],["HND","TOKYO HANEDA"],["KIX","OSAKA KANSAI"],["FUK","FUKUOKA"],["NGO","NAGOYA CHUBU"],["CTS","SAPPORO NEW CHITOSE"],
+           ["TPE","TAIPEI TAOYUAN"],["TSA","TAIPEI SONGSHAN"],["KHH","KAOHSIUNG"],["PVG","SHANGHAI PUDONG"],["PEK","BEIJING CAPITAL"],["TAO","QINGDAO JIAODONG"],["CAN","GUANGZHOU BAIYUN"]];
+  const codes=document.querySelectorAll('.bp [data-bp="code"]'),city=document.querySelector('.bp [data-bp="city"]');
+  if(!codes.length) return;
+  if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let i=0;
+  setInterval(()=>{
+    i=(i+1)%A.length;
+    const els=[...codes,city].filter(Boolean);
+    els.forEach(e=>e.classList.add("swap"));
+    setTimeout(()=>{codes.forEach(c=>c.textContent=A[i][0]);if(city)city.textContent=A[i][1];els.forEach(e=>e.classList.remove("swap"));},350);
+  },1800);
+})();
+
+
+/* small screens: keep the boarding-pass shape and shrink it to fit (no mobile re-layout) */
+/* map: on PC open the Naver Map share link (place pinned); mobile keeps the address search, which pins in the app */
+(function mapLink(){
+  const a=document.querySelector(".map-link"); if(!a) return;
+  const MOBILE=a.getAttribute("href"), PC="https://naver.me/GNRjwFwb", mq=matchMedia("(min-width:601px)");
+  const set=()=>a.setAttribute("href",mq.matches?PC:MOBILE);
+  set(); mq.addEventListener?mq.addEventListener("change",set):mq.addListener(set);
+})();
+(function fitPass(){
+  const pass=document.querySelector(".bp-row .bp"),row=document.querySelector(".bp-row");
+  if(!pass||!row) return;
+  const DW=760;
+  const fit=()=>{
+    const w=row.clientWidth;
+    if(w&&w<DW){pass.style.width=DW+"px";pass.style.zoom=(w/DW).toFixed(4);}
+    else{pass.style.width="";pass.style.zoom="";}
+  };
+  fit();
+  if(window.ResizeObserver) new ResizeObserver(fit).observe(row); else addEventListener("resize",fit);
+})();
+
+/* ===== Scroll animations (PowerPoint-style builds) ===== */
+(function motion(){
+  const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reduce || !("IntersectionObserver" in window)) return;
+
+  // tag children of each parent with an effect and a staggered delay
+  function group(parentSel, childSel, fx, step, base, mod){
+    document.querySelectorAll(parentSel).forEach(p=>{
+      p.querySelectorAll(childSel).forEach((el,i)=>{
+        if(el.closest(".step-dark, .express")) return;   // black band stays still
+        const k = mod ? i % mod : i;
+        el.classList.add("rv"); el.dataset.fx = fx;
+        el.style.setProperty("--d", ((base||0) + k*step).toFixed(2) + "s");
+      });
+    });
+  }
+  group("section.block .head", ".eyebrow", "up", 0, 0);
+  group("section.block .head", "h2", "split", 0, .1);
+  group("section.block .head", "p:not(.eyebrow)", "up", 0, .35);
+  group(".steps", "li", "left", .15, 0);
+  group(".how", ".pass", "right", 0, .2);
+  group(".how", ".express", "up", 0, .1);
+  group(".board tbody", "tr", "flip", .18, .1);
+  group(".products", ".prod", "up", .12, 0, 3);
+  group(".kit", "figure", "up", .15, 0);
+  group(".facts", "div", "up", .07, 0);
+  group(".visit", ".map", "zoom", 0, .2);
+  group(".faq", "details", "up", .08, 0);
+  group(".final", "h2", "split", 0, 0);
+  group(".final", ".btn", "zoom", 0, .45);
+
+  // split headings into words (Latin) or characters (CJK) for a word-by-word build
+  window.__split = function(){
+    document.querySelectorAll('.rv[data-fx="split"]').forEach(el=>{
+      const text = el.textContent;
+      const parts = / /.test(text.trim()) ? text.split(/(\s+)/) : Array.from(text);
+      el.textContent = "";
+      let n = 0;
+      parts.forEach(p=>{
+        if(p.indexOf(String.fromCharCode(10)) > -1){ if(/ /.test(p)) el.appendChild(document.createTextNode(" ")); el.appendChild(document.createElement("br")); return; }  /* " |" keeps the space for when the break is hidden */
+        if(/^\s+$/.test(p)){ el.appendChild(document.createTextNode(" ")); return; }
+        if(!p) return;
+        const s = document.createElement("span");
+        s.className = "w"; s.textContent = p; s.style.setProperty("--i", n++);
+        el.appendChild(s);
+      });
+    });
+  };
+
+  // replays in both directions: an element hides again once it is fully off screen,
+  // so it builds in again whether you scroll down to it or back up to it
+  const io = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      const el = e.target;
+      if(!e.isIntersecting){ el.classList.add("pre"); return; }
+      if(e.intersectionRatio >= .15 || e.intersectionRect.height > window.innerHeight * .3) el.classList.remove("pre");
+    });
+  }, { threshold: [0, .15] });
+
+  const vh = window.innerHeight;
+  document.querySelectorAll(".rv").forEach(el=>{
+    if(el.getBoundingClientRect().top >= vh * .9) el.classList.add("pre");   // already on screen: leave visible
+    io.observe(el);
+  });
+  window.__split();
+
+  // count-up numbers (20 min, discount %)
+  document.querySelectorAll('[data-cfg="discount"]').forEach(el=>el.classList.add("count"));
+  const co = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(!e.isIntersecting) return;
+      const el = e.target;
+      if(!el.dataset.end) el.dataset.end = el.textContent;
+      const end = parseInt(el.dataset.end,10);
+      if(isNaN(end)) return;
+      const t0 = performance.now(), dur = 1200;
+      (function tick(t){
+        const p = Math.min(1,(t-t0)/dur), eased = 1 - Math.pow(1-p,3);
+        el.textContent = Math.round(end*eased);
+        if(p<1) requestAnimationFrame(tick);
+      })(t0);
+    });
+  }, { threshold: .6 });
+  document.querySelectorAll(".count").forEach(el=>co.observe(el));
+})();
+</script>
+<script>
+(function bpWheel(){
+  const svg=document.getElementById("bpWheel"); if(!svg)return;
+  const SEG=[5,10,15,20,5,10,15,20],FILL={5:"#ffffff",10:"#f3ece6",15:"#e7d6c8",20:"#d6bca9"},R=106,seg=360/SEG.length,INK="#141312";
+  const pt=(a,r)=>{const t=(a-90)*Math.PI/180;return (r*Math.cos(t)).toFixed(2)+" "+(r*Math.sin(t)).toFixed(2)};
+  let h='<g class="bp-spin" id="bpDisc">';
+  SEG.forEach((v,i)=>{
+    const mid=i*seg+seg/2;
+    h+=`<path d="M0 0 L${pt(i*seg,R)} A${R} ${R} 0 0 1 ${pt(i*seg+seg,R)} Z" fill="${FILL[v]}"/>`;
+    h+=`<g transform="translate(${pt(mid,R*.68)}) rotate(${mid})" font-family="Noto Sans, sans-serif" font-weight="900" fill="${INK}" fill-opacity=".78" text-anchor="middle"><text y="4" font-size="22">${v}<tspan font-size="11" dy="-8">%</tspan></text><text y="18" font-size="7" letter-spacing="2">OFF</text></g>`;
+  });
+  h+='</g><circle r="'+R+'" fill="none" stroke="#141312" stroke-opacity=".4" stroke-width="1.6"/>';
+  h+='<circle r="25" fill="#141312"/><text y="4.5" text-anchor="middle" font-family="Noto Sans, sans-serif" font-weight="900" font-size="12.5" letter-spacing="1" fill="#fff">START</text>';
+  h+='<path d="M0 -92 L-8 -109 L8 -109 Z" fill="#141312"/>';
+  svg.innerHTML=h;
+  // for fun only: no coupon is issued here, the real spin happens at the booth
+  const btn=document.getElementById("bpSpin"),disc=document.getElementById("bpDisc");let turn=0,busy=false;
+  // the ticket shows "up to N%" until the wheel stops, then the number the wheel landed on
+  function ticket(pct){
+    const max=document.getElementById("bpMax"),won=document.getElementById("bpWon"),upto=pass.querySelector(".bp-off .upto");
+    max.hidden=pct!==null;won.hidden=pct===null;won.textContent=pct===null?"":pct;upto.style.visibility=pct===null?"":"hidden";
+  }
+  const pass=document.querySelector(".bp-row .bp");
+  btn.addEventListener("click",()=>{
+    if(busy)return;busy=true;ticket(null);
+    const idx=Math.floor(Math.random()*SEG.length),target=360-(idx*seg+seg/2)+(Math.random()-.5)*(seg-12);
+    turn+=360*5+((target-(turn%360))+360)%360;
+    disc.style.transform=`rotate(${turn}deg)`;
+    setTimeout(()=>{busy=false;ticket(SEG[idx]);if(window.majiTrack)window.majiTrack("spin_roulette",{discount:SEG[idx]})},matchMedia("(prefers-reduced-motion: reduce)").matches?50:4600);
+  });
+})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@amplitude/analytics-browser@2.11.1/lib/scripts/amplitude-min.js"></script>
+<script src="analytics.js"></script>
+<script>
+/* tell the CSS where the product card is, relative to the phone,
+   and run the scan only while the visitor is looking at it */
+(function scanPath(){
+  const box=document.querySelector(".kit-show"); if(!box) return;
+  const card=box.querySelector(".qr-card"), phone=box.querySelector(".phone-shot");
+  function place(){
+    const cx=box.clientWidth/2-card.offsetLeft-card.offsetWidth/2;
+    box.style.setProperty("--cx",cx+"px");
+    box.style.setProperty("--dx",(cx+card.offsetLeft+card.offsetWidth*.3-phone.offsetLeft-phone.offsetWidth/2)+"px");
+    box.style.setProperty("--dy",(card.offsetTop+card.offsetHeight/2-phone.offsetTop-phone.offsetHeight/2)+"px");
+  }
+  place(); window.addEventListener("resize",place); window.addEventListener("load",place);
+  if("ResizeObserver" in window){ const ro=new ResizeObserver(place); [box,card,phone].forEach(el=>ro.observe(el)); }
+  if(!("IntersectionObserver" in window) || !box.getAnimations) return;
+  const anims=()=>box.getAnimations({subtree:true});
+  const rewind=()=>anims().forEach(a=>{ a.pause(); a.currentTime=0; });
+  let seen=false; rewind();
+  new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting){ seen=false; rewind(); }               /* left the screen: start over next time */
+    else if(!seen && e.intersectionRatio>=.4){ seen=true; place(); anims().forEach(a=>a.play()); }
+  }),{threshold:[0,.4]}).observe(box);
+})();
+</script>
+<script>
+/* 3D tag: the name/QR paper shows both sides, slides into the window, then the tag turns to the front.
+   Plays once while in view; drag to turn it yourself. */
+(function tag3d(){
+  const box=document.querySelector(".tag3d"); if(!box) return;
+  const turn=box.querySelector(".tag3d-turn"), paper=box.querySelector(".paper"), back=box.querySelector(".face.back");
+  const HOME=-24, FULL="img/tag3d-back.webp", EMPTY="img/tag3d-back-empty.webp";
+  let ry=HOME, rx=6, raf=0, down=null, seen=false, fly=null;
+  const draw=()=>{ turn.style.setProperty("--ry",ry+"deg"); turn.style.setProperty("--rx",rx+"deg"); };
+  const stop=()=>{ cancelAnimationFrame(raf); raf=0; paper.style.visibility=""; if(fly){ fly.onfinish=null; fly.cancel(); fly=null; } };
+  const filled=()=>{ back.src=FULL; };
+  function tween(ms,fn,done){
+    const t0=performance.now();
+    (function step(t){
+      const p=Math.min(1,Math.max(0,(t-t0)/ms)), e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
+      fn(e,p); draw(); if(p<1) raf=requestAnimationFrame(step); else if(done) done();
+    })(t0);
+  }
+  function ready(){ stop(); ry=180; rx=0; back.src=EMPTY; draw(); }   /* flat, window side, empty */
+  function play(){
+    ready(); paper.style.visibility="visible";
+    const at=(x,y,z,r,s,rz)=>"translate3d("+x+"%,"+y+"%,"+z+"px) rotateY("+r+"deg) rotateZ("+rz+"deg) scale("+s+")";
+    const T=8800;
+    fly=paper.animate([
+      /* in from the left, back for 2s, front for 2s, then slips slowly in sideways */
+      {offset:0,      transform:at(-110,-6,60,0,.8,-12), easing:"ease-out"},
+      {offset:900/T,  transform:at(-50,0,40,180,1.15,0)},
+      {offset:2900/T, transform:at(-50,0,40,180,1.15,0), easing:"ease-in-out"},
+      {offset:3600/T, transform:at(-50,0,40,360,1.15,0)},
+      {offset:5600/T, transform:at(-50,0,40,360,1.15,0), easing:"ease-in-out"},
+      {offset:6200/T, transform:at(-56,0,10,360,.97,0), easing:"cubic-bezier(.45,0,.35,1)"},
+      {offset:8500/T, transform:at(2,0,8,360,1,0), easing:"ease-out"},
+      {offset:1,      transform:at(0,0,8,360,1,0)}
+    ],{duration:T,fill:"forwards"});
+    fly.onfinish=()=>{
+      filled(); fly.cancel(); fly=null; paper.style.visibility="";
+      const w0=performance.now();
+      (function wait(t){
+        if(t-w0<700){ raf=requestAnimationFrame(wait); return; }
+        tween(1600,e=>{ ry=180+(360+HOME-180)*e; rx=6*e; });
+      })(w0);
+    };
+  }
+  box.addEventListener("pointerdown",e=>{ stop(); filled(); down={x:e.clientX,y:e.clientY,ry,rx}; box.classList.add("drag"); box.setPointerCapture(e.pointerId); });
+  box.addEventListener("pointermove",e=>{ if(!down) return; ry=down.ry+(e.clientX-down.x)*.6; rx=Math.max(-25,Math.min(25,down.rx-(e.clientY-down.y)*.25)); draw(); });
+  ["pointerup","pointercancel"].forEach(n=>box.addEventListener(n,()=>{ down=null; box.classList.remove("drag"); }));
+  box.addEventListener("keydown",e=>{ if(e.key!=="ArrowLeft"&&e.key!=="ArrowRight") return; e.preventDefault(); stop(); filled(); ry+=e.key==="ArrowLeft"?-30:30; draw(); });
+  const still=window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(still || !paper.animate || !("IntersectionObserver" in window)) return;
+  new Image().src=EMPTY; ready();
+  new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting){ seen=false; ready(); }
+    else if(!seen && e.intersectionRatio>=.6){ seen=true; play(); }
+  }),{threshold:[0,.6]}).observe(box);
+})();
+</script>
+
+</html>
