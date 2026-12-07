@@ -11,7 +11,7 @@
   *{box-sizing:border-box}
   html,body{margin:0;height:100%;background:#e9e3da;font-family:'Noto Sans KR',sans-serif;color:var(--ink);overflow:hidden}
   canvas{display:block}
-  #ui{position:fixed;left:20px;top:20px;width:236px;background:rgba(245,242,237,.88);backdrop-filter:blur(10px);border:1px solid rgba(20,19,18,.12);padding:18px 16px 14px}
+  #ui{position:fixed;left:20px;top:20px;width:236px;max-height:calc(100vh - 40px);overflow:auto;background:rgba(245,242,237,.88);backdrop-filter:blur(10px);border:1px solid rgba(20,19,18,.12);padding:18px 16px 14px}
   #ui h1{font-size:13px;letter-spacing:.22em;margin:0 0 2px;font-weight:700}
   #ui p{font-size:11px;margin:0 0 14px;color:#6d655c;font-weight:300}
   .grp{font-size:10px;letter-spacing:.18em;color:#8a7f73;margin:12px 0 6px}
@@ -131,6 +131,8 @@ function sign(tex, w, h, x, y, z, ry = 0, parent = scene) {
   const o = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex, transparent: true, toneMapped: false }));
   o.position.set(x, y, z); o.rotation.y = ry; parent.add(o); return o;
 }
+const logoMeshes = []; let logoK = .65;
+function applyLogo() { logoMeshes.forEach(m => m.scale.set(logoK, logoK, 1)); }
 let seed = 7;
 const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 
@@ -170,15 +172,15 @@ box(.2, H, D, M.cream, W / 2 + .1, H / 2, 0);                       // right
   box(.06, 2.5, .26, M.black, DOOR / 2 - .03, 1.25, D / 2 + .1, shell);
   const t = textTex([{ t: '← MAKE-UP', s: 90, w: 500 }, ], 1024, 256);
   const hdr = textTex('', 8, 8);
-  const hc = document.createElement('canvas'); hc.width = 2048; hc.height = 256;
+  const hc = document.createElement('canvas'); hc.width = 2048; hc.height = 512;
   const tex = new THREE.CanvasTexture(hc); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
   const li = new Image(); li.src = LOGO.light;
   li.onload = () => {
-    const g = hc.getContext('2d'); g.clearRect(0, 0, 2048, 256);
-    const lh = 200, lw = lh * li.width / li.height; g.drawImage(li, (2048 - lw) / 2, 28, lw, lh);
+    const g = hc.getContext('2d'); g.clearRect(0, 0, 2048, 512);
+    const lh = 470, lw = lh * li.width / li.height; g.drawImage(li, (2048 - lw) / 2, 21, lw, lh);
     tex.needsUpdate = true;
   };
-  sign(tex, DOOR - .3, (DOOR - .3) * 256 / 2048, 0, 2.85, D / 2 + .205, 0, shell);
+  logoMeshes.push(sign(tex, 2.7, 2.7 * 512 / 2048, 0, 2.855, D / 2 + .205, 0, shell));
   // thin glow line under header
   box(DOOR - .12, .02, .02, M.glow, 0, 2.49, D / 2 + .2, shell, false);
   // door threshold
@@ -480,7 +482,7 @@ sign(textTex('B E A U T Y   S H O P', 2048, 160, { size: 80, w: 300, font: '300'
 }
 // back-wall centre wording
 new THREE.TextureLoader().load(LOGO.dark, t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
-  sign(t, 2.2, 2.2 * 316 / 1084, -1.9, 2.3, -3.99); });
+  logoMeshes.push(sign(t, 3.6, 3.6 * 316 / 1084, -2.5, 2.25, -3.99)); applyLogo(); });
 // wall dividers (black slim fins between zones, entrance side)
 for (const x of [-.0]) { /* open plan – no divider */ }
 
