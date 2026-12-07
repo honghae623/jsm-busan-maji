@@ -87,6 +87,21 @@ body{margin:0;background:var(--stage);color:var(--paper);font-family:var(--body)
 .hub b{font-size:clamp(13px,2.6vw,26px);letter-spacing:.08em;padding-left:.08em}
 .hub small{display:none}
 .hub:hover{background:#2b2927;color:var(--paper)}
+/* two-question survey shown to each customer before the wheel */
+.survey{position:fixed;inset:0;z-index:6;background:var(--stage);overflow-y:auto;display:flex;flex-direction:column;align-items:center;padding:40px 32px}
+.survey[hidden],.survey [hidden]{display:none}
+.survey .step{margin-block:auto;width:min(640px,100%);display:grid;gap:26px;text-align:center}.survey .step[hidden]{display:none}
+.survey .no{font-size:14px;font-weight:700;letter-spacing:.18em;color:var(--nude)}
+.survey h2{margin:8px 0 0;font-size:34px;font-weight:900;line-height:1.2;letter-spacing:-.02em}
+.survey h2+p{margin:10px 0 0;font-size:15px;line-height:1.7;color:var(--mute);word-break:keep-all}
+.survey .opts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.survey .opts button{font:inherit;cursor:pointer;min-height:150px;padding:18px 14px;border:1px solid var(--line);background:transparent;color:var(--paper);display:grid;align-content:center;gap:10px}
+.survey .opts button b{word-break:keep-all;font-size:26px;font-weight:900;line-height:1.25}
+.survey .opts button small{font-size:13px;line-height:1.7;color:var(--mute);word-break:keep-all}
+.survey .opts button:active{background:var(--nude);color:var(--ink)}
+.survey .opts button:active small{color:var(--ink)}
+.survey button:focus-visible{outline:3px solid var(--paper);outline-offset:3px}
+.survey .skip{margin-top:18px;font:inherit;font-size:13px;background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;padding:8px}
 @media (prefers-reduced-motion:reduce){.wheel.spinning{transition-duration:.01s}.card{animation:none}}
 </style>
 
@@ -97,7 +112,6 @@ body{margin:0;background:var(--stage);color:var(--paper);font-family:var(--body)
   </div>
   <div class="head">
     <h1>Spin for your <em>beauty coupon</em></h1>
-    <p><span>ルーレットを回してクーポンをゲット</span> · <span>轉動輪盤領取優惠券</span> · <span>转动转盘领取优惠券</span> · <span>룰렛을 돌려 쿠폰을 받으세요</span></p>
   </div>
 
   <div class="wheel-wrap">
@@ -108,12 +122,34 @@ body{margin:0;background:var(--stage);color:var(--paper);font-family:var(--body)
 
 </main>
 
+<div class="survey" id="survey" role="dialog" aria-modal="true" aria-label="Quick survey">
+  <div class="step" data-step="direction">
+    <div><span class="no">QUESTION 1 / 2</span>
+      <h2>Are you arriving or departing?</h2></div>
+    <div class="opts">
+        <button type="button" data-q="direction" data-v="arrival"><b>Arriving</b></button>
+        <button type="button" data-q="direction" data-v="departure"><b>Departing</b></button>
+    </div>
+  </div>
+  <div class="step" data-step="source" hidden>
+    <div><span class="no">QUESTION 2 / 2</span>
+      <h2>How did you find MAJI?</h2></div>
+    <div class="opts">
+        <button type="button" data-q="source" data-v="airport_ad"><b>Airport ad</b></button>
+        <button type="button" data-q="source" data-v="hotel_ad"><b>Hotel ad</b></button>
+        <button type="button" data-q="source" data-v="sns_ad"><b>Social media ad</b></button>
+        <button type="button" data-q="source" data-v="friend"><b>A friend</b></button>
+    </div>
+  </div>
+  <button type="button" class="skip" id="skip">Skip</button>
+</div>
+
 <div class="result" id="result" hidden>
   <div class="card" role="dialog" aria-modal="true" aria-labelledby="rtitle">
     <div class="l">
       <small>BUSAN MAJI · BEAUTY PASS</small>
       <h2 id="rtitle">Congratulations!</h2>
-      <p>おめでとうございます · 恭喜你 · 恭喜你 · 축하해요<br>Your coupon is added to your MAJI Kit QR.<br>クーポンはMAJI KitのQRに入ります · 優惠券會放進 MAJI Kit QR · 优惠券会放进 MAJI Kit 二维码 · 쿠폰은 MAJI Kit QR에 담겨요</p>
+      <p>Your coupon is added to your MAJI Kit QR.</p>
     </div>
     <div class="r"><div><strong id="rpct">15<sup>%</sup></strong><span>OFF</span></div></div>
     <div class="staff"><span id="staffmsg">직원: QR 데스크에서 <b>15%</b>를 선택해 QR을 발급하세요.</span><button type="button" class="reset" id="reset">다음 손님</button></div>
@@ -164,16 +200,56 @@ spinBtn.addEventListener("click",()=>{
     busy=false;
     try{localStorage.setItem("maji-roulette",JSON.stringify({pct,t:Date.now()}))}catch(e){}
     if(embedded){try{window.parent.postMessage({type:"maji-roulette",pct},"*")}catch(e){}}
-    try{window.majiTrack&&window.majiTrack("spin_roulette",{discount:pct})}catch(e){}
+    try{window.majiTrack&&window.majiTrack("spin_roulette",Object.assign({discount:pct},answers))}catch(e){}
     show(pct);
   };
   const ms=matchMedia("(prefers-reduced-motion: reduce)").matches?50:5300;
   setTimeout(done,ms);
 });
+/* one language only: the customer language picked on the staff desk (?lang=…). Staff lines stay in Korean. */
+const T={
+ en:{h:["Spin for your ","beauty coupon"],q1:"Are you arriving or departing?",arrival:"Arriving",departure:"Departing",q2:"How did you find MAJI?",
+     airport_ad:"Airport ad",hotel_ad:"Hotel ad",sns_ad:"Social media ad",friend:"A friend",skip:"Skip",win:"Congratulations!",note:"Your coupon is added to your MAJI Kit QR."},
+ ja:{h:["ルーレットを回して","クーポンをゲット"],q1:"到着ですか、出発ですか？",arrival:"到着",departure:"出発",q2:"MAJIを何で知りましたか？",
+     airport_ad:"空港内の広告",hotel_ad:"ホテルの広告",sns_ad:"SNS広告",friend:"知人の紹介",skip:"スキップ",win:"おめでとうございます！",note:"クーポンはMAJI KitのQRに入ります。"},
+ "zh-TW":{h:["轉動輪盤","領取優惠券"],q1:"您是入境還是出境？",arrival:"入境",departure:"出境",q2:"您是如何得知 MAJI 的？",
+     airport_ad:"機場廣告",hotel_ad:"飯店廣告",sns_ad:"社群廣告",friend:"親友推薦",skip:"略過",win:"恭喜你！",note:"優惠券會放進 MAJI Kit QR。"},
+ "zh-CN":{h:["转动转盘","领取优惠券"],q1:"您是到达还是出发？",arrival:"到达",departure:"出发",q2:"您是怎么知道 MAJI 的？",
+     airport_ad:"机场广告",hotel_ad:"酒店广告",sns_ad:"社交媒体广告",friend:"朋友推荐",skip:"跳过",win:"恭喜你！",note:"优惠券会放进 MAJI Kit 二维码。"},
+ ko:{h:["룰렛을 돌려 ","쿠폰을 받으세요"],q1:"도착이신가요, 출국이신가요?",arrival:"도착",departure:"출국",q2:"MAJI를 어떻게 알고 오셨나요?",
+     airport_ad:"공항 내 광고",hotel_ad:"호텔 광고",sns_ad:"SNS 광고",friend:"지인 추천",skip:"건너뛰기",win:"축하해요!",note:"쿠폰은 MAJI Kit QR에 담겨요."}
+};
+(function applyLang(){
+  const q=new URLSearchParams(location.search).get("lang"), lang=Object.prototype.hasOwnProperty.call(T,q)?q:"en", d=T[lang];
+  document.documentElement.lang=lang;
+  const h1=document.querySelector(".head h1"), em=document.createElement("em");
+  em.textContent=d.h[1]; h1.textContent=d.h[0]; h1.append(em);
+  document.querySelector('[data-step="direction"] h2').textContent=d.q1;
+  document.querySelector('[data-step="source"] h2').textContent=d.q2;
+  document.querySelectorAll(".survey [data-v] b").forEach(b=>b.textContent=d[b.parentElement.dataset.v]);
+  document.getElementById("skip").textContent=d.skip;
+  document.getElementById("rtitle").textContent=d.win;
+  document.querySelector(".card .l p").textContent=d.note;
+})();
+
+/* survey: two taps, then the wheel. Answers go to Amplitude (no personal data). */
+const survey=document.getElementById("survey");
+let answers={};
+function surveyStep(name){survey.querySelectorAll(".step").forEach(el=>el.hidden=el.dataset.step!==name);}
+function surveyEnd(){survey.hidden=true;spinBtn.focus({preventScroll:true});}
+function surveyReset(){answers={};surveyStep("direction");survey.hidden=false;}
+survey.querySelectorAll("[data-q]").forEach(b=>b.addEventListener("click",()=>{
+  const q=b.dataset.q;
+  answers[q==="direction"?"visit_direction":"visit_source"]=b.dataset.v;
+  if(q==="direction"){surveyStep("source");return;}
+  try{window.majiTrack&&window.majiTrack("survey_answer",Object.assign({},answers))}catch(e){}
+  surveyEnd();
+}));
+document.getElementById("skip").addEventListener("click",()=>{answers={};surveyEnd();});
 document.getElementById("reset").addEventListener("click",()=>{
   result.hidden=true;spinBtn.disabled=false;
   if(embedded){try{window.parent.postMessage({type:"maji-roulette-close"},"*")}catch(e){}}
-  spinBtn.focus({preventScroll:true});
+  surveyReset();
 });
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@amplitude/analytics-browser@2.11.1/lib/scripts/amplitude-min.js"></script>

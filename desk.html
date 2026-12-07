@@ -336,7 +336,7 @@ document.getElementById("copy").addEventListener("click",()=>{
 // coupon %: picked by hand, or filled in by the roulette (overlay here, or roulette.html open on this device)
 document.querySelectorAll("#pcts button").forEach(b=>b.addEventListener("click",()=>{state.pct=+b.dataset.pct;render();say(`쿠폰 ${state.pct}%로 정했어요.`);}));
 const rl=document.getElementById("rl"),rlf=document.getElementById("rlframe");
-function openRoulette(){rlf.src="roulette.html";rl.hidden=false;}
+function openRoulette(){rlf.src="roulette.html?lang="+encodeURIComponent(state.lang);rl.hidden=false;}
 function closeRoulette(){rl.hidden=true;rlf.src="about:blank";}
 document.getElementById("spinbtn").addEventListener("click",openRoulette);
 document.getElementById("rlclose").addEventListener("click",closeRoulette);
