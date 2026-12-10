@@ -313,10 +313,10 @@ function drawLog(){
   document.querySelector(".log .scroll").hidden=l.length===0;
   document.getElementById("log").innerHTML=l.slice().reverse().map((x,i)=>{
     const d=new Date(x.t);const hm=String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");
-    return `<tr><td>${hm}</td><td>${LNAME[x.lang]} · ${CNAME[x.course||"makeup"]}${x.pct?" · "+x.pct+"%":""}</td><td>${x.sel.map(id=>{const p=P.find(q=>q.id===id);return esc(p?p.ko.replace(/^정샘물 /,""):"#"+id)+(x.shade[id]?" ("+esc(x.shade[id])+")":"")}).join(", ")}</td><td><button type="button" data-i="${l.length-1-i}">다시 열기</button></td></tr>`;
+    return `<tr><td>${hm}</td><td>${LNAME[x.lang]} · ${CNAME[x.course||"makeup"]}${x.pct?" · "+x.pct+"%":""} · ${x.visit&&SNAME[x.visit.visit_source]||"경로 미응답"}</td><td>${x.sel.map(id=>{const p=P.find(q=>q.id===id);return esc(p?p.ko.replace(/^정샘물 /,""):"#"+id)+(x.shade[id]?" ("+esc(x.shade[id])+")":"")}).join(", ")}</td><td><button type="button" data-i="${l.length-1-i}">다시 열기</button></td></tr>`;
   }).join("");
   document.querySelectorAll("#log button").forEach(b=>b.addEventListener("click",()=>{
-    const x=l[+b.dataset.i];state.lang=x.lang;state.course=x.course||"makeup";state.sel=x.sel.slice();state.shade=Object.assign({},x.shade);state.pct=x.pct||null;render();
+    const x=l[+b.dataset.i];state.lang=x.lang;state.course=x.course||"makeup";state.sel=x.sel.slice();state.shade=Object.assign({},x.shade);state.pct=x.pct||null;setVisit(x.visit);render();
     say("이전 QR을 다시 열었어요.");
   }));
 }
@@ -324,8 +324,8 @@ document.getElementById("clr").addEventListener("click",()=>{if(!state.sel.lengt
 function say(t){document.getElementById("msg").textContent=t}
 document.getElementById("issue").addEventListener("click",()=>{
   if(!state.sel.length)return;
-  const l=getLog();l.push({t:Date.now(),lang:state.lang,course:state.course,sel:state.sel.slice(),shade:Object.assign({},state.shade),pct:state.pct});setLog(l.slice(-200));
-  state.sel=[];state.shade={};state.course="makeup";state.pct=null;render();drawLog();
+  const l=getLog();l.push({t:Date.now(),lang:state.lang,course:state.course,sel:state.sel.slice(),shade:Object.assign({},state.shade),pct:state.pct,visit:state.visit||null});setLog(l.slice(-200));
+  state.sel=[];state.shade={};state.course="makeup";state.pct=null;setVisit(null);render();drawLog();
   say("발급을 기록했어요. 다음 손님의 제품을 골라주세요.");
 });
 document.getElementById("copy").addEventListener("click",()=>{
@@ -340,9 +340,12 @@ function openRoulette(){rlf.src="roulette.html?lang="+encodeURIComponent(state.l
 function closeRoulette(){rl.hidden=true;rlf.src="about:blank";}
 document.getElementById("spinbtn").addEventListener("click",openRoulette);
 document.getElementById("rlclose").addEventListener("click",closeRoulette);
-function takePct(p){p=+p;if(![5,10,15,20].includes(p))return;state.pct=p;render();say(`룰렛 결과 ${p}% 쿠폰이 들어갔어요. QR을 발급하세요.`);}
-window.addEventListener("message",e=>{const d=e.data||{};if(e.source!==rlf.contentWindow)return;if(d.type==="maji-roulette")takePct(d.pct);if(d.type==="maji-roulette-close")closeRoulette();});
-window.addEventListener("storage",e=>{if(e.key==="maji-roulette"&&e.newValue){try{takePct(JSON.parse(e.newValue).pct)}catch(err){}}});
+const SNAME={airport_ad:"공항 광고",hotel_ad:"호텔 광고",sns_ad:"SNS 광고",friend:"지인 추천"};
+// survey answers ride on the issue button, where analytics.js reads them for generate_qr
+function setVisit(v){state.visit=v&&v.visit_source?v:null;const d=document.getElementById("issue").dataset;d.source=state.visit?state.visit.visit_source:"";d.direction=state.visit&&state.visit.visit_direction||"";}
+function takePct(p,v){p=+p;if(![5,10,15,20].includes(p))return;state.pct=p;setVisit(v);render();say(`룰렛 결과 ${p}% 쿠폰이 들어갔어요. QR을 발급하세요.`);}
+window.addEventListener("message",e=>{const d=e.data||{};if(e.source!==rlf.contentWindow)return;if(d.type==="maji-roulette")takePct(d.pct,d.visit);if(d.type==="maji-roulette-close")closeRoulette();});
+window.addEventListener("storage",e=>{if(e.key==="maji-roulette"&&e.newValue){try{const r=JSON.parse(e.newValue);takePct(r.pct,r.visit)}catch(err){}}});
 render();drawLog();
 
 </script>

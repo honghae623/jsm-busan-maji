@@ -87,7 +87,7 @@ body{margin:0;background:var(--stage);color:var(--paper);font-family:var(--body)
 .hub b{font-size:clamp(13px,2.6vw,26px);letter-spacing:.08em;padding-left:.08em}
 .hub small{display:none}
 .hub:hover{background:#2b2927;color:var(--paper)}
-/* two-question survey shown to each customer before the wheel */
+/* three-question survey shown to each customer before the wheel */
 .survey{position:fixed;inset:0;z-index:6;background:var(--stage);overflow-y:auto;display:flex;flex-direction:column;align-items:center;padding:40px 32px}
 .survey[hidden],.survey [hidden]{display:none}
 .survey .step{margin-block:auto;width:min(640px,100%);display:grid;gap:26px;text-align:center}.survey .step[hidden]{display:none}
@@ -124,7 +124,7 @@ body{margin:0;background:var(--stage);color:var(--paper);font-family:var(--body)
 
 <div class="survey" id="survey" role="dialog" aria-modal="true" aria-label="Quick survey">
   <div class="step" data-step="direction">
-    <div><span class="no">QUESTION 1 / 2</span>
+    <div><span class="no">QUESTION 1 / 3</span>
       <h2>Are you arriving or departing?</h2></div>
     <div class="opts">
         <button type="button" data-q="direction" data-v="arrival"><b>Arriving</b></button>
@@ -132,13 +132,23 @@ body{margin:0;background:var(--stage);color:var(--paper);font-family:var(--body)
     </div>
   </div>
   <div class="step" data-step="source" hidden>
-    <div><span class="no">QUESTION 2 / 2</span>
+    <div><span class="no">QUESTION 2 / 3</span>
       <h2>How did you find MAJI?</h2></div>
     <div class="opts">
         <button type="button" data-q="source" data-v="airport_ad"><b>Airport ad</b></button>
         <button type="button" data-q="source" data-v="hotel_ad"><b>Hotel ad</b></button>
         <button type="button" data-q="source" data-v="sns_ad"><b>Social media ad</b></button>
         <button type="button" data-q="source" data-v="friend"><b>A friend</b></button>
+    </div>
+  </div>
+  <div class="step" data-step="feel" hidden>
+    <div><span class="no">QUESTION 3 / 3</span>
+      <h2>How was your MAJI experience?</h2></div>
+    <div class="opts">
+        <button type="button" data-q="feel" data-v="loved"><b>Loved it</b><small>I will buy</small></button>
+        <button type="button" data-q="feel" data-v="liked"><b>Liked it</b><small>I might buy</small></button>
+        <button type="button" data-q="feel" data-v="okay"><b>It was okay</b><small>Not sure yet</small></button>
+        <button type="button" data-q="feel" data-v="notforme"><b>Not for me</b><small>I will not buy</small></button>
     </div>
   </div>
   <button type="button" class="skip" id="skip">Skip</button>
@@ -198,8 +208,8 @@ spinBtn.addEventListener("click",()=>{
   svg.classList.add("spinning");svg.style.transform=`rotate(${turn}deg)`;
   const done=()=>{
     busy=false;
-    try{localStorage.setItem("maji-roulette",JSON.stringify({pct,t:Date.now()}))}catch(e){}
-    if(embedded){try{window.parent.postMessage({type:"maji-roulette",pct},"*")}catch(e){}}
+    try{localStorage.setItem("maji-roulette",JSON.stringify({pct,t:Date.now(),visit:answers}))}catch(e){}
+    if(embedded){try{window.parent.postMessage({type:"maji-roulette",pct,visit:answers},"*")}catch(e){}}
     try{window.majiTrack&&window.majiTrack("spin_roulette",Object.assign({discount:pct},answers))}catch(e){}
     show(pct);
   };
@@ -209,15 +219,15 @@ spinBtn.addEventListener("click",()=>{
 /* one language only: the customer language picked on the staff desk (?lang=…). Staff lines stay in Korean. */
 const T={
  en:{h:["Spin for your ","beauty coupon"],q1:"Are you arriving or departing?",arrival:"Arriving",departure:"Departing",q2:"How did you find MAJI?",
-     airport_ad:"Airport ad",hotel_ad:"Hotel ad",sns_ad:"Social media ad",friend:"A friend",skip:"Skip",win:"Congratulations!",note:"Your coupon is added to your MAJI Kit QR."},
+     airport_ad:"Airport ad",hotel_ad:"Hotel ad",sns_ad:"Social media ad",friend:"A friend",q3:"How was your MAJI experience?",loved:"Loved it",loved_s:"I will buy",liked:"Liked it",liked_s:"I might buy",okay:"It was okay",okay_s:"Not sure yet",notforme:"Not for me",notforme_s:"I will not buy",skip:"Skip",win:"Congratulations!",note:"Your coupon is added to your MAJI Kit QR."},
  ja:{h:["ルーレットを回して","クーポンをゲット"],q1:"到着ですか、出発ですか？",arrival:"到着",departure:"出発",q2:"MAJIを何で知りましたか？",
-     airport_ad:"空港内の広告",hotel_ad:"ホテルの広告",sns_ad:"SNS広告",friend:"知人の紹介",skip:"スキップ",win:"おめでとうございます！",note:"クーポンはMAJI KitのQRに入ります。"},
+     airport_ad:"空港内の広告",hotel_ad:"ホテルの広告",sns_ad:"SNS広告",friend:"知人の紹介",q3:"MAJIの体験はいかがでしたか？",loved:"とても満足",loved_s:"購入したい",liked:"満足",liked_s:"購入を検討",okay:"まあまあ",okay_s:"まだ未定",notforme:"合わなかった",notforme_s:"購入しない",skip:"スキップ",win:"おめでとうございます！",note:"クーポンはMAJI KitのQRに入ります。"},
  "zh-TW":{h:["轉動輪盤","領取優惠券"],q1:"您是入境還是出境？",arrival:"入境",departure:"出境",q2:"您是如何得知 MAJI 的？",
-     airport_ad:"機場廣告",hotel_ad:"飯店廣告",sns_ad:"社群廣告",friend:"親友推薦",skip:"略過",win:"恭喜你！",note:"優惠券會放進 MAJI Kit QR。"},
+     airport_ad:"機場廣告",hotel_ad:"飯店廣告",sns_ad:"社群廣告",friend:"親友推薦",q3:"您覺得 MAJI 的體驗如何？",loved:"非常喜歡",loved_s:"我會購買",liked:"喜歡",liked_s:"可能會購買",okay:"普通",okay_s:"還不確定",notforme:"不太適合",notforme_s:"不會購買",skip:"略過",win:"恭喜你！",note:"優惠券會放進 MAJI Kit QR。"},
  "zh-CN":{h:["转动转盘","领取优惠券"],q1:"您是到达还是出发？",arrival:"到达",departure:"出发",q2:"您是怎么知道 MAJI 的？",
-     airport_ad:"机场广告",hotel_ad:"酒店广告",sns_ad:"社交媒体广告",friend:"朋友推荐",skip:"跳过",win:"恭喜你！",note:"优惠券会放进 MAJI Kit 二维码。"},
+     airport_ad:"机场广告",hotel_ad:"酒店广告",sns_ad:"社交媒体广告",friend:"朋友推荐",q3:"您觉得 MAJI 的体验如何？",loved:"非常喜欢",loved_s:"我会购买",liked:"喜欢",liked_s:"可能会购买",okay:"一般",okay_s:"还不确定",notforme:"不太适合",notforme_s:"不会购买",skip:"跳过",win:"恭喜你！",note:"优惠券会放进 MAJI Kit 二维码。"},
  ko:{h:["룰렛을 돌려 ","쿠폰을 받으세요"],q1:"도착이신가요, 출국이신가요?",arrival:"도착",departure:"출국",q2:"MAJI를 어떻게 알고 오셨나요?",
-     airport_ad:"공항 내 광고",hotel_ad:"호텔 광고",sns_ad:"SNS 광고",friend:"지인 추천",skip:"건너뛰기",win:"축하해요!",note:"쿠폰은 MAJI Kit QR에 담겨요."}
+     airport_ad:"공항 내 광고",hotel_ad:"호텔 광고",sns_ad:"SNS 광고",friend:"지인 추천",q3:"MAJI 체험은 어떠셨나요?",loved:"매우 만족",loved_s:"구매할래요",liked:"만족",liked_s:"구매 고민 중",okay:"보통",okay_s:"아직 모르겠어요",notforme:"별로예요",notforme_s:"구매 안 할래요",skip:"건너뛰기",win:"축하해요!",note:"쿠폰은 MAJI Kit QR에 담겨요."}
 };
 (function applyLang(){
   const q=new URLSearchParams(location.search).get("lang"), lang=Object.prototype.hasOwnProperty.call(T,q)?q:"en", d=T[lang];
@@ -226,13 +236,15 @@ const T={
   em.textContent=d.h[1]; h1.textContent=d.h[0]; h1.append(em);
   document.querySelector('[data-step="direction"] h2').textContent=d.q1;
   document.querySelector('[data-step="source"] h2').textContent=d.q2;
+  document.querySelector('[data-step="feel"] h2').textContent=d.q3;
   document.querySelectorAll(".survey [data-v] b").forEach(b=>b.textContent=d[b.parentElement.dataset.v]);
+  document.querySelectorAll(".survey [data-v] small").forEach(m=>m.textContent=d[m.parentElement.dataset.v+"_s"]);
   document.getElementById("skip").textContent=d.skip;
   document.getElementById("rtitle").textContent=d.win;
   document.querySelector(".card .l p").textContent=d.note;
 })();
 
-/* survey: two taps, then the wheel. Answers go to Amplitude (no personal data). */
+/* survey: three taps, then the wheel. Answers go to Amplitude (no personal data). */
 const survey=document.getElementById("survey");
 let answers={};
 function surveyStep(name){survey.querySelectorAll(".step").forEach(el=>el.hidden=el.dataset.step!==name);}
@@ -240,8 +252,9 @@ function surveyEnd(){survey.hidden=true;spinBtn.focus({preventScroll:true});}
 function surveyReset(){answers={};surveyStep("direction");survey.hidden=false;}
 survey.querySelectorAll("[data-q]").forEach(b=>b.addEventListener("click",()=>{
   const q=b.dataset.q;
-  answers[q==="direction"?"visit_direction":"visit_source"]=b.dataset.v;
+  answers[{direction:"visit_direction",source:"visit_source",feel:"satisfaction_intent"}[q]]=b.dataset.v;
   if(q==="direction"){surveyStep("source");return;}
+  if(q==="source"){surveyStep("feel");return;}
   try{window.majiTrack&&window.majiTrack("survey_answer",Object.assign({},answers))}catch(e){}
   surveyEnd();
 }));

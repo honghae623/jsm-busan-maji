@@ -97,21 +97,23 @@ h1{margin:22px 0 4px;font-size:26px;font-weight:700;letter-spacing:-.02em}
 <script>
 {
 const API="api/status", STATIC="status.json";
-const MIN_PER_PERSON=10, DEFAULT_ARTISTS=4;   /* one makeup slot is counted as about 10 minutes; artists work at the same time */
+const MIN_PER_PERSON=10, DEFAULT_ARTISTS=4, DEFAULT_PEOPLE=4;   /* one makeup slot is counted as about 10 minutes; artists work at the same time */
 const L={open:"대기 없음",busy:"예상 대기 약 {n}분",full:"오늘 접수 마감",closed:"운영시간 외"};
 const $=id=>document.getElementById(id);
 const label=s=>!s||!s.state?"표시 안 함":(s.state==="busy"?L.busy.replace("{n}",s.wait):L[s.state]||s.state);
-const ago=t=>{const m=Math.round((Date.now()-Date.parse(t))/60000);return isNaN(m)?"":m<1?"방금 바뀜":m<60?m+"분 전에 바뀜":Math.floor(m/60)+"시간 "+(m%60)+"분 전에 바뀜"+(m>=180?" · 3시간이 지나 랜딩에서는 숨겨져 있어요":"");};
+const ago=t=>{const m=Math.round((Date.now()-Date.parse(t))/60000);return isNaN(m)?"":m<1?"방금 바뀜":m<60?m+"분 전에 바뀜":Math.floor(m/60)+"시간 "+(m%60)+"분 전에 바뀜"+(m>=180?" · 3시간이 지나 랜딩에는 기본값 "+DEFAULT_PEOPLE+"명이 보여요":"");};
 let apiReady=null;
 try{$("pin").value=localStorage.getItem("maji-pin")||"";}catch(e){}
 $("pin").addEventListener("change",()=>{try{localStorage.setItem("maji-pin",$("pin").value);}catch(e){}});
 
 function show(s){
+  const recent=!!(s&&s.state&&Date.now()-Date.parse(s.updated||0)<3*3600e3);
   const box=$("now");box.className="now "+(s&&s.state?s.state:"none");
   $("nowTxt").textContent=label(s)+(s&&s.people!=null&&(s.state==="open"||s.state==="busy")?" · "+s.people+"명":"");
   $("nowT").textContent=s&&s.updated?ago(s.updated):"";
+  if(!recent){box.className="now busy";$("nowTxt").textContent=L.busy.replace("{n}",Math.ceil(DEFAULT_PEOPLE/DEFAULT_ARTISTS)*MIN_PER_PERSON)+" · "+DEFAULT_PEOPLE+"명 (기본값)";}
   document.querySelectorAll(".grid button").forEach(b=>b.setAttribute("aria-pressed",String(!!s&&b.dataset.state===s.state)));
-  if(s&&s.people!=null&&$("people").value==="" ){$("people").value=s.people;est();}
+  if($("people").value===""){$("people").value=recent&&s.people!=null?s.people:DEFAULT_PEOPLE;est();}
 }
 async function load(){
   try{

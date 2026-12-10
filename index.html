@@ -1353,18 +1353,20 @@ const RETURN_SITE = { "ja":"", "zh-CN":"" };
   const box=document.getElementById("wait"),txt=document.getElementById("waitTxt");
   if(!box) return;
   let last=null;
+  const DEFAULT_QUEUE={state:"busy",people:4,wait:10};   /* 4 people with 4 artists = about 10 min */
   const flap=(id,v)=>{   /* split-flap digits; "--" when unknown, so no number is ever made up */
     const el=document.getElementById(id),s=v===null?"--":String(v).padStart(2,"0");
     if(el.dataset.v===s) return; el.dataset.v=s; el.innerHTML=s.split("").map(c=>"<em>"+c+"</em>").join("");
   };
   const render=()=>{
-    const d=dict(),fresh=!!last&&Date.now()-Date.parse(last.updated||0)<3*3600e3;   /* older than 3h: do not show numbers */
-    const st=fresh?(last.state||"open"):"none",n=fresh?Math.max(0,parseInt(last.wait,10)||0):0;
-    const live=st==="open"||st==="busy",p=fresh?parseInt(last.people,10):NaN;
+    const d=dict(),recent=!!last&&Date.now()-Date.parse(last.updated||0)<3*3600e3;   /* no staff entry in the last 3h: show the default queue */
+    const s=recent?last:DEFAULT_QUEUE;
+    const st=s.state||"open",n=Math.max(0,parseInt(s.wait,10)||0);
+    const live=st==="open"||st==="busy",p=parseInt(s.people,10);
     flap("wbPeople",!live?null:p>=0?p:n===0?0:null);
     flap("wbMin",live?n:null);
     box.className="fids "+(live&&n>=30?"crowd":st);
-    txt.textContent=st==="none"?d.wb_na:st==="closed"?d.wb_closed:st==="full"?d.wb_full:n>=30?d.wb_crowd:d.wb_open;
+    txt.textContent=st==="closed"?d.wb_closed:st==="full"?d.wb_full:n>=30?d.wb_crowd:d.wb_open;
   };
   const get=u=>fetch(u+"?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).catch(()=>null);
   const load=async()=>{let j=null;for(const u of CONFIG.statusUrl){j=await get(u);if(j&&j.state)break;}last=j&&j.state?j:null;render();};
